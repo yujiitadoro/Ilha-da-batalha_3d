@@ -8782,6 +8782,126 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
   };
 })();
 
+/* =====================================================================
+   ILHA DA BATALHA 3D — OWNER: DINHEIRO INFINITO + TUDO LIBERADO
+   Quem ativou o título OWNER (código secreto de dono na aba Códigos,
+   salvo neste aparelho) joga com moedas infinitas e tudo liberado:
+   todas as skins (compráveis, loja rotativa e exclusivas de código/
+   missões), modo admin e todos os códigos já resgatados. Os emotes
+   já são livres pra todo mundo. Quem não é OWNER joga normal.
+   Na partida com amigos o admin continua desligado (justo pra todos).
+   ===================================================================== */
+(function () {
+  "use strict";
+
+  var OWNER_KEY = "ilha-owner-v1";
+  var UNLOCK_KEY = "ilha-owner-unlock-v1";
+  var MAX_COINS = 999999999;
+  var MAX_STR = MAX_COINS.toLocaleString("pt-BR"); /* "999.999.999" */
+  /* todos os códigos secretos do mapa (recompensas do perfil oficial) */
+  var ALL_CODES = ["4829", "7316", "2954", "8641", "5173",
+                   "9062", "3487", "671904", "1298", "67045"];
+
+  function isOwner() {
+    try { return localStorage.getItem(OWNER_KEY) === "1"; } catch (e) { return false; }
+  }
+  function profile() {
+    try { return window.__ilhaProfile25 ? window.__ilhaProfile25.get() : null; }
+    catch (e) { return null; }
+  }
+  function catalog() {
+    return (window.__ilhaProfile25 && window.__ilhaProfile25.skins) || [];
+  }
+  function toast(msg, color) {
+    if (window.__ilhaToast25) {
+      try { window.__ilhaToast25(msg, color || "#facc15"); return; } catch (e) {}
+    }
+    var g = window.__ilhaGame;
+    if (g && g.cb && g.cb.onToast) {
+      try { g.cb.onToast(msg, color || "#facc15"); } catch (e) {}
+    }
+  }
+
+  function needsUnlock(p) {
+    if (!p) return false;
+    if ((p.coins || 0) < MAX_COINS) return true;
+    if (!p.admin) return true;
+    var owned = p.skins || [], codes = p.codes || [], all = catalog();
+    for (var i = 0; i < all.length; i++)
+      if (owned.indexOf(all[i].id) < 0) return true;
+    for (var j = 0; j < ALL_CODES.length; j++)
+      if (codes.indexOf(ALL_CODES[j]) < 0) return true;
+    return false;
+  }
+
+  var pendingSync = false;
+  function applyUnlock(firstTime) {
+    if (!window.__ilhaProfile25) return false;
+    window.__ilhaProfile25.grant(function (p) {
+      p.coins = MAX_COINS;
+      if (!Array.isArray(p.skins)) p.skins = [];
+      catalog().forEach(function (s) {
+        if (p.skins.indexOf(s.id) < 0) p.skins.push(s.id);
+      });
+      if (!Array.isArray(p.codes)) p.codes = [];
+      ALL_CODES.forEach(function (c) {
+        if (p.codes.indexOf(c) < 0) p.codes.push(c);
+      });
+      p.admin = true;
+      /* recompensa do código da arma EXÓTICA, uma vez na liberação */
+      if (firstTime) p.exoticNext = true;
+    });
+    pendingSync = true;
+    syncNow();
+    return true;
+  }
+  function syncNow() {
+    if (!pendingSync) return;
+    if (window.__ilhaSyncProfile) {
+      try { window.__ilhaSyncProfile(); } catch (e) {}
+      pendingSync = false;
+    }
+  }
+
+  /* saldo exibido como ∞ em qualquer lugar que mostre as moedas */
+  function paintInfinite() {
+    if (!document.body) return;
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (node) {
+        var tag = node.parentNode && node.parentNode.nodeName;
+        if (tag === "SCRIPT" || tag === "STYLE") return NodeFilter.FILTER_REJECT;
+        return node.nodeValue && node.nodeValue.indexOf(MAX_STR) >= 0
+          ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      }
+    });
+    var node;
+    while ((node = walker.nextNode()))
+      node.nodeValue = node.nodeValue.split(MAX_STR).join("∞");
+  }
+
+  function check() {
+    if (!isOwner()) return;
+    var p = profile();
+    if (!p) return;
+    var firstTime = false;
+    try { firstTime = localStorage.getItem(UNLOCK_KEY) !== "1"; } catch (e) {}
+    if (firstTime || needsUnlock(p)) {
+      if (applyUnlock(firstTime) && firstTime) {
+        try { localStorage.setItem(UNLOCK_KEY, "1"); } catch (e) {}
+        toast("👑 OWNER: dinheiro infinito ∞ e TUDO liberado — todas as skins, admin e códigos!", "#facc15");
+      }
+    }
+    syncNow();
+    paintInfinite();
+  }
+
+  check();
+  /* pega a ativação do OWNER na hora e mantém o saldo travado no máximo */
+  setInterval(check, 1200);
+
+  window.__ilhaOwnerUnlock = { check: check, isOwner: isOwner };
+})();
+
 </script>
 </body>
 </html>
