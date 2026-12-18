@@ -4308,8 +4308,14 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
   document.head.appendChild(styleEl);
   applyBtnScale();
 
-  /* ---------- container do jogo (gira junto no modo paisagem) ---------- */
+  /* ---------- container do jogo (gira junto no modo paisagem) ----------
+     É o pai do canvas principal. (Antes era root.firstElementChild
+     .firstElementChild, que na casca do Muse caía no wrapper fixo que
+     NÃO gira: painéis abriam em pé com o jogo virado e o cartão do
+     perfil sumia da tela.) */
   function gameContainer() {
+    var canvas = document.querySelector("canvas");
+    if (canvas && canvas.parentElement) return canvas.parentElement;
     var root = document.querySelector("[data-generated-space-root]");
     var c = root && root.firstElementChild && root.firstElementChild.firstElementChild;
     return c || document.body;
@@ -4813,6 +4819,9 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
     return n;
   }
   function gameContainer() {
+    /* pai do canvas principal = container que gira no modo paisagem */
+    var canvas = document.querySelector("canvas");
+    if (canvas && canvas.parentElement) return canvas.parentElement;
     var root = document.querySelector("[data-generated-space-root]");
     var c = root && root.firstElementChild && root.firstElementChild.firstElementChild;
     return c || document.body;
@@ -6104,6 +6113,9 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
     return n;
   }
   function gameContainer() {
+    /* pai do canvas principal = container que gira no modo paisagem */
+    var canvas = document.querySelector("canvas");
+    if (canvas && canvas.parentElement) return canvas.parentElement;
     var root = document.querySelector("[data-generated-space-root]");
     var c = root && root.firstElementChild && root.firstElementChild.firstElementChild;
     return c || document.body;
@@ -6631,6 +6643,114 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
     isOwner: function () { return isOwner; },
     level: function () { return levelOf(profile() || {}); }
   };
+})();
+
+/* =====================================================================
+   CORREÇÃO: TELA VIRADA (PAISAGEM) — lobby compacto, sem esticar
+   ---------------------------------------------------------------------
+   O problema: no modo "Virar a tela", o celular continua em pé e só o
+   container do jogo gira. As media queries e as unidades dvh/dvw
+   enxergam o aparelho em pé, então o painel do lobby (max-height em
+   dvh) ficava gigante em relação à altura útil da paisagem, os
+   botões esticavam pela largura toda e o personagem sumia atrás do
+   painel. O mesmo valia pros diálogos com max-h em dvh (Música,
+   Baixar/enviar), que passavam da tela.
+   A correção vale pros dois jeitos de ficar em paisagem:
+   1) botão "Virar a tela"  -> classe .rotated-landscape no container
+   2) celular virado de verdade -> orientation:landscape, altura baixa
+   No lobby em paisagem o painel vira uma coluna compacta na direita
+   (altura toda, rolando por dentro), o título/banner ficam na
+   esquerda e o personagem aparece livre no centro. Nada aqui mexe
+   nos saves nem nas regras do jogo — é só layout.
+   ===================================================================== */
+(function () {
+  "use strict";
+
+  var rules = [
+    /* ---------- lobby: grade paisagem (esquerda livre, painel na direita) ---------- */
+    "div:has(>.lobby-head){display:grid!important;" +
+      "grid-template-columns:minmax(0,1fr) min(368px,44%);" +
+      "grid-template-rows:auto auto minmax(0,1fr)}",
+    ".lobby-head{grid-column:1;grid-row:1;padding:10px 12px 0 14px!important;" +
+      "flex-direction:column;align-items:flex-start;gap:6px}",
+    ".lobby-head>div{padding-top:0!important}",
+    ".lobby-head>div:last-child{flex-direction:row;align-items:center;gap:6px}",
+    ".lobby-title{font-size:25px!important;line-height:.95!important}",
+    ".lobby-sub{display:none!important}",
+    ".lobby-music{min-height:44px!important;padding:6px 12px!important}",
+    /* banner no canto inferior esquerdo, sem esticar pela tela toda
+       nem tampar o personagem no centro */
+    "div:has(>.ilha-banner){grid-column:1;grid-row:3;align-self:end;width:100%!important;" +
+      "max-width:440px!important;margin:0 0 54px!important;padding:0 12px!important}",
+    ".ilha-banner{flex-wrap:nowrap!important;gap:8px!important;padding:7px 10px!important}",
+    ".ilha-banner-title{font-size:14px!important;line-height:1.15!important}",
+    ".ilha-banner-sub{display:none!important}",
+    ".ilha-banner-btn{flex:0 1 auto!important;min-width:0;min-height:44px!important;" +
+      "padding:7px 10px!important;font-size:13px!important}",
+    ".ilha-banner-emote{display:block!important}",
+    ".ilha-banner-cfg{flex:0 0 44px!important}",
+    /* espaçador do layout em pé não faz sentido na grade */
+    "div:has(>.lobby-head)>.flex-1{display:none!important}",
+    /* painel: coluna compacta na direita, altura toda, rolando por dentro */
+    "div:has(>div>.lobby-scroll){grid-column:2;grid-row:1/4;display:flex;" +
+      "width:auto!important;max-width:none!important;margin:0!important;" +
+      "padding:10px 10px 10px 2px!important;min-height:0}",
+    "div:has(>.lobby-scroll){flex:1 1 auto;display:flex;flex-direction:column;" +
+      "min-height:0;margin-bottom:0!important}",
+    "div:has(>.lobby-scroll)>div:first-child{padding:6px!important}",
+    "button[aria-label^=\"Aba \"]{min-height:46px!important;padding:8px 2px!important;" +
+      "font-size:13px!important;gap:4px!important}",
+    "button[aria-label^=\"Aba \"] svg{width:15px;height:15px}",
+    /* o coração da correção: nada de max-height em dvh/dvw aqui */
+    ".lobby-scroll{flex:1 1 auto;min-height:0;max-height:none!important;" +
+      "padding:6px 14px 12px!important;overflow-y:auto}",
+    /* ---------- aba Jogar compacta, botões em tamanho normal ---------- */
+    ".lobby-scroll .game-font.text-2xl{font-size:20px!important}",
+    ".lobby-rarities,.lobby-hint{display:none!important}",
+    ".lobby-scroll>div:has(>.lobby-play)>p:nth-child(3)," +
+      ".lobby-scroll>div:has(>.lobby-play)>p:nth-child(6){display:none!important}",
+    "button[aria-label^=\"Modo \"]{min-height:58px!important;padding:6px 4px!important}",
+    "button[aria-label^=\"Modo \"] .game-font{font-size:14.5px!important}",
+    "button[aria-label^=\"Modo \"] svg{width:18px;height:18px}",
+    ".lobby-play{min-height:52px!important;margin-top:8px!important;" +
+      "padding-top:10px!important;padding-bottom:10px!important;font-size:20px!important}",
+    "button[aria-label^=\"Baixar ou enviar\"]{min-height:46px!important;margin-top:6px!important;" +
+      "padding-top:8px!important;padding-bottom:8px!important;font-size:15px!important}",
+    "button[aria-label^=\"Virar a tela\"],button[aria-label^=\"Voltar a tela\"]" +
+      "{min-height:46px!important;padding-top:8px!important;padding-bottom:8px!important;" +
+      "font-size:13.5px!important;white-space:nowrap}",
+    ".lobby-scroll>div:has(>.lobby-play)>p:nth-child(11){margin-top:6px!important;" +
+      "padding-top:6px!important;padding-bottom:6px!important;font-size:11.5px!important}",
+    /* ---------- abas Skins / Códigos no painel estreito ---------- */
+    ".lobby-scroll>div.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}",
+    ".lobby-scroll>div.grid .h-20{height:62px!important}",
+    "input[aria-label^=\"Código secreto\"]{min-height:50px!important}",
+    "div:has(>input[aria-label^=\"Código secreto\"])>button{min-height:50px!important;" +
+      "font-size:17px!important;padding-left:16px!important;padding-right:16px!important}",
+    /* atalhos laterais duplicam os botões do banner; em paisagem eles
+       cairiam em cima do painel, então saem de cena */
+    ".beta25-chips{display:none!important}",
+    /* cartão do perfil: canto inferior esquerdo, longe do painel */
+    ".fase1-pill{left:12px!important;top:auto!important;bottom:12px!important;z-index:60!important}",
+    /* ---------- diálogos e overlays dentro da altura real ---------- */
+    "[role=\"dialog\"]{align-items:center!important;padding:8px!important}",
+    "[role=\"dialog\"]>div{max-height:calc(100% - 4px)!important;" +
+      "max-width:min(520px,100%)!important;border-radius:24px!important}",
+    "[class~=\"z-50\"]{padding:8px!important}",
+    "[class~=\"z-50\"]>div{max-height:calc(100% - 4px)!important;overflow-y:auto!important}",
+    /* ---------- HUD da partida sem tampar o meio da tela ---------- */
+    ".hud-weapon{bottom:11.4rem!important}",
+    ".hud-slots{max-width:min(540px,62%)!important}",
+    "[class~=\"top-16\"]{top:52px!important;max-width:min(300px,44%)!important}",
+    "[style*=\"bottom: 196px\"]{bottom:148px!important;width:min(400px,64%)!important}"
+  ];
+
+  var css =
+    rules.map(function (r) { return ".rotated-landscape " + r; }).join("") +
+    "@media (orientation:landscape) and (max-height:540px){" + rules.join("") + "}";
+  var styleEl = document.createElement("style");
+  styleEl.textContent = css;
+  document.head.appendChild(styleEl);
 })();
 
 </script>
