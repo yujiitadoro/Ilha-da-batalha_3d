@@ -5906,8 +5906,13 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
   var toastBox = el("div",
     "position:absolute;left:50%;top:118px;transform:translateX(-50%);z-index:92;display:flex;" +
     "flex-direction:column;align-items:center;gap:6px;pointer-events:none;width:max-content;max-width:92%");
+  toastBox.className = "ilha-toast-box25";
   uiRoot.appendChild(toastBox);
   function ownToast(msg, color) {
+    /* sem empilhar o mesmo aviso várias vezes (bug das barras repetidas) */
+    for (var i = 0; i < toastBox.children.length; i++)
+      if (toastBox.children[i].textContent === msg) return;
+    while (toastBox.children.length >= 2) toastBox.firstChild.remove();
     var t = el("div",
       "background:rgba(8,10,28,.92);color:" + (color || "#e2e8f0") + ";font:800 14px system-ui,sans-serif;" +
       "padding:9px 16px;border-radius:999px;border:2px solid rgba(255,255,255,.3);text-align:center;" +
@@ -7501,7 +7506,7 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
         : isOwner
         ? "<span style='background:linear-gradient(180deg,#fde047,#d97706);color:#451a03;padding:2px 10px;border-radius:999px'>👑 OWNER</span>"
         : "") +
-      "<span>Nv " + levelOf(p) + "</span>" +
+      "<span>Nv " + (window.__ilhaXp ? window.__ilhaXp.info().level : levelOf(p)) + "</span>" +
       (isMega ? "" :
         "<span style='opacity:.75'>·</span><span>" + (skin ? skin.name : "Soldado") + "</span>") +
       "<span style='opacity:.75'>·</span><span>🪙 " +
@@ -9951,6 +9956,11 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
 
   window.__ilhaFase2 = {
     version: "fase2",
+    setName: function (n) {
+      var clean = cleanName(n);
+      if (!clean || clean === st2.name) return;
+      st2.name = clean; save2(); updateLobbyBtn();
+    },
     openPanel: openPanel,
     closePanel: closePanel,
     createRoom: createRoom,
@@ -18210,6 +18220,7 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
     rankEl.className = "rank";
     panel.appendChild(rankEl);
     var extra = document.createElement("div");
+    extra.className = "ilha-modos-extra";
     extra.style.cssText = "display:flex;gap:6px;margin-top:7px";
     [["🎯 Missões", function () { if (window.__ilhaOpen25) window.__ilhaOpen25(); }],
      ["🕺 Emote", function () { if (window.__ilhaDance25) window.__ilhaDance25(); }]]
@@ -18223,6 +18234,12 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
     });
     panel.appendChild(extra);
     paintPanel();
+    /* celular em pé: começa recolhido (só o modo atual + atalhos),
+       senão a grade de modos tampa o personagem e o resto do lobby */
+    if (window.innerWidth <= 640 && window.innerHeight > window.innerWidth) {
+      panel.classList.add("closed");
+      h.textContent = "🎮 " + modeDef(selected).label.toUpperCase() + " ▸";
+    }
     return panel;
   }
 
@@ -18258,7 +18275,8 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
         "flex:1.25;min-height:46px;border:none;border-radius:16px;cursor:pointer;" +
         "background:linear-gradient(180deg,#f59e0b,#d97706);color:#fff;" +
         "font:900 12px system-ui,sans-serif;padding:8px 2px;white-space:nowrap";
-      cfgTab.textContent = "⚙️ Configurações";
+      cfgTab.textContent = "⚙️ Config.";
+      cfgTab.title = "Configurações";
       cfgTab.addEventListener("click", function () {
         if (window.__ilhaOpenSettings) window.__ilhaOpenSettings();
       });
@@ -20108,7 +20126,12 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
         return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
       });
     }
+    var lastToastMsg = "", lastToastAt = 0;
     function toast(msg, color) {
+      /* o mesmo aviso da nuvem não empilha várias barras na tela */
+      var now = Date.now();
+      if (msg === lastToastMsg && now - lastToastAt < 12000) return;
+      lastToastMsg = msg; lastToastAt = now;
       if (window.__ilhaToast25) {
         try { window.__ilhaToast25(msg, color || "#67e8f9"); return; } catch (e) {}
       }
@@ -20296,6 +20319,10 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
           var fase2 = JSON.parse(localStorage.getItem("ilha-fase2-v1") || "{}") || {};
           if (prog.name) fase2.name = prog.name;
           localStorage.setItem("ilha-fase2-v1", JSON.stringify(fase2));
+          /* sem isso o nome em memória (Jogador583) brigava com o da
+             conta (Dono ryan) e a sincronização entrava em loop */
+          if (prog.name && window.__ilhaFase2 && window.__ilhaFase2.setName)
+            window.__ilhaFase2.setName(prog.name);
         } catch (e) {}
       } catch (e) {}
       applyingCloud = false;
@@ -20617,14 +20644,19 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
       var sameDevice = !!(lastSync && lastSync.uid === user.uid);
       var merged = mergeProgress(local, remote,
         sameDevice ? lastSync : null, sameDevice);
-      var before = progressHash(local);
+      /* compara já com os tetos da nuvem: moedas ∞ no aparelho viram
+         2.000.000 no documento, e comparar sem o teto fazia escrever
+         de novo a cada snapshot (loop de barras "nuvem: Nv 999…") */
+      var mergedClamped = progressHash(clampProgress(merged, isMegaCloud()));
+      var localClamped = progressHash(clampProgress(local, isMegaCloud()));
+      var remoteClamped = progressHash(clampProgress(remote, isMegaCloud()));
       applyProgress(merged);
       saveLastSync(merged);
-      if (progressHash(merged) !== before)
+      if (mergedClamped !== localClamped)
         toast("☁️ Progresso atualizado pela nuvem: ⭐ Nv " +
           levelInfo(merged.xp).level + " · 🪙 " + fmtCoins(merged.coins) +
           " · 👕 " + merged.skins.length + " skins", "#67e8f9");
-      if (progressHash(merged) !== progressHash(remote)) {
+      if (mergedClamped !== remoteClamped) {
         FB.fs.updateDoc(FB.fs.doc(db, "users", user.uid), cloudFields(merged))
           .catch(function () {});
       }
@@ -21496,14 +21528,18 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
       var title, sub;
       if (user && myDoc) {
         title = "☁️ " + (myDoc.name || "Minha conta");
-        sub = "⭐ Nv " + levelInfo(myDoc.xp).level +
-          " · Amigos e ranking · v" + VERSION;
+        var localXp = 0;
+        try { localXp = window.__ilhaXp ? window.__ilhaXp.info().xp : 0; }
+        catch (e) {}
+        sub = "⭐ Nv " +
+          levelInfo(Math.max(num(myDoc.xp), num(localXp))).level +
+          " · Amigos · v" + VERSION;
       } else if (user || status === "conectando") {
         title = "☁️ Conectando…";
         sub = "Versão " + VERSION + " · contas online";
       } else {
         title = "☁️ CONTA ONLINE";
-        sub = "Versão " + VERSION + " · amigos e ranking";
+        sub = "Versão " + VERSION + " · amigos/ranking";
       }
       var n = badgeCount();
       var html = "<b>" + esc(title) + "</b><span>" + esc(sub) + "</span>" +
@@ -21563,7 +21599,7 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
         (user && d.uid === user.uid ? " (você)" : ""))).className = "fb2-pname";
       mid.appendChild(el("div", "",
         (online ? "🟢 online" : "⚪ offline") +
-        " · ⭐ Nv " + (d.level || levelInfo(d.xp).level) +
+        " · ⭐ Nv " + Math.max(num(d.level), levelInfo(d.xp).level) +
         " · 🏆 " + num(d.wins) + " vitórias" +
         (d.roomCode ? " · 🎮 na sala " + esc(d.roomCode) : "")))
         .className = "fb2-psub";
@@ -22050,7 +22086,7 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
         esc(d.name || "Jogador") +
           (user && d.uid === user.uid ? " (você)" : ""))).className = "fb2-pname";
         mid.appendChild(el("div", "",
-          "⭐ Nv " + (d.level || levelInfo(d.xp).level) +
+          "⭐ Nv " + Math.max(num(d.level), levelInfo(d.xp).level) +
           " · 🏆 " + num(d.wins) + " vitórias · 🎯 " + num(d.kills) +
           " eliminações · " + num(d.matches) + " partidas"))
           .className = "fb2-psub";
@@ -22145,7 +22181,7 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
         "👑 Controlando: " + esc(d.name || "Jogador")));
       box.appendChild(el("div", "",
         "🪙 " + fmtCoins(d.coins) + " moedas · ⭐ Nv " +
-        (d.level || levelInfo(d.xp).level) + " (" + num(d.xp) + " XP) · 👕 " +
+        Math.max(num(d.level), levelInfo(d.xp).level) + " (" + num(d.xp) + " XP) · 👕 " +
         uniq(d.skins).length + " skins · código " + esc(d.friendCode || "—")))
         .className = "fb2-psub";
       var row = el("div", "margin-top:10px");
@@ -22527,6 +22563,323 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
       _rules: FIRESTORE_RULES
     };
   })();
+
+  /* =====================================================================
+     CORREÇÃO: LOBBY BUGADO NO CELULAR EM PÉ (portrait)
+     ---------------------------------------------------------------------
+     Print do dono (conta logada, Miku Neon): barras de nuvem repetidas
+     empilhadas, selo MEGA OWNER e botão Música cortados, aba
+     Configurações fora da tela, cartão NÍVEL tampando o JOGAR SOLO,
+     painel SOLO cobrindo o personagem e nível inconsistente.
+     Causas corrigidas nas camadas acima: loop de sincronização da
+     nuvem (moedas ∞ × teto do documento + nome em memória brigando
+     com o da conta) gerando aviso atrás de aviso, e nível do cartão
+     calculado por outra fórmula. Aqui fica o layout em pé:
+     topo compacto (título, moedas, selo e Música cabendo inteiros),
+     seletor de modos recolhido à esquerda, sala + nível à direita,
+     abas menores cabendo as cinco, avisos logo acima do painel
+     (máx. 2, sem repetir) e personagem livre no meio. O selo do
+     perfil (fase1-pill) duplica o selo do topo + nível + moedas,
+     então em pé ele sai de cena — fica um selo só, bem posicionado.
+     Paisagem/tela virada e PC não mudam. Saves, Firebase, skins
+     exclusivas e Miku Miku Beam intactos.
+     ===================================================================== */
+  (function () {
+    "use strict";
+    var P = "html.ilha-portrait-fix ";
+    var css =
+      /* ---------- topo: título + moedas + selo + Música cabendo ---------- */
+      P + ".lobby-head{padding:6px 10px 0!important;gap:6px!important}" +
+      P + ".lobby-head>div{padding-top:4px!important;min-width:0}" +
+      P + ".lobby-title{font-size:21px!important;line-height:.95!important}" +
+      P + ".lobby-head>div:last-child{max-width:62vw;gap:4px!important}" +
+      P + ".lobby-head>div:last-child>div:first-child{padding:4px 10px 4px 8px!important}" +
+      P + ".lobby-head>div:last-child>div:first-child span{font-size:15px!important}" +
+      P + ".lobby-head>div:last-child>span{font-size:9.5px!important;" +
+      "padding:3px 8px!important;white-space:nowrap;max-width:100%}" +
+      P + ".lobby-head>div:last-child>span svg{width:11px;height:11px}" +
+      P + ".lobby-music{min-height:44px!important;padding:5px 10px!important;" +
+      "gap:6px!important;max-width:100%}" +
+      P + ".lobby-music svg{width:20px;height:20px}" +
+      P + ".lobby-music .game-font{font-size:15px!important}" +
+      P + ".lobby-music-track{max-width:98px!important;font-size:10px!important}" +
+      P + ".lobby-music .eq-bars{display:none!important}" +
+      /* ---------- esquerda: seletor de modos compacto ---------- */
+      P + ".ilha-modos{left:8px!important;" +
+      "top:calc(var(--ilha-head-h,104px) + 8px)!important;width:172px!important;" +
+      "max-width:47vw!important;padding:8px!important;z-index:70!important;" +
+      "border-radius:18px!important;box-sizing:border-box}" +
+      P + ".ilha-modos h3{font-size:14px!important}" +
+      P + ".ilha-modos .sub{font-size:10.5px!important}" +
+      P + ".ilha-modos button{min-height:38px!important;padding:5px 3px!important}" +
+      P + ".ilha-modos button b{font-size:12.5px!important}" +
+      P + ".ilha-modos button span{font-size:9.5px!important}" +
+      P + ".ilha-modos .ilha-loja-btn{min-height:40px!important;" +
+      "margin-top:6px!important;font-size:13.5px!important}" +
+      P + ".ilha-modos .fb2-btn{min-height:44px!important;margin-top:6px!important;" +
+      "padding:5px 8px!important}" +
+      P + ".ilha-modos .fb2-btn b{font-size:12.5px!important}" +
+      P + ".ilha-modos .fb2-btn span{font-size:10px!important}" +
+      /* ---------- direita: sala com amigos + cartão de nível ---------- */
+      P + ".mp2-btn{left:auto!important;right:8px!important;" +
+      "top:calc(var(--ilha-head-h,104px) + 8px)!important;bottom:auto!important;" +
+      "width:172px!important;max-width:47vw!important;min-height:52px!important;" +
+      "padding:7px 10px!important;border-radius:16px!important;box-sizing:border-box}" +
+      P + ".mp2-btn .mp2-btn-title{font-size:14px!important;white-space:nowrap;" +
+      "overflow:hidden;text-overflow:ellipsis}" +
+      P + ".mp2-btn .mp2-btn-sub{font-size:10.5px!important;white-space:nowrap;" +
+      "overflow:hidden;text-overflow:ellipsis}" +
+      P + "#ilha-xp-chip{left:auto!important;right:8px!important;" +
+      "top:calc(var(--ilha-head-h,104px) + 68px)!important;bottom:auto!important;" +
+      "width:172px!important;max-width:47vw!important;min-width:0!important;" +
+      "z-index:69!important;padding:6px 10px!important;box-sizing:border-box}" +
+      /* selo do perfil duplicado sai de cena em pé (fica o do topo) */
+      P + ".fase1-pill{display:none!important}" +
+      /* ---------- painel de baixo: abas cabendo + botões compactos ---------- */
+      P + "div:has(>div>.lobby-scroll){padding-left:8px!important;padding-right:8px!important}" +
+      P + "div:has(>button[aria-label^='Aba ']){gap:4px!important;padding:6px!important}" +
+      /* ícone em cima, nome embaixo: as cinco abas cabem inteiras */
+      P + "button[aria-label^='Aba ']{flex:1 1 0!important;min-width:0!important;" +
+      "flex-direction:column!important;min-height:50px!important;" +
+      "padding:4px 1px!important;font-size:10.5px!important;" +
+      "gap:1px!important;border-radius:14px!important}" +
+      P + "button[aria-label^='Aba '] svg{width:15px;height:15px;flex:0 0 auto}" +
+      P + "button[aria-label^='Aba '] span{white-space:nowrap;overflow:hidden;" +
+      "text-overflow:ellipsis;min-width:0;max-width:100%}" +
+      P + "button[aria-label='Aba Configurações']{flex:1.25 1 0!important;" +
+      "justify-content:center!important}" +
+      P + ".lobby-scroll{max-height:42dvh!important;padding:4px 14px 12px!important}" +
+      P + ".lobby-scroll .game-font.text-2xl{font-size:21px!important}" +
+      P + ".lobby-play{min-height:60px!important;font-size:23px!important;margin-top:8px!important}" +
+      P + "button[aria-label^='Baixar ou enviar']," +
+      P + "button[aria-label^='Virar a tela']," +
+      P + "button[aria-label^='Voltar a tela']{min-height:48px!important;" +
+      "font-size:14.5px!important;padding-top:8px!important;padding-bottom:8px!important}" +
+      /* ---------- avisos: acima do painel, no máximo 2, sem cortar ---------- */
+      P + ".ilha-toast-stack{width:calc(100% - 16px)!important;max-width:430px!important;" +
+      "padding-left:0!important;padding-right:0!important;z-index:85!important}" +
+      P + ".ilha-in-lobby .ilha-toast-stack{top:auto!important;" +
+      "bottom:calc(var(--ilha-lobby-panel-h,330px) + 8px)!important}" +
+      P + ".toast-in{font-size:12.5px!important;line-height:1.35!important;" +
+      "padding:7px 12px!important;border-radius:16px!important;max-width:100%}" +
+      P + ".ilha-toast-stack>.toast-in:nth-last-child(n+3){display:none!important}" +
+      P + ".ilha-toast-box25{width:calc(100% - 16px)!important;max-width:430px!important}" +
+      P + ".ilha-in-lobby .ilha-toast-box25{top:auto!important;" +
+      "bottom:calc(var(--ilha-lobby-panel-h,330px) + 8px)!important}" +
+      /* ajudante BOOYAH não fica atrás do painel do lobby */
+      P + ".ilha-in-lobby .ilha-booyah{bottom:calc(var(--ilha-lobby-panel-h,330px) + 8px)!important;" +
+      "max-width:92vw!important}" +
+      P + ".ilha-booyah .bubble{font-size:13px!important}";
+    /* a classe ilha-in-lobby fica no <html> junto da ilha-portrait-fix */
+    css = css.replace(/html\.ilha-portrait-fix \.ilha-in-lobby/g,
+      "html.ilha-portrait-fix.ilha-in-lobby");
+    var styleEl = document.createElement("style");
+    styleEl.textContent = css;
+    document.head.appendChild(styleEl);
+
+    var wasPortrait = false, lastHeadH = 0, lastPanelH = 0;
+    var lastToastMsg = "", lastToastAt = 0;
+
+    function isPortraitPhone() {
+      return window.innerWidth <= 640 &&
+        window.innerHeight > window.innerWidth &&
+        !document.querySelector(".rotated-landscape");
+    }
+    /* mesmo aviso não empilha barra atrás de barra */
+    function wrapToast() {
+      var fn = window.__ilhaToast25;
+      if (!fn || fn.__ilhaDedup) return;
+      var wrapped = function (msg, color) {
+        var now = Date.now();
+        if (msg === lastToastMsg && now - lastToastAt < 5000) return;
+        lastToastMsg = msg; lastToastAt = now;
+        return fn(msg, color);
+      };
+      wrapped.__ilhaDedup = true;
+      window.__ilhaToast25 = wrapped;
+    }
+    function dedupe(sel) {
+      var nodes = document.querySelectorAll(sel);
+      for (var i = 1; i < nodes.length; i++) nodes[i].remove();
+    }
+    function tick() {
+      var portrait = isPortraitPhone();
+      var root = document.documentElement;
+      root.classList.toggle("ilha-portrait-fix", portrait);
+      wrapToast();
+      var scroll = document.querySelector(".lobby-scroll");
+      root.classList.toggle("ilha-in-lobby", !!scroll);
+      if (!portrait) { wasPortrait = false; return; }
+      /* entrou em pé: recolhe a grade de modos uma vez (o dono pode
+         expandir tocando no nome do modo, e aí fica como ele deixou) */
+      if (!wasPortrait) {
+        var modos = document.querySelector(".ilha-modos");
+        if (modos && !modos.classList.contains("closed")) {
+          var h = modos.querySelector("h3");
+          if (h) h.click();
+        }
+      }
+      wasPortrait = true;
+      /* alturas reais pro posicionamento sem sobreposição */
+      var head = document.querySelector(".lobby-head");
+      if (head) {
+        var hh = Math.round(head.getBoundingClientRect().height);
+        if (hh && Math.abs(hh - lastHeadH) > 1) {
+          lastHeadH = hh;
+          root.style.setProperty("--ilha-head-h", hh + "px");
+        }
+      }
+      if (scroll && scroll.parentElement && scroll.parentElement.parentElement) {
+        var ph = Math.round(
+          scroll.parentElement.parentElement.getBoundingClientRect().height);
+        if (ph && Math.abs(ph - lastPanelH) > 1) {
+          lastPanelH = ph;
+          root.style.setProperty("--ilha-lobby-panel-h", ph + "px");
+        }
+      }
+      /* marca a pilha de avisos do React pra posicionar/limitar */
+      var toasts = document.querySelectorAll(".toast-in");
+      for (var i = 0; i < toasts.length; i++) {
+        var parent = toasts[i].parentElement;
+        if (parent && String(parent.className).indexOf("top-[16%]") >= 0 &&
+            !parent.classList.contains("ilha-toast-stack"))
+          parent.classList.add("ilha-toast-stack");
+      }
+      /* nada duplicado no lobby */
+      dedupe(".ilha-modos");
+      dedupe("#ilha-xp-chip");
+      dedupe(".fase1-pill");
+      dedupe(".mp2-btn");
+      dedupe(".ilha-modos .fb2-btn");
+      dedupe(".ilha-modos .ilha-loja-btn");
+    }
+    tick();
+    setInterval(tick, 650);
+    window.addEventListener("resize", tick);
+    window.addEventListener("orientationchange", function () {
+      setTimeout(tick, 120);
+    });
+  })();
+  /* =====================================================================
+     LOBBY EM PÉ LIMPO — rodada de melhorias (Versão 2.0 oficial)
+     ---------------------------------------------------------------------
+     A correção anterior já tirava duplicados, mas os dois painéis
+     laterais (172px cada) somados ocupavam a largura toda do celular
+     e o painel de baixo (42dvh) comia o meio da tela: o personagem
+     continuava escondido. Agora, só em pé (paisagem/PC intactos):
+     - painéis laterais estreitos (150px/43vw) e curtos, com vão no
+       meio e faixa livre entre eles e o painel de baixo;
+     - painel de baixo mais baixo (31dvh), sem o rótulo/status do
+       modo duplicados: JOGAR aparece inteiro sem rolar;
+     - um único cartão de nível (#ilha-xp-chip): o selo do perfil
+       continua fora e o "Nv" repetido do botão da conta some em pé;
+       o nível exibido usa o maior XP entre nuvem e aparelho, então
+       não aparece Nv 1 num lugar e Nv 999 no outro;
+     - abas menores com nome sempre visível (as cinco cabem, incl.
+       Configurações), botões que não se tampam;
+     - desempenho no celular intermediário: sem backdrop-blur nos
+       painéis grandes e sem o pulso animado do JOGAR em pé (sombra
+       fixa), resolução do jogo intocada (sem voltar o borrão).
+     Saves, Firebase, Owner/Mega Owner, códigos, skins exclusivas,
+     missões/loja/baú, editor de HUD, caças, mapa e SEO intactos.
+     ===================================================================== */
+  (function () {
+    "use strict";
+    var P = "html.ilha-portrait-fix ";
+    var css =
+      /* ---------- topo mais baixo: título, moedas, selo, Música ---------- */
+      P + ".lobby-head{padding:4px 8px 0!important}" +
+      P + ".lobby-title{font-size:19px!important}" +
+      P + ".lobby-head>div:last-child{max-width:58vw}" +
+      P + ".lobby-head>div:last-child>div:first-child span{font-size:14px!important}" +
+      P + ".lobby-head>div:last-child>span{font-size:9px!important;padding:2px 7px!important}" +
+      P + ".lobby-music{min-height:40px!important;padding:4px 9px!important}" +
+      P + ".lobby-music .game-font{font-size:14px!important}" +
+      P + ".lobby-music-track{max-width:84px!important;font-size:9.5px!important}" +
+      /* ---------- esquerda: modos estreito e curto ---------- */
+      P + ".ilha-modos{left:8px!important;width:150px!important;max-width:43vw!important;" +
+      "top:calc(var(--ilha-head-h,100px) + 6px)!important;padding:7px!important;z-index:86!important;" +
+      "backdrop-filter:none!important;-webkit-backdrop-filter:none!important;" +
+      "max-height:calc(100dvh - var(--ilha-head-h,100px) - " +
+      "var(--ilha-lobby-panel-h,300px) - 18px);overflow-y:auto}" +
+      P + ".ilha-modos h3{font-size:13px!important}" +
+      P + ".ilha-modos button{min-height:36px!important}" +
+      P + ".ilha-modos button b{font-size:12px!important}" +
+      P + ".ilha-modos button span{font-size:9px!important}" +
+      P + ".ilha-modos-extra{gap:5px!important;margin-top:6px!important}" +
+      P + ".ilha-modos-extra button{min-height:36px!important;padding:3px 1px!important}" +
+      P + ".ilha-modos-extra button b{font-size:11px!important}" +
+      P + ".ilha-modos .ilha-loja-btn{min-height:36px!important;margin-top:6px!important;" +
+      "font-size:13px!important}" +
+      P + ".ilha-modos .fb2-btn{min-height:40px!important;margin-top:6px!important;" +
+      "padding:5px 8px!important}" +
+      P + ".ilha-modos .fb2-btn b{font-size:12px!important}" +
+      P + ".ilha-modos .fb2-btn span{font-size:9.5px!important}" +
+      /* ---------- direita: sala + único cartão de nível ---------- */
+      P + ".mp2-btn{right:8px!important;width:150px!important;max-width:43vw!important;" +
+      "top:calc(var(--ilha-head-h,100px) + 6px)!important;min-height:48px!important;" +
+      "padding:6px 9px!important}" +
+      P + ".mp2-btn .mp2-btn-title{font-size:13px!important}" +
+      P + ".mp2-btn .mp2-btn-sub{font-size:9.5px!important}" +
+      P + "#ilha-xp-chip{right:8px!important;width:150px!important;max-width:43vw!important;" +
+      "top:calc(var(--ilha-head-h,100px) + 60px)!important;padding:6px 9px!important;" +
+      "font-size:12px!important}" +
+      P + "#ilha-xp-chip>span:last-child{font-size:10px!important}" +
+      P + ".fase1-pill{display:none!important}" +
+      /* ---------- painel de baixo: mais baixo, JOGAR inteiro ---------- */
+      P + "div:has(>.lobby-scroll){backdrop-filter:none!important;" +
+      "-webkit-backdrop-filter:none!important;border-radius:22px!important}" +
+      P + "button[aria-label^='Aba ']{min-height:48px!important;font-size:10.5px!important}" +
+      P + "button[aria-label^='Aba '] span{display:block!important}" +
+      P + "button[aria-label='Aba Configurações']{flex:1.3 1 0!important}" +
+      P + ".lobby-scroll{max-height:31dvh!important;padding:2px 12px 10px!important}" +
+      P + ".lobby-scroll .game-font.text-2xl{font-size:18px!important}" +
+      /* rótulo e status do modo duplicam o seletor da esquerda */
+      P + ".lobby-scroll>div:has(>.lobby-play)>div:nth-child(4)," +
+      P + ".lobby-scroll>div:has(>.lobby-play)>p:nth-child(6){display:none!important}" +
+      P + ".lobby-play{min-height:58px!important;font-size:22px!important;margin-top:6px!important;" +
+      "animation:none!important;box-shadow:0 10px 26px rgba(249,115,22,.45)!important}" +
+      P + "button[aria-label^='Baixar ou enviar']," +
+      P + "button[aria-label^='Virar a tela']," +
+      P + "button[aria-label^='Voltar a tela']{min-height:44px!important;" +
+      "font-size:13.5px!important;margin-top:6px!important;" +
+      "padding-top:7px!important;padding-bottom:7px!important}" +
+      P + ".lobby-scroll>div:has(>.lobby-play)>p:nth-child(11){margin-top:6px!important;" +
+      "padding-top:6px!important;padding-bottom:6px!important;font-size:11.5px!important}" +
+      /* ajudante menor, sem tampar o personagem */
+      P + ".ilha-booyah .cat svg{width:48px;height:48px}" +
+      P + ".ilha-booyah .bubble{font-size:12.5px!important;max-width:70vw}" +
+      /* celular baixo em pé: painel ainda mais enxuto */
+      "@media (max-height:640px){" +
+      P + ".lobby-scroll{max-height:26dvh!important}" +
+      P + ".lobby-music-track{display:none!important}}";
+    var styleEl = document.createElement("style");
+    styleEl.textContent = css;
+    document.head.appendChild(styleEl);
+
+    function dedupe(sel) {
+      var nodes = document.querySelectorAll(sel);
+      for (var i = 1; i < nodes.length; i++) nodes[i].remove();
+    }
+    function tick() {
+      if (!document.documentElement.classList.contains("ilha-portrait-fix"))
+        return;
+      /* nada duplicado flutuando no lobby em pé */
+      dedupe(".ilha-toast-box25");
+      dedupe(".ilha-booyah");
+      dedupe(".ilha-miku-beam-btn");
+      dedupe(".beta25-chips");
+      /* um nível só na tela: o cartão da direita. O botão da conta
+         fica com nome/amigos, sem repetir "Nv" ao lado do cartão. */
+      var sub = document.querySelector(".ilha-modos .fb2-btn span");
+      if (sub && /Nv \d+/.test(sub.textContent))
+        sub.textContent = sub.textContent.replace(/⭐ Nv \d+ · /, "");
+    }
+    tick();
+    setInterval(tick, 650);
+    window.addEventListener("resize", tick);
+  })();
+
 </script>
 </body>
 </html>
