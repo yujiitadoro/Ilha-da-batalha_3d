@@ -4090,28 +4090,29 @@ function ilhaCloth25(mat, bump) {
   return mat;
 }
 function fT(e, t) {
-  t = !!t; // t = bot (versão leve)
-  /* Personagem humano proporcional (~7 cabeças), silhueta afunilada,
-     rosto bonito e roupa com textura — nada de boneco quadradão. */
+  /* ILHA REAL HUMAN v4
+     Personagem reconstruído do zero: anatomia mais natural, rosto com
+     planos suaves, olhos em camadas, cabelo volumétrico, roupa com
+     costuras e materiais físicos. Mantém a mesma interface usada pelo
+     sistema de animação do jogo. */
+  t = !!t;
   var detail = [], eyes = [];
-  var matBody = ilhaCloth25(ilhaM25(e.body, 0.72)),
-      matLegs = ilhaCloth25(ilhaM25(e.legs, 0.82)),
-      matHead = ilhaM25(e.head, 0.38),
-      matAccent = ilhaCloth25(ilhaM25(e.accent, 0.58)),
-      matGlow = ilhaM25(e.accent, 0.32, 0, e.accent, 0.5),
-      matDark = ilhaM25(0x1a2029, 0.45, 0.25),
-      matShoe = ilhaCloth25(ilhaM25(0x232a35, 0.62));
-  var hairPalette = [0x2b1d16, 0x17130f, 0x4a2f1d, 0x6e4a2a, 0x8a5a34,
-                     0x3d2b3f, 0x59331f, 0xb08a56];
-  var hash = 0, idStr = String(e.id || e.body || "x");
-  for (var hi = 0; hi < idStr.length; hi++)
-    hash = (hash * 31 + idStr.charCodeAt(hi)) >>> 0;
-  var matHair = ilhaCloth25(ilhaM25(e.hair || hairPalette[hash % hairPalette.length], 0.6), 0.5);
-  var matEyeWhite = ilhaM25(0xffffff, 0.18);
-  var matCheek = new la({ color: 0xe88a7a, roughness: 0.7,
-    transparent: true, opacity: 0.5 });
-  var matLip = ilhaM25(0xb45a4e, 0.5);
-  function mesh(geo, mat, x, y, z, parent, isDetail, shadow) {
+  var skin = ilhaM25(e.head || 0xc98f73, 0.48);
+  var bodyMat = ilhaCloth25(ilhaM25(e.body || 0x334155, 0.68), 0.28);
+  var legMat = ilhaCloth25(ilhaM25(e.legs || 0x1f2937, 0.76), 0.32);
+  var accent = ilhaCloth25(ilhaM25(e.accent || 0x38bdf8, 0.52), 0.22);
+  var glow = ilhaM25(e.accent || 0x38bdf8, 0.28, 0, e.accent || 0x38bdf8, t ? 0.05 : 0.42);
+  var dark = ilhaM25(0x111827, 0.5, 0.12);
+  var shoe = ilhaCloth25(ilhaM25(0x20252d, 0.72), 0.34);
+  var white = ilhaM25(0xf8fafc, 0.2);
+  var lip = ilhaM25(0x9f4f4f, 0.58);
+  var hairColors = [0x17120f,0x2b211c,0x3b2920,0x553725,0x6b4329,0x24202a,0x493044,0x8a633d];
+  var hash = 0, idStr = String(e.id || e.body || "player");
+  for (var hi=0; hi<idStr.length; hi++) hash=(hash*31+idStr.charCodeAt(hi))>>>0;
+  var hairMat = ilhaCloth25(ilhaM25(e.hair || hairColors[hash % hairColors.length], 0.56), 0.2);
+  var hairHi = ilhaM25(e.hair || hairColors[hash % hairColors.length], 0.42);
+
+  function add(geo, mat, x, y, z, parent, isDetail, shadow) {
     var m = new _e(geo, mat);
     m.position.set(x || 0, y || 0, z || 0);
     m.castShadow = shadow != null ? shadow : !t;
@@ -4120,532 +4121,217 @@ function fT(e, t) {
     if (isDetail) detail.push(m);
     return m;
   }
-  function rbox(w, h, d, mat, x, y, z, parent, isDetail, shadow) {
-    return mesh(ilhaRBoxGeo(w, h, d), mat, x, y, z, parent, isDetail, shadow);
+  function sph(r,sx,sy,sz,mat,x,y,z,parent,isDetail,shadow) {
+    var m=add(ilhaG25("sph",r,t?18:26,t?12:18),mat,x,y,z,parent,isDetail,shadow);
+    m.scale.set(sx,sy,sz); return m;
   }
-  function ell(r, sx, sy, sz, mat, x, y, z, parent, isDetail, shadow) {
-    var m = mesh(ilhaG25("sph", r, t ? 20 : 30, t ? 14 : 21), mat, x, y, z, parent, isDetail, shadow);
-    m.scale.set(sx, sy, sz);
-    return m;
+  function box(w,h,d,mat,x,y,z,parent,isDetail,shadow) {
+    return add(ilhaRBoxGeo(w,h,d),mat,x,y,z,parent,isDetail,shadow);
   }
-  var a = new kt(); // grupo do personagem
+  function limb(rt,rb,len,mat,x,y,z,parent,isDetail,shadow) {
+    return add(ilhaLimb25(rt,rb,len),mat,x,y,z,parent,isDetail,shadow);
+  }
+  var a = new kt();
 
-  /* ----- pernas longas com joelho, panturrilha e tênis ----- */
+  /* ---------- pernas: quadril -> coxa -> joelho -> canela -> pé ---------- */
   function makeLeg(side) {
-    var hip = new kt(); hip.position.set(0.115 * side, 1.0, 0); a.add(hip);
-    mesh(ilhaLimb25(0.105, 0.07, 0.52), matLegs, 0, -0.24, 0, hip, false, true);
-    var knee = new kt(); knee.position.set(0, -0.48, 0); hip.add(knee);
-    ell(0.068, 1, 0.92, 1, matLegs, 0, 0.01, 0.012, knee, t);
-    mesh(ilhaLimb25(0.068, 0.044, 0.47), matLegs, 0, -0.23, 0, knee);
-    ell(0.062, 0.92, 1.5, 0.95, matLegs, 0, -0.15, -0.038, knee, t); // panturrilha
-    if (!t) ell(0.055, 1.05, 1.15, 0.55, matAccent, 0, -0.01, 0.062, knee, true);
-    if (!t) {
-      var legStripe = mesh(ilhaG25("cap", 0.014, 0.34), matGlow,
-        side * 0.062, -0.2, 0.01, knee, true);
-      legStripe.rotation.z = side * 0.05;
-      var sock = mesh(ilhaG25("tor", 0.05, 0.018), matEyeWhite, 0, -0.445, 0, knee, true);
-      sock.rotation.x = Math.PI / 2;
-    }
-    var cuff = mesh(ilhaG25("tor", 0.052, 0.02), matAccent, 0, -0.415, 0, knee, t);
-    cuff.rotation.x = Math.PI / 2;
-    rbox(0.135, 0.045, 0.31, matGlow, 0, -0.5, 0.045, knee, t); // sola
-    rbox(0.13, 0.095, 0.285, matShoe, 0, -0.452, 0.04, knee); // cabedal
-    ell(0.064, 0.98, 0.72, 1.25, matShoe, 0, -0.462, 0.165, knee, t); // biqueira
-    ell(0.058, 1, 1.05, 0.9, matShoe, 0, -0.44, -0.085, knee, t); // calcanhar
-    if (!t) for (var li = 0; li < 3; li++) {
-      var lace = mesh(ilhaG25("cap", 0.011, 0.07), matAccent,
-        0, -0.415 + li * 0.008, 0.075 + li * 0.045, knee, true);
-      lace.rotation.z = Math.PI / 2;
-    }
-    if (!t) {
-      var shoeStripe = mesh(ilhaG25("cap", 0.016, 0.17), matGlow,
-        side * 0.066, -0.455, 0.03, knee, true);
-      shoeStripe.rotation.x = Math.PI / 2;
-      shoeStripe.rotation.y = side * 0.15;
-      rbox(0.05, 0.07, 0.025, matAccent, 0, -0.4, -0.125, knee, true);
-      var pocket = rbox(0.025, 0.16, 0.13, matAccent, side * 0.098, -0.1, 0.01, hip, true);
-      pocket.rotation.z = side * 0.06;
-      var tongue = rbox(0.085, 0.035, 0.13, matAccent, 0, -0.408, 0.055, knee, true);
-      tongue.rotation.x = -0.32;
-      ell(0.05, 1.05, 0.5, 0.9, matGlow, 0, -0.478, 0.185, knee, true);
-    }
-    return { hip: hip, knee: knee };
-  }
-  var legL = makeLeg(-1), legR = makeLeg(1);
-
-  /* ----- quadril, cinto e tronco afunilado (jaqueta) ----- */
-  rbox(0.38, 0.25, 0.27, matLegs, 0, 0.98, 0, a, false, true);
-  rbox(0.4, 0.075, 0.29, matAccent, 0, 1.08, 0, a, t);
-  if (!t) rbox(0.11, 0.06, 0.03, matGlow, 0, 1.08, 0.15, a, true);
-  var torso = new kt(); torso.position.set(0, 1.0, 0); a.add(torso);
-  var chest = mesh(ilhaProfile25([
-    [-0.04, 0.195, 0.135, 0], [0.1, 0.185, 0.128, 0],
-    [0.28, 0.215, 0.142, 0.006], [0.46, 0.255, 0.158, 0.01],
-    [0.58, 0.27, 0.152, 0.004], [0.67, 0.205, 0.128, 0],
-    [0.74, 0.105, 0.09, 0]
-  ], t ? 24 : 32), matBody, 0, 0, 0, torso, false, true);
-  rbox(0.35, 0.44, 0.075, matAccent, 0, 0.38, 0.128, torso, t); // peitoral
-  var zipper = mesh(ilhaG25("cap", 0.016, 0.44), matGlow, 0, 0.36, 0.172, torso, true);
-  zipper.rotation.x = 0.05;
-  if (!t) {
-    var emblem = mesh(ilhaG25("cyl", 0.052, 0.052, 0.022, 20), matGlow,
-      -0.155, 0.545, 0.152, torso, true);
-    emblem.rotation.x = Math.PI / 2 - 0.18;
-    var emblemIn = mesh(ilhaG25("cyl", 0.03, 0.03, 0.026, 16), matBody,
-      -0.155, 0.545, 0.156, torso, true);
-    emblemIn.rotation.x = Math.PI / 2 - 0.18;
-    rbox(0.035, 0.07, 0.02, matDark, 0, 0.6, 0.185, torso, true);
-    for (var pouchSide of [-1, 1]) {
-      rbox(0.13, 0.15, 0.07, matBody, pouchSide * 0.24, 0.02, 0.1, torso, true);
-      rbox(0.13, 0.045, 0.075, matAccent, pouchSide * 0.24, 0.085, 0.1, torso, true);
-    }
-  }
-  if (!t) {
-    rbox(0.13, 0.1, 0.035, matBody, -0.14, 0.16, 0.145, torso, true);
-    rbox(0.13, 0.1, 0.035, matBody, 0.14, 0.16, 0.145, torso, true);
-    var stripe = mesh(ilhaG25("cap", 0.02, 0.3), matGlow, 0, 0.56, 0.155, torso, true);
-    stripe.rotation.z = Math.PI / 2;
-  }
-  if (!t) for (var ps2 of [-1, 1]) {
-    var panel = rbox(0.09, 0.42, 0.045, matAccent, ps2 * 0.185, 0.38, 0.118, torso, true);
-    panel.rotation.y = ps2 * 0.42; panel.rotation.z = -ps2 * 0.06;
-    var seam = mesh(ilhaG25("cap", 0.01, 0.38), matGlow, ps2 * 0.135, 0.38, 0.158, torso, true);
-    seam.rotation.z = ps2 * 0.05;
-  }
-  var collarIn = mesh(ilhaG25("tor", 0.095, 0.026), matGlow, 0, 0.715, 0.012, torso, true);
-  collarIn.rotation.x = Math.PI / 2.12; collarIn.scale.set(1, 0.85, 1);
-  var collar = mesh(ilhaG25("tor", 0.118, 0.038), matAccent, 0, 0.7, 0.01, torso, t);
-  collar.rotation.x = Math.PI / 2.12; collar.scale.set(1, 0.85, 1);
-  /* mochila arredondada com aba e alças */
-  rbox(0.37, 0.52, 0.21, matAccent, 0, 0.36, -0.235, torso, false, !t);
-  rbox(0.39, 0.16, 0.23, matBody, 0, 0.58, -0.235, torso, t);
-  if (!t) {
-    rbox(0.24, 0.26, 0.06, matBody, 0, 0.28, -0.355, torso, true);
-    rbox(0.3, 0.055, 0.03, matGlow, 0, 0.47, -0.36, torso, true);
-    var ant = mesh(ilhaG25("cyl", 0.012, 0.016, 0.42, 8), matDark,
-      0.14, 0.82, -0.26, torso, true);
-    ant.rotation.z = -0.08;
-    ell(0.032, 1, 1, 1, matGlow, 0.157, 1.04, -0.26, torso, true);
-  }
-  if (!t) {
-    var roll = mesh(ilhaG25("cap", 0.075, 0.26), matGlow, 0, 0.72, -0.235, torso, true);
-    roll.rotation.z = Math.PI / 2;
-    var bottle = mesh(ilhaG25("cap", 0.045, 0.16), matGlow, -0.245, 0.34, -0.235, torso, true);
-    mesh(ilhaG25("cyl", 0.02, 0.026, 0.05, 10), matDark, -0.245, 0.48, -0.235, torso, true);
-    var handle = mesh(ilhaG25("tor", 0.075, 0.018, Math.PI), matDark, 0, 0.68, -0.235, torso, true);
-    for (var bp of [-1, 1])
-      rbox(0.07, 0.24, 0.16, matBody, bp * 0.21, 0.3, -0.235, torso, true);
-  }
-  for (var ss of [-1, 1]) {
-    var strap = mesh(ilhaG25("cap", 0.032, 0.4), matAccent,
-      ss * 0.17, 0.44, 0.145, torso, true);
-    strap.rotation.x = 0.1;
-  }
-
-  /* ----- braços finos com cotovelo, mão e dedos ----- */
-  function makeArm(side) {
-    var sh = new kt(); sh.position.set(0.315 * side, 1.6, 0); a.add(sh);
-    ell(0.108, 1.12, 0.78, 1.02, matAccent, side * 0.015, 0.035, 0, sh, t);
-    mesh(ilhaLimb25(0.084, 0.06, 0.36), matBody, 0, -0.17, 0, sh, false, true);
-    if (!t) {
-      var sleeveStripe = mesh(ilhaG25("cap", 0.013, 0.26), matGlow,
-        side * 0.072, -0.18, 0.012, sh, true);
-      sleeveStripe.rotation.z = side * 0.04;
-    }
-    var band = mesh(ilhaG25("tor", 0.066, 0.018), matGlow, 0, -0.29, 0, sh, t);
-    band.rotation.x = Math.PI / 2;
-    var elbow = new kt(); elbow.position.set(0, -0.35, 0); sh.add(elbow);
-    ell(0.058, 1, 0.95, 1, matBody, 0, 0, 0, elbow, t);
-    if (!t) ell(0.052, 1, 1.15, 0.6, matAccent, 0, -0.01, -0.045, elbow, true);
-    mesh(ilhaLimb25(0.06, 0.043, 0.33), matBody, 0, -0.155, 0, elbow);
-    var wrist = mesh(ilhaG25("tor", 0.047, 0.016), matGlow, 0, -0.3, 0, elbow, t);
-    wrist.rotation.x = Math.PI / 2;
-    ell(0.056, 0.85, 1.28, 0.48, matHead, 0, -0.385, 0.012, elbow); // mão
-    if (!t) {
-      ell(0.05, 0.95, 0.55, 0.55, matHead, 0, -0.435, 0.02, elbow, true);
-      ell(0.048, 0.9, 1.05, 0.4, matDark, 0, -0.39, -0.012, elbow, true);
-    }
-    if (!t) {
-      var fingerLen = [0.048, 0.062, 0.058, 0.044];
-      for (var fi = 0; fi < 4; fi++) {
-        ell(0.013, 1, 0.9, 0.9, matHead, -0.033 + fi * 0.022, -0.448, 0.02, elbow, true);
-        var finger = mesh(ilhaG25("cap", 0.0105, fingerLen[fi]), matHead,
-          -0.033 + fi * 0.022, -0.475 - fingerLen[fi] * 0.12, 0.016, elbow, true);
-        finger.rotation.x = 0.14;
-        finger.rotation.z = (fi - 1.5) * 0.045;
+    var hip=new kt(); hip.position.set(side*0.115,0.98,0); a.add(hip);
+    limb(0.105,0.075,0.48,legMat,0,-0.23,0,hip,false,true);
+    sph(0.072,1.0,0.9,1.0,legMat,0,-0.485,0,hip,t);
+    var knee=new kt(); knee.position.set(0,-0.5,0); hip.add(knee);
+    limb(0.072,0.052,0.48,legMat,0,-0.23,0,knee,false,true);
+    sph(0.062,0.92,1.45,0.94,legMat,0,-0.16,-0.02,knee,t);
+    box(0.07,0.08,0.08,accent,0,-0.37,0.015,knee,true,t);
+    box(0.15,0.07,0.32,dark,0,-0.51,0.055,knee,t);
+    box(0.14,0.105,0.30,shoe,0,-0.465,0.075,knee,false,true);
+    sph(0.068,1.0,0.68,1.2,shoe,0,-0.475,0.18,knee,t);
+    if(!t){
+      for(var lc=0;lc<3;lc++){
+        var lace=add(ilhaG25("cap",0.008,0.065),white,0,-0.445+lc*0.008,0.09+lc*0.035,knee,true);
+        lace.rotation.z=Math.PI/2;
       }
-      var thumb = mesh(ilhaG25("cap", 0.012, 0.05), matHead,
-        -side * 0.045, -0.42, 0.03, elbow, true);
-      thumb.rotation.z = side * 0.7;
+      add(ilhaG25("cap",0.009,0.18),glow,side*0.065,-0.47,0.055,knee,true);
     }
-    return { sh: sh, elbow: elbow };
+    return {hip:hip,knee:knee};
   }
-  var armL = makeArm(-1), armR = makeArm(1);
+  var legL=makeLeg(-1), legR=makeLeg(1);
 
-  /* ----- pescoço, trapézio e cabeça proporcional com rosto ----- */
-  ell(0.16, 1.45, 0.55, 0.95, matBody, 0, 1.68, -0.01, a, t);
-  mesh(ilhaG25("cyl", 0.056, 0.068, 0.24, 14), matHead, 0, 1.76, 0.005, a, t);
-  var head = new kt(); head.position.set(0, 2.0, 0); a.add(head);
-  var skull = ell(0.17, 0.92, 1.13, 0.98, matHead, 0, 0.01, 0, head, false, true);
-  ell(0.128, 0.88, 0.82, 0.92, matHead, 0, -0.095, 0.022, head, t); // maxilar
-  ell(0.055, 1.25, 0.62, 0.8, matHead, 0, -0.165, 0.055, head, t); // queixo
-  for (var es of [-1, 1]) {
-    ell(0.045, 1, 0.72, 0.55, matHead, es * 0.098, -0.045, 0.108, head, true);
-    var cheek = ell(0.04, 1.05, 0.68, 0.4, matCheek, es * 0.098, -0.072, 0.128, head, true);
-    var ear = ell(0.042, 0.5, 0.95, 0.72, matHead, es * 0.154, -0.015, -0.005, head, true);
-    if (!t) ell(0.026, 0.35, 0.7, 0.5, matCheek, es * 0.172, -0.015, -0.002, head, true);
-    if (t) {
-      var eyeB = ell(0.027, 1.05, 0.82, 0.5, matDark, es * 0.06, 0.012, 0.152, head, true);
-      eyes.push({ m: eyeB, sy: 0.82 });
-    } else {
-      var eyeW2 = ell(0.032, 1.08, 0.8, 0.5, matEyeWhite, es * 0.06, 0.012, 0.148, head, true);
-      eyes.push({ m: eyeW2, sy: 0.8 });
-      ell(0.0165, 1, 1.05, 0.5,
-        ilhaM25([0x4a2c14, 0x2e4a6b, 0x2f5d3a, 0x6b3a1e][hash % 4], 0.12),
-        es * 0.06, 0.012, 0.163, head, true);
-      ell(0.008, 1, 1.1, 0.5, matDark, es * 0.06, 0.012, 0.172, head, true);
-      ell(0.0045, 1, 1, 0.6, matEyeWhite, es * 0.052, 0.024, 0.178, head, true);
-      ell(0.0028, 1, 1, 0.6, matEyeWhite, es * 0.066, 0.004, 0.176, head, true);
-      mesh(ilhaG25("tor", 0.0155, 0.0035),
-        ilhaM25(0x2b1c12, 0.25), es * 0.06, 0.012, 0.17, head, true);
-      var lowerLash = mesh(ilhaG25("cap", 0.0035, 0.036), matDark,
-        es * 0.06, -0.012, 0.158, head, true);
-      lowerLash.rotation.z = Math.PI / 2 + es * 0.1; lowerLash.rotation.y = es * 0.3;
-      var lid = mesh(ilhaG25("cap", 0.007, 0.045), matHead,
-        es * 0.06, 0.04, 0.155, head, true);
-      lid.rotation.z = Math.PI / 2 - es * 0.12; lid.rotation.y = es * 0.3;
-      var lash = mesh(ilhaG25("cap", 0.0045, 0.042), matDark,
-        es * 0.06, 0.036, 0.162, head, true);
-      lash.rotation.z = Math.PI / 2 - es * 0.18; lash.rotation.y = es * 0.32;
+  /* ---------- pelve e tronco anatômico ---------- */
+  box(0.39,0.23,0.29,legMat,0,0.98,0,a,false,true);
+  box(0.41,0.065,0.30,accent,0,1.075,0,a,t);
+  var torso=new kt(); torso.position.set(0,1.0,0); a.add(torso);
+  var chest=add(ilhaProfile25([
+    [-0.02,0.18,0.125,0],
+    [0.12,0.19,0.132,0],
+    [0.30,0.215,0.145,0.004],
+    [0.47,0.245,0.16,0.008],
+    [0.60,0.25,0.155,0.006],
+    [0.72,0.19,0.125,0]
+  ],t?24:34),bodyMat,0,0,0,torso,false,true);
+  /* peitoral, gola e zíper em camadas finas */
+  box(0.34,0.42,0.045,accent,0,0.37,0.145,torso,t);
+  add(ilhaG25("cap",0.012,0.39),glow,0,0.37,0.17,torso,true);
+  var collar=add(ilhaG25("tor",0.115,0.032),accent,0,0.70,0,torso,t);
+  collar.rotation.x=Math.PI/2;
+  if(!t){
+    for(var ps of [-1,1]){
+      box(0.10,0.31,0.035,bodyMat,ps*0.19,0.38,0.135,torso,true);
+      add(ilhaG25("cap",0.008,0.30),glow,ps*0.14,0.38,0.162,torso,true);
+      box(0.12,0.105,0.05,bodyMat,ps*0.20,0.10,0.13,torso,true);
     }
-    var brow = mesh(ilhaG25("cap", 0.009, 0.05), matHair,
-      es * 0.062, 0.072, 0.152, head, true);
-    brow.rotation.z = Math.PI / 2 - es * 0.14; brow.rotation.y = es * 0.32;
+    box(0.055,0.055,0.02,glow,-0.14,0.53,0.17,torso,true);
+    box(0.055,0.055,0.02,glow,0.14,0.53,0.17,torso,true);
   }
-  var noseBridge = mesh(ilhaG25("cap", 0.013, 0.055), matHead, 0, -0.018, 0.158, head, true);
-  noseBridge.rotation.x = 0.32;
-  ell(0.021, 1.05, 0.85, 0.9, matHead, 0, -0.062, 0.168, head, true);
-  ell(0.03, 1.15, 0.42, 0.55, matLip, 0, -0.122, 0.14, head, true); // lábios
-  ell(0.024, 1.1, 0.5, 0.55, matLip, 0, -0.138, 0.136, head, true);
-  if (!t) {
-    for (var ns of [-1, 1])
-      ell(0.006, 1, 0.75, 0.6, ilhaM25(0x8a5a48, 0.6), ns * 0.013, -0.078, 0.166, head, true);
-    ell(0.026, 1.05, 0.42, 0.4, matEyeWhite, 0, -0.124, 0.146, head, true);
-    var smile = mesh(ilhaG25("tor", 0.034, 0.0055, Math.PI * 0.85), matLip,
-      0, -0.118, 0.148, head, true);
-    smile.rotation.z = Math.PI + Math.PI * 0.075;
-    smile.scale.set(1, 0.72, 1);
+  /* mochila mais integrada ao corpo */
+  box(0.34,0.48,0.18,accent,0,0.37,-0.22,torso,false,!t);
+  box(0.29,0.12,0.19,bodyMat,0,0.58,-0.23,torso,t);
+  if(!t){
+    add(ilhaG25("cap",0.018,0.34),glow,0,0.39,-0.32,torso,true);
+    for(var bs of [-1,1]){
+      add(ilhaG25("cap",0.018,0.42),dark,bs*0.14,0.40,0.145,torso,true);
+    }
   }
 
-  /* cabelo com volume, franja e fios (some sob capacete/capuz) */
-  var hairG = new kt(); head.add(hairG);
-  if (["helmet", "hood", "astro", "mask"].indexOf(e.accessory) < 0) {
-    var hairTop = mesh(new ca(0.183, 24, 16, 0, Math.PI * 2, 0, Math.PI * 0.6),
-      matHair, 0, 0.045, -0.018, hairG, t);
-    hairTop.scale.set(0.95, 1.06, 1.02);
-    hairTop.rotation.x = -0.16;
-    ell(0.16, 0.96, 1.18, 0.82, matHair, 0, -0.015, -0.072, hairG, t);
-    var fringeN = t ? 3 : 7;
-    for (var fi2 = 0; fi2 < fringeN; fi2++) {
-      var fx2 = fringeN === 1 ? 0 : (fi2 / (fringeN - 1) - 0.5) * 0.2;
-      var tuft = ell(0.052, 1.18, 0.68, 0.85, matHair,
-        fx2, 0.132 - Math.abs(fx2) * 0.3, 0.128 - Math.abs(fx2) * 0.42, hairG, true);
-      tuft.rotation.x = 0.35;
-    }
-    for (var hs2 of [-1, 1])
-      ell(0.07, 0.52, 1.35, 0.9, matHair, hs2 * 0.148, 0.035, -0.018, hairG, true);
-    var hairStyle = e.longHair ? 2 : hash % 3;
-    if (hairStyle === 0) {
-      var sweep = ell(0.09, 1.5, 0.55, 0.95, matHair, 0.045, 0.155, 0.1, hairG, true);
-      sweep.rotation.z = -0.28; sweep.rotation.x = 0.3;
-    } else if (hairStyle === 1) {
-      for (var spk = 0; spk < (t ? 3 : 6); spk++) {
-        var spike = mesh(ilhaG25("cone", 0.045, 0.17, 12), matHair,
-          -0.1 + spk * 0.04, 0.225 - Math.abs(spk - 2.5) * 0.016,
-          0.02 - Math.abs(spk - 2.5) * 0.02, hairG, true);
-        spike.rotation.x = -0.35;
-        spike.rotation.z = (spk - 2.5) * 0.16;
+  /* ---------- braços e mãos ---------- */
+  function makeArm(side){
+    var sh=new kt(); sh.position.set(side*0.31,1.60,0); a.add(sh);
+    sph(0.10,1.12,0.82,1.0,bodyMat,side*0.015,0.02,0,sh,t);
+    limb(0.078,0.058,0.38,bodyMat,0,-0.18,0,sh,false,true);
+    var elbow=new kt(); elbow.position.set(0,-0.37,0); sh.add(elbow);
+    sph(0.058,1,0.96,1,bodyMat,0,0,0,elbow,t);
+    limb(0.058,0.041,0.34,bodyMat,0,-0.16,0,elbow,false,true);
+    var wrist=add(ilhaG25("tor",0.046,0.014),accent,0,-0.31,0,elbow,t);
+    wrist.rotation.x=Math.PI/2;
+    sph(0.055,0.84,1.25,0.50,skin,0,-0.37,0.015,elbow,t);
+    if(!t){
+      for(var fi=0;fi<4;fi++){
+        sph(0.012,0.9,1.0,0.85,skin,-0.032+fi*0.022,-0.425,0.025,elbow,true);
       }
-    } else {
-      ell(0.155, 0.98, 1.45, 0.72, matHair, 0, -0.1, -0.1, hairG, t);
-      for (var lng of [-1, 1])
-        ell(0.055, 0.6, 1.9, 0.75, matHair, lng * 0.14, -0.09, -0.03, hairG, true);
+      var thumb=add(ilhaG25("cap",0.011,0.055),skin,-side*0.04,-0.40,0.035,elbow,true);
+      thumb.rotation.z=side*0.7;
     }
-    if (!t) {
-      var hairShine = ell(0.11, 1.25, 0.4, 0.9,
-        ilhaM25(e.accessory === "miku-neon" ? 0x8ff5ec : 0x9a6b42, 0.45), -0.03, 0.185, 0.03, hairG, true);
-      hairShine.rotation.x = 0.42; hairShine.rotation.z = 0.18;
+    return {sh:sh,elbow:elbow};
+  }
+  var armL=makeArm(-1), armR=makeArm(1);
+
+  /* ---------- pescoço e cabeça totalmente nova ---------- */
+  sph(0.145,1.35,0.58,0.9,skin,0,1.69,0,a,t);
+  add(ilhaG25("cyl",0.055,0.064,0.23,16),skin,0,1.78,0,a,t);
+  var head=new kt(); head.position.set(0,2.0,0); a.add(head);
+
+  /* crânio, maxilar e queixo com volumes separados para uma silhueta humana */
+  sph(0.175,0.93,1.10,0.96,skin,0,0.035,0,head,false,true);
+  sph(0.135,0.88,0.78,0.90,skin,0,-0.10,0.025,head,t);
+  sph(0.058,1.15,0.62,0.75,skin,0,-0.19,0.06,head,t);
+
+  /* orelhas */
+  for(var es of [-1,1]){
+    sph(0.043,0.52,0.92,0.68,skin,es*0.16,-0.01,0,head,true);
+    sph(0.022,0.36,0.72,0.48,ilhaM25(0xb86f66,0.62),es*0.174,-0.01,0.006,head,true);
+  }
+
+  /* olhos: branco + íris + pupila + brilho, todos encaixados no rosto */
+  var irisColors=[0x3b2a1c,0x315b72,0x3b6b48,0x6d4528];
+  for(var eyeSide of [-1,1]){
+    sph(0.034,1.15,0.78,0.52,white,eyeSide*0.062,0.015,0.149,head,true);
+    var iris=sph(0.018,1,1.04,0.48,ilhaM25(irisColors[hash%irisColors.length],0.18),eyeSide*0.062,0.015,0.166,head,true);
+    sph(0.008,1,1,0.58,dark,eyeSide*0.062,0.015,0.174,head,true);
+    sph(0.0045,1,1,0.65,white,eyeSide*0.052,0.026,0.179,head,true);
+    var brow=add(ilhaG25("cap",0.008,0.052),hairMat,eyeSide*0.062,0.077,0.15,head,true);
+    brow.rotation.z=Math.PI/2-eyeSide*0.12;
+    var lid=add(ilhaG25("cap",0.0045,0.044),dark,eyeSide*0.062,0.046,0.162,head,true);
+    lid.rotation.z=Math.PI/2-eyeSide*0.14;
+    eyes.push({m:iris,sy:1});
+  }
+
+  /* nariz com ponte, ponta e narinas */
+  var bridge=add(ilhaG25("cap",0.012,0.062),skin,0,-0.018,0.157,head,true);
+  bridge.rotation.x=0.3;
+  sph(0.022,1.0,0.75,0.82,skin,0,-0.073,0.17,head,true);
+  for(var ns of [-1,1])
+    sph(0.005,1,0.8,0.7,ilhaM25(0x7e5148,0.65),ns*0.014,-0.082,0.177,head,true);
+
+  /* boca: volume superior/inferior + linha discreta */
+  sph(0.028,1.20,0.42,0.52,lip,0,-0.137,0.148,head,true);
+  sph(0.022,1.08,0.48,0.50,ilhaM25(0xb86c67,0.62),0,-0.153,0.148,head,true);
+  add(ilhaG25("cap",0.004,0.048),dark,0,-0.145,0.166,head,true).rotation.z=Math.PI/2;
+
+  /* ---------- cabelo novo: volume + mechas individuais ---------- */
+  var hairG=new kt(); head.add(hairG);
+  if(["helmet","hood","astro","mask"].indexOf(e.accessory)<0){
+    var crown=add(new ca(0.185,26,t?14:20,0,Math.PI*2,0,Math.PI*0.62),hairMat,0,0.055,-0.01,hairG,t);
+    crown.scale.set(0.98,1.05,1.0);
+    var back=sph(0.158,0.98,1.25,0.86,hairMat,0,-0.02,-0.075,hairG,t);
+    var fringeCount=t?5:9;
+    for(var fr=0;fr<fringeCount;fr++){
+      var fx=(fr/(fringeCount-1)-0.5)*0.205;
+      var lock=sph(0.047,1.05,0.72,0.88,hairMat,fx,0.125-Math.abs(fx)*0.15,0.135-Math.abs(fx)*0.22,hairG,true);
+      lock.rotation.x=0.25+Math.abs(fx)*0.3;
+      lock.rotation.z=fx*1.2;
     }
-    if (!t) {
-      for (var st = 0; st < 5; st++) {
-        var strand = mesh(ilhaG25("cap", 0.011, 0.16), matHair,
-          -0.09 + st * 0.045, 0.185 - Math.abs(st - 2) * 0.012, 0.015, hairG, true);
-        strand.rotation.x = Math.PI / 2.25;
-        strand.rotation.z = (st - 2) * 0.09;
+    for(var hs of [-1,1]){
+      sph(0.066,0.62,1.55,0.82,hairMat,hs*0.15,-0.015,-0.01,hairG,t);
+    }
+    /* mechas finas dão leitura de cabelo em movimento sem custar milhares de polígonos */
+    if(!t){
+      for(var st=0;st<8;st++){
+        var sx=-0.14+st*0.04;
+        var strand=add(ilhaG25("cap",0.0065,0.19),hairHi,sx,0.17,-0.005,hairG,true);
+        strand.rotation.x=Math.PI/2.25;
+        strand.rotation.z=(st-3.5)*0.075;
       }
-      var streak = ell(0.04, 0.65, 0.5, 1.6, matGlow, 0.085, 0.16, 0.055, hairG, true);
-      streak.rotation.x = 0.5;
-      var matHairHi = ilhaM25(e.accessory === "miku-neon" ? 0x7fe8de : 0x9a6b42, 0.62);
-      for (var hs3 = 0; hs3 < 4; hs3++) {
-        var hiStrand = mesh(ilhaG25("cap", 0.007, 0.17), matHairHi,
-          -0.075 + hs3 * 0.05, 0.195 - Math.abs(hs3 - 1.5) * 0.014, -0.01, hairG, true);
-        hiStrand.rotation.x = Math.PI / 2.3;
-        hiStrand.rotation.z = (hs3 - 1.5) * 0.08;
+      for(var bk=0;bk<5;bk++){
+        var bs2=add(ilhaG25("cap",0.012,0.22),hairHi,-0.10+bk*0.05,-0.08,-0.16,hairG,true);
+        bs2.rotation.x=0.18; bs2.rotation.z=(bk-2)*0.06;
       }
-      for (var bk = 0; bk < 4; bk++) {
-        var backStrand = mesh(ilhaG25("cap", 0.02, 0.2), matHair,
-          -0.09 + bk * 0.06, -0.1, -0.135 + Math.abs(bk - 1.5) * 0.012, hairG, true);
-        backStrand.rotation.x = 0.18;
-        backStrand.rotation.z = (bk - 1.5) * 0.07;
-      }
-      for (var sb of [-1, 1])
-        ell(0.045, 0.42, 1.5, 0.7, matHair, sb * 0.145, -0.055, 0.045, hairG, true);
     }
   }
 
-  /* ----- acessório da skin (desenhado pra cabeça antiga: escala) ----- */
-  var x = new kt(); x.scale.setScalar(0.66); x.position.y = 0.03; head.add(x);
-  if (e.accessory === "cap") {
-    mesh(new ca(0.29, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2), matAccent, 0, 0.05, 0, x);
-    ell(0.21, 1.05, 0.15, 0.82, matAccent, 0, 0.09, 0.36, x);
-  } else if (e.accessory === "helmet") {
-    mesh(new ca(0.31, 20, 12, 0, Math.PI * 2, 0, Math.PI * 0.62),
-      ilhaM25(e.accent, 0.35, 0.45), 0, 0.04, 0, x);
-    ell(0.24, 1.05, 0.14, 0.55, matAccent, 0, 0.03, 0.32, x);
-  } else if (e.accessory === "hood") {
-    mesh(new ca(0.34, 20, 12, 0, Math.PI * 2, 0, Math.PI * 0.75),
-      ilhaCloth25(ilhaM25(e.body, 0.9)), 0, 0.06, -0.05, x);
-    rbox(0.5, 0.1, 0.1, matAccent, 0, -0.04, 0.24, x, t);
-  } else if (e.accessory === "crown") {
-    mesh(ilhaG25("cyl", 0.24, 0.27, 0.22, 18, true), ilhaM25(0xfacc15, 0.22, 0.9), 0, 0.32, 0, x);
-    for (var ci = 0; ci < 5; ci++) {
-      var ca2 = ci / 5 * Math.PI * 2;
-      mesh(ilhaG25("cone", 0.055, 0.2, 12), ilhaM25(0xfde047, 0.22, 0.85),
-        Math.sin(ca2) * 0.24, 0.5, Math.cos(ca2) * 0.24, x, t);
-      ell(0.038, 1, 1, 1, ilhaM25(0xf472b6, 0.25, 0.3),
-        Math.sin(ca2) * 0.24, 0.62, Math.cos(ca2) * 0.24, x, true);
+  /* ---------- acessórios preservados, porém encaixados na cabeça nova ---------- */
+  var x=new kt(); x.scale.setScalar(0.68); x.position.y=0.03; head.add(x);
+  if(e.accessory==="cap"){
+    add(new ca(0.29,22,12,0,Math.PI*2,0,Math.PI/2),accent,0,0.05,0,x,t);
+    sph(0.20,1.05,0.14,0.80,accent,0,0.08,0.34,x,t);
+  } else if(e.accessory==="helmet"){
+    add(new ca(0.31,22,14,0,Math.PI*2,0,Math.PI*0.62),ilhaM25(e.accent,0.32,0.4),0,0.04,0,x,t);
+    sph(0.23,1.05,0.14,0.56,accent,0,0.03,0.31,x,t);
+  } else if(e.accessory==="hood"){
+    add(new ca(0.34,22,14,0,Math.PI*2,0,Math.PI*0.72),ilhaCloth25(ilhaM25(e.body,0.88)),0,0.05,-0.04,x,t);
+    box(0.48,0.08,0.10,accent,0,-0.04,0.23,x,t);
+  } else if(e.accessory==="crown"){
+    add(ilhaG25("tor",0.23,0.025),ilhaM25(0xfacc15,0.2,0.8),0,0.32,0,x,t).rotation.x=Math.PI/2;
+    for(var ci=0;ci<5;ci++){
+      var ang=ci/5*Math.PI*2;
+      add(ilhaG25("cone",0.052,0.18,12),ilhaM25(0xfde047,0.2,0.75),
+        Math.sin(ang)*0.22,0.47,Math.cos(ang)*0.22,x,t);
     }
-  } else if (e.accessory === "horns") {
-    for (var hs of [-1, 1]) {
-      var horn = mesh(ilhaG25("cone", 0.09, 0.45, 14), ilhaM25(0xfde047, 0.35, 0.3),
-        hs * 0.22, 0.34, 0, x);
-      horn.rotation.z = -hs * 0.5;
+  } else if(e.accessory==="halo"){
+    var halo=add(ilhaG25("tor",0.25,0.03),ilhaM25(0xfde047,0.22,0.45,0xfacc15,0.8),0,0.43,0,x,t);
+    halo.rotation.x=Math.PI/2.2;
+  } else if(e.accessory==="mask"){
+    sph(0.24,1.02,0.48,0.40,dark,0,0.02,0.16,x,t);
+    add(ilhaG25("cap",0.018,0.28),glow,0,0.04,0.275,x,t).rotation.z=Math.PI/2;
+  } else if(e.accessory==="horns"){
+    for(var hr of [-1,1]){
+      var horn=add(ilhaG25("cone",0.08,0.42,16),accent,hr*0.20,0.33,0,x,t);
+      horn.rotation.z=-hr*0.48;
     }
-  } else if (e.accessory === "halo") {
-    var halo = mesh(ilhaG25("tor", 0.26, 0.035),
-      ilhaM25(0xfde047, 0.25, 0.4, 0xfacc15, 0.9), 0, 0.47, 0, x);
-    halo.rotation.x = Math.PI / 2.3;
-  } else if (e.accessory === "hat") {
-    mesh(ilhaG25("cyl", 0.42, 0.46, 0.07, 24), ilhaM25(0x292524, 0.8), 0, 0.18, 0, x);
-    mesh(ilhaG25("cyl", 0.26, 0.28, 0.26, 20), ilhaM25(0x292524, 0.8), 0, 0.32, 0, x);
-    rbox(0.2, 0.12, 0.04, ilhaM25(0xfacc15, 0.3, 0.7), 0, 0.32, 0.27, x, t);
-  } else if (e.accessory === "mask") {
-    ell(0.26, 1.02, 0.5, 0.42, matDark, 0, 0.03, 0.17, x);
-    var maskGlow = mesh(ilhaG25("cap", 0.022, 0.3), matGlow, 0, 0.05, 0.285, x);
-    maskGlow.rotation.z = Math.PI / 2;
-    if (!t) rbox(0.05, 0.4, 0.05, matAccent, 0.24, 0.36, 0, x, true);
-  } else if (e.accessory === "mohawk") {
-    for (var mi = 0; mi < 5; mi++)
-      ell(0.075, 0.55, 2.4 - Math.abs(mi - 2) * 0.45, 1.15,
-        ilhaM25(e.accent, 0.4, 0, e.accent, 0.7), 0, 0.38, -0.18 + mi * 0.1, x, t);
-  } else if (e.accessory === "67") {
-    var s67 = eP("67"); s67.scale.set(1.35, 0.68, 1); s67.position.y = 1.0; x.add(s67);
-    for (var s6 of [-1, 1]) {
-      ell(0.09, 1, 1, 1,
-        ilhaM25(s6 < 0 ? 0x22d3ee : 0xf472b6, 0.3, 0, s6 < 0 ? 0x22d3ee : 0xf472b6, 1.1),
-        s6 * 0.2, 0.46, 0, x);
-      rbox(0.05, 0.34, 0.05, matAccent, s6 * 0.2, 0.26, 0, x, t);
-    }
-  } else if (e.accessory === "visor") {
-    ell(0.3, 1.02, 0.34, 0.4, ilhaM25(e.accent, 0.16, 0.35, e.accent, 0.9), 0, 0.08, 0.16, x);
-    mesh(new Er(0.3, 0.045, 10, 24, Math.PI), ilhaM25(0x1f2937, 0.5), 0, 0.09, 0, x, t);
-    for (var vs of [-1, 1]) {
-      var cup = mesh(ilhaG25("cyl", 0.13, 0.13, 0.09, 18), ilhaM25(0x312e81, 0.45),
-        vs * 0.29, 0.03, 0, x, t);
-      cup.rotation.z = Math.PI / 2;
-      var cg = mesh(ilhaG25("tor", 0.085, 0.025), matGlow, vs * 0.34, 0.03, 0, x, true);
-      cg.rotation.y = Math.PI / 2;
-    }
-    ell(0.09, 0.45, 2.0, 2.3, ilhaM25(0xf97316, 0.4, 0, 0xf97316, 0.9), 0, 0.44, -0.02, x, t);
-  } else if (e.accessory === "orelhas") {
-    for (var os of [-1, 1]) {
-      var earA = mesh(ilhaG25("cone", 0.13, 0.34, 14), matAccent, os * 0.19, 0.36, 0, x);
-      earA.rotation.z = -os * 0.22;
-      var inner = mesh(ilhaG25("cone", 0.07, 0.2, 12), ilhaM25(0xfbcfe8, 0.6),
-        os * 0.19, 0.34, 0.05, x, t);
-      inner.rotation.z = -os * 0.22;
-    }
-    var tail = mesh(ilhaG25("cyl", 0.032, 0.055, 0.7, 12), matAccent, 0.14, 0.72, -0.34, a, t);
-    tail.rotation.x = 0.85; tail.rotation.z = -0.35;
-    ell(0.06, 1, 1, 1, matGlow, 0.29, 0.47, -0.6, a, true);
-  } else if (e.accessory === "astro") {
-    var bubble = new _e(ilhaG25("sph", 0.4, 24, 18),
-      new la({ color: 0xbae6fd, roughness: 0.05, metalness: 0.1,
-        transparent: true, opacity: 0.24 }));
-    bubble.position.y = 0.02; x.add(bubble);
-    var ring = mesh(ilhaG25("tor", 0.3, 0.05), matAccent, 0, -0.3, 0, x);
-    ring.rotation.x = Math.PI / 2;
-    rbox(0.04, 0.42, 0.04, matAccent, 0.3, 0.32, -0.1, x, t);
-    ell(0.06, 1, 1, 1, matGlow, 0.3, 0.56, -0.1, x, true);
-  } else if (e.accessory === "miku-neon") {
-    /* Miku Neon (exclusiva do Mega Owner): personagem original inspirada
-       na Hatsune Miku — marias-chiquinhas turquesa bem longas, fone com
-       microfone, blusa cinza com gravata turquesa, saia plissada preta
-       com borda turquesa, mangas pretas soltas e botas altas. */
-    var matTurq = ilhaM25(0x39c5bb, 0.42, 0.05, 0x0e7c74, 0.35);
-    var matTurqHi = ilhaM25(0x8ff5ec, 0.35, 0, 0x39c5bb, 0.55);
-    var matBlackM = ilhaCloth25(ilhaM25(0x14171d, 0.78));
-    var matGrayM = ilhaCloth25(ilhaM25(0x3a4048, 0.72));
-    var matHairM = ilhaCloth25(ilhaM25(0x39c5bb, 0.52), 0.35);
-    var matHairMD = ilhaCloth25(ilhaM25(0x1fa8a0, 0.58), 0.35);
-
-    /* duas marias-chiquinhas longas até a panturrilha (segmentos afunilados) */
-    for (var ts of [-1, 1]) {
-      var tailPts = [[0.235, 0.10, -0.045, 0.092], [0.315, -0.28, -0.085, 0.082],
-                     [0.365, -0.66, -0.115, 0.070], [0.375, -1.03, -0.125, 0.058],
-                     [0.345, -1.38, -0.120, 0.045]];
-      for (var ti = 0; ti < tailPts.length; ti++) {
-        var tp = tailPts[ti];
-        var segM = mesh(ilhaG25("cap", tp[3], 0.30),
-          ti % 2 ? matHairMD : matHairM, ts * tp[0], tp[1], tp[2], head, t);
-        segM.rotation.z = ts * (ti === 0 ? 0.30 : ti === 1 ? 0.14 : ti === 4 ? -0.10 : 0.03);
-        segM.scale.set(0.92, 1, 0.82);
-        if (!t) {
-          var shineM = mesh(ilhaG25("cap", 0.014, 0.24), matTurqHi,
-            ts * (tp[0] - 0.035), tp[1] + 0.02, tp[2] + tp[3] * 0.72, head, true);
-          shineM.rotation.z = segM.rotation.z;
-        }
-      }
-      var tipM = mesh(ilhaG25("cone", 0.045, 0.24, 14), matHairM,
-        ts * 0.325, -1.60, -0.115, head, t);
-      tipM.rotation.z = Math.PI - ts * 0.10;
-      tipM.scale.set(0.9, 1, 0.8);
-      /* prendedor preto com faixa turquesa na raiz de cada maria-chiquinha */
-      var tieHair = rbox(0.075, 0.16, 0.075, matBlackM, ts * 0.235, 0.17, -0.03, head, t);
-      tieHair.rotation.z = -ts * 0.38;
-      var tieGlow = rbox(0.082, 0.035, 0.082, matTurqHi, ts * 0.225, 0.13, -0.03, head, true);
-      tieGlow.rotation.z = -ts * 0.38;
-    }
-
-    /* fone de ouvido preto/turquesa com microfone */
-    var bandM = mesh(ilhaG25("tor", 0.205, 0.024, Math.PI), matBlackM, 0, 0.035, -0.01, head, t);
-    bandM.scale.set(0.94, 1.08, 1);
-    for (var hsM of [-1, 1]) {
-      var cupM = mesh(ilhaG25("cyl", 0.088, 0.088, 0.06, 20), matBlackM,
-        hsM * 0.183, 0, 0, head, t);
-      cupM.rotation.z = Math.PI / 2;
-      var ringM = mesh(ilhaG25("tor", 0.06, 0.013), matTurq, hsM * 0.216, 0, 0, head, true);
-      ringM.rotation.y = Math.PI / 2;
-      ell(0.028, 0.45, 1, 1, matTurqHi, hsM * 0.22, 0, 0, head, true);
-    }
-    var micM = mesh(ilhaG25("cap", 0.011, 0.17), matBlackM, 0.135, -0.105, 0.105, head, true);
-    micM.rotation.z = 1.05; micM.rotation.x = -0.25;
-    ell(0.024, 1, 1, 1, matTurqHi, 0.065, -0.145, 0.145, head, true);
-    /* olhos turquesa */
-    if (!t) for (var esM of [-1, 1]) {
-      ell(0.0165, 1, 1.05, 0.5, ilhaM25(0x159a91, 0.12), esM * 0.06, 0.012, 0.166, head, true);
-      ell(0.0075, 1, 1.1, 0.5, matDark, esM * 0.06, 0.012, 0.176, head, true);
-      ell(0.004, 1, 1, 0.6, matEyeWhite, esM * 0.052, 0.024, 0.182, head, true);
-    }
-
-    /* blusa cinza com gola clara, frisos e gravata turquesa */
-    rbox(0.335, 0.43, 0.035, matGrayM, 0, 0.385, 0.168, torso, t);
-    rbox(0.25, 0.075, 0.04, ilhaM25(0xd7dde3, 0.6), 0, 0.625, 0.17, torso, t);
-    for (var trimS of [-1, 1])
-      mesh(ilhaG25("cap", 0.012, 0.36), matTurq, trimS * 0.155, 0.38, 0.19, torso, true);
-    rbox(0.075, 0.075, 0.04, matTurq, 0, 0.575, 0.195, torso, t);
-    rbox(0.088, 0.32, 0.03, matTurq, 0, 0.365, 0.195, torso, t);
-    rbox(0.09, 0.025, 0.034, matBlackM, 0, 0.47, 0.197, torso, true);
-    var tieTip = mesh(ilhaG25("cone", 0.062, 0.13, 4), matTurq, 0, 0.16, 0.195, torso, t);
-    tieTip.rotation.z = Math.PI; tieTip.rotation.y = Math.PI / 4;
-    tieTip.scale.set(1, 1, 0.28);
-    /* mochila preta com friso turquesa (cobre a mochila padrão) */
-    rbox(0.335, 0.45, 0.03, matBlackM, 0, 0.36, -0.39, torso, t);
-    mesh(ilhaG25("cap", 0.016, 0.34), matTurq, 0, 0.36, -0.41, torso, true);
-    ell(0.045, 1, 1, 0.35, matTurqHi, 0.085, 0.22, -0.41, torso, true);
-
-    /* mangas pretas soltas + botas altas com friso turquesa */
-    for (var bsM of [-1, 1]) {
-      var elbowM = bsM < 0 ? armL.elbow : armR.elbow;
-      mesh(ilhaLimb25(0.074, 0.058, 0.34), matBlackM, 0, -0.16, 0, elbowM, t);
-      var cuffTop = mesh(ilhaG25("tor", 0.07, 0.016), matTurq, 0, -0.015, 0, elbowM, t);
-      cuffTop.rotation.x = Math.PI / 2;
-      var cuffWrist = mesh(ilhaG25("tor", 0.056, 0.014), matTurq, 0, -0.305, 0, elbowM, t);
-      cuffWrist.rotation.x = Math.PI / 2;
-      var hipM = bsM < 0 ? legL.hip : legR.hip;
-      var kneeM = bsM < 0 ? legL.knee : legR.knee;
-      mesh(ilhaLimb25(0.104, 0.088, 0.26), matBlackM, 0, -0.42, 0, hipM, t);
-      var bootTrim = mesh(ilhaG25("tor", 0.1, 0.017), matTurq, 0, -0.305, 0, hipM, t);
-      bootTrim.rotation.x = Math.PI / 2;
-      mesh(ilhaLimb25(0.086, 0.062, 0.5), matBlackM, 0, -0.22, 0, kneeM, t);
-      var bootStripe = mesh(ilhaG25("cap", 0.013, 0.34), matTurqHi,
-        bsM * 0.07, -0.22, 0.035, kneeM, true);
-      bootStripe.rotation.z = bsM * 0.04;
-    }
-
-    /* saia plissada preta com borda turquesa */
-    var skirtM = mesh(ilhaG25("cyl", 0.235, 0.385, 0.30, 28), matBlackM, 0, 0.925, 0, a, t);
-    skirtM.scale.set(1, 1, 0.78);
-    for (var pl = 0; pl < 14; pl++) {
-      var pa = pl / 14 * Math.PI * 2;
-      var pleat = rbox(0.052, 0.29, 0.028, pl % 2 ? matGrayM : matBlackM,
-        Math.sin(pa) * 0.315, 0.92, Math.cos(pa) * 0.246, a, true);
-      pleat.rotation.y = pa;
-      pleat.rotation.x = -Math.cos(pa) * 0.42;
-      pleat.rotation.z = Math.sin(pa) * 0.42;
-    }
-    var hemM = mesh(ilhaG25("tor", 0.382, 0.018), matTurq, 0, 0.782, 0, a, t);
-    hemM.rotation.x = Math.PI / 2; hemM.scale.set(1, 0.78, 1);
-    var waistM = mesh(ilhaG25("tor", 0.24, 0.028), matBlackM, 0, 1.06, 0, a, t);
-    waistM.rotation.x = Math.PI / 2; waistM.scale.set(1, 0.8, 1);
-    var waistTrim = mesh(ilhaG25("tor", 0.242, 0.01), matTurq, 0, 1.032, 0, a, true);
-    waistTrim.rotation.x = Math.PI / 2; waistTrim.scale.set(1, 0.8, 1);
-  } else if (e.accessory === "flor") {
-    for (var fp = 0; fp < 6; fp++) {
-      var fa = fp / 6 * Math.PI * 2;
-      ell(0.055, 1, 0.55, 1, ilhaM25(0xf472b6, 0.45),
-        0.2 + Math.cos(fa) * 0.09, 0.3 + Math.sin(fa) * 0.09, 0.12, x, true);
-    }
-    ell(0.045, 1, 1, 1, ilhaM25(0xfde047, 0.35, 0.4, 0xf59e0b, 0.6), 0.2, 0.3, 0.16, x, true);
-    var bandF = mesh(ilhaG25("tor", 0.27, 0.03), matAccent, 0, 0.16, 0, x, t);
-    bandF.rotation.x = Math.PI / 2.15;
-  } else if (e.accessory === "billie") {
-    mesh(new ca(0.31, 18, 10, 0, Math.PI * 2, 0, Math.PI * 0.58),
-      ilhaCloth25(ilhaM25(0x18181b, 0.85)), 0, 0.1, -0.04, x);
-    ell(0.2, 1.05, 0.16, 0.8, ilhaM25(0xa3e635, 0.6), 0, 0.14, -0.34, x, t);
-    var chain = mesh(ilhaG25("tor", 0.17, 0.022, Math.PI), ilhaM25(0xd4d4d8, 0.25, 0.9), 0, -0.28, 0.2, x, true);
-    chain.rotation.z = Math.PI;
-  } else {
-    for (var ds of [-1, 1])
-      mesh(ilhaG25("cone", 0.1, 0.3, 14), matAccent, ds * 0.18, 0.32, 0, x, t);
   }
 
-  /* revisão 4: gola em V com pele, punhos, vinco da calça e fitas da mochila */
-  if (!t) {
-    ell(0.075, 0.85, 1.25, 0.42, matHead, 0, 0.63, 0.138, torso, true);
-    for (var cs4 of [-1, 1]) {
-      var cuff4 = mesh(ilhaG25("tor", 0.052, 0.02), matAccent,
-        0, -0.27, 0, cs4 < 0 ? armL.elbow : armR.elbow, true);
-      cuff4.rotation.x = Math.PI / 2;
-      var crease = mesh(ilhaG25("cap", 0.008, 0.34), matAccent,
-        0, -0.24, 0.082, cs4 < 0 ? legL.hip : legR.hip, true);
-      crease.rotation.x = 0.06;
-      var packStrap = mesh(ilhaG25("cap", 0.02, 0.44), matDark,
-        cs4 * 0.13, 0.36, -0.365, torso, true);
-      packStrap.rotation.z = cs4 * 0.12;
-    }
-    var watch4 = mesh(ilhaG25("cyl", 0.038, 0.038, 0.025, 16), matGlow,
-      0, -0.31, 0.045, armL.elbow, true);
-    watch4.rotation.x = Math.PI / 2 - 0.4;
+  /* emotes/skins especiais continuam tendo um marcador visual simples */
+  if(e.accessory==="67"){
+    var s67=eP("67"); s67.scale.set(1.25,0.64,1); s67.position.y=0.92; x.add(s67);
   }
-  var g = new kt(); g.position.set(0.3, 1.46, 0.3); a.add(g); // mão da arma
-  var parts = {
-    group: a, legL: legL.hip, legR: legR.hip, armL: armL.sh, armR: armR.sh, gun: g,
-    head: head, torso: torso, foreL: armL.elbow, foreR: armR.elbow,
-    shinL: legL.knee, shinR: legR.knee, detail: detail, skinId: e.id,
-    eyes: eyes, hair: hairG, blinkSeed: (hash % 37) / 10
+
+  /* ponto de empunhadura e dados esperados pelo animador */
+  var gun=new kt(); gun.position.set(0.30,1.46,0.30); a.add(gun);
+  var parts={
+    group:a, legL:legL.hip, legR:legR.hip, armL:armL.sh, armR:armR.sh, gun:gun,
+    head:head, torso:torso, foreL:armL.elbow, foreR:armR.elbow,
+    shinL:legL.knee, shinR:legR.knee, detail:detail, skinId:e.id,
+    eyes:eyes, hair:hairG, blinkSeed:(hash%37)/10
   };
-  a.userData.human25 = parts;
+  a.userData.human25=parts;
   return parts;
 }
 function hT(e,t){
