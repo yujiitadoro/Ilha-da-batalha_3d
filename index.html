@@ -3,6 +3,9 @@
   ILHA DO CAOS 3D — CÉU DE FOGO · VERSÃO 1.5 🏝️🔥
   Versão 1.5: imagem nítida em todas as qualidades (piso de
   resolução; governador alivia efeitos/sombra/vegetação antes).
+  Emote exclusivo do Mega Owner: Miku Miku Beam (pose de idol,
+  mãos juntas e feixe turquesa com notas/corações), usável no
+  lobby e na partida, fora da loja comum.
   A Versão 2.0 oficial será a do Firebase (contas online).
   Atualização desempenho+mapa+queda: padrão leve em celular
   intermediário (governador rápido, LOD do cenário, sombra PCF),
@@ -5902,8 +5905,13 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
   chipMissions.addEventListener("click", function () { openPanel("missoes"); });
   var emoteCycle = 0;
   chipEmote.addEventListener("click", function () {
-    var styles = ["passinho", "robo", "girar"];
-    startDance(styles[emoteCycle++ % styles.length]);
+    var mega = false;
+    try { mega = localStorage.getItem("ilha-mega-owner-v1") === "1"; } catch (e) {}
+    var styles = mega ? ["passinho", "robo", "girar", "miku-beam"]
+      : ["passinho", "robo", "girar"];
+    var style = styles[emoteCycle++ % styles.length];
+    if (style === "miku-beam") { if (window.__ilhaMikuBeam) window.__ilhaMikuBeam(); }
+    else startDance(style);
   });
   function chestAvailable() { return st.chestDate !== todayStr(); }
   function updateChips() {
@@ -5956,8 +5964,13 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
   }
   window.__ilhaOpen25 = function () { openPanel("missoes"); };
   window.__ilhaDance25 = function () {
-    var styles = ["passinho", "robo", "girar"];
-    startDance(styles[emoteCycle++ % styles.length]);
+    var mega = false;
+    try { mega = localStorage.getItem("ilha-mega-owner-v1") === "1"; } catch (e) {}
+    var styles = mega ? ["passinho", "robo", "girar", "miku-beam"]
+      : ["passinho", "robo", "girar"];
+    var style = styles[emoteCycle++ % styles.length];
+    if (style === "miku-beam") { if (window.__ilhaMikuBeam) window.__ilhaMikuBeam(); }
+    else startDance(style);
   };
   window.__ilhaClose25 = closePanel;
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closePanel(); });
@@ -6239,6 +6252,20 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
     var wrap = el("div", "");
     wrap.appendChild(el("div", "font:800 13px system-ui,sans-serif;color:#f9a8d4;margin-bottom:10px",
       "Toca num emote e vê seu boneco dançar no lobby 🪩"));
+    var megaBeam = false;
+    try { megaBeam = localStorage.getItem("ilha-mega-owner-v1") === "1"; } catch (e) {}
+    if (megaBeam) {
+      var beamBtn = bigButton("🩵 Miku Miku Beam 👑",
+        "linear-gradient(180deg,#06b6d4,#155e75)", function () {
+          closePanel();
+          if (window.__ilhaMikuBeam) window.__ilhaMikuBeam();
+        }, "Usar o emote exclusivo Miku Miku Beam");
+      beamBtn.style.marginBottom = "9px";
+      beamBtn.style.fontSize = "17px";
+      beamBtn.style.minHeight = "58px";
+      beamBtn.style.border = "2px solid rgba(165,243,252,.85)";
+      wrap.appendChild(beamBtn);
+    }
     [["passinho", "🕺 Passinho da Ilha", "linear-gradient(180deg,#db2777,#9d174d)"],
      ["robo", "🤖 Robô Neon", "linear-gradient(180deg,#0891b2,#155e75)"],
      ["girar", "🌀 Giro da Vitória", "linear-gradient(180deg,#7c3aed,#4c1d95)"]]
@@ -19007,7 +19034,20 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
       "🎁 Skins exclusivas do Mega Owner</div>" +
       "<div style='font:700 12px system-ui,sans-serif;color:#e9d5ff;margin:3px 0 10px;line-height:1.4'>" +
       "Miku Neon, Rei do Pop, Pop Brasileira, Verde Neon e Flor Delta já são suas. " +
+      "Junto da Miku Neon, o emote Miku Miku Beam também é só seu 👑 " +
       "Gera um código de presente pra dar uma pra um amigo (ele resgata na aba Códigos).</div>";
+    var beamRow = document.createElement("button");
+    beamRow.type = "button";
+    beamRow.style.cssText =
+      "width:100%;min-height:50px;border:2px solid rgba(165,243,252,.85);border-radius:14px;cursor:pointer;" +
+      "background:linear-gradient(180deg,#06b6d4,#155e75);color:#fff;" +
+      "font:900 15px system-ui,sans-serif;padding:10px 12px;margin-bottom:4px";
+    beamRow.textContent = "🩵 Emote exclusivo: Miku Miku Beam";
+    beamRow.setAttribute("aria-label", "Usar o emote exclusivo Miku Miku Beam");
+    beamRow.addEventListener("click", function () {
+      if (window.__ilhaMikuBeam) window.__ilhaMikuBeam();
+    });
+    panel.appendChild(beamRow);
     SKINS.forEach(function (s) {
       var row = document.createElement("div");
       row.style.cssText = "display:flex;gap:8px;align-items:center;margin-top:7px";
@@ -19472,6 +19512,401 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
       ensureOwnerPanel();
     }, 800);
     paintChip();
+  })();
+
+
+  /* =====================================================================
+     ILHA DA BATALHA 3D — EMOTE EXCLUSIVO DO MEGA OWNER (Versão 1.5)
+     Miku Miku Beam: pose de idol, mãos juntas e um feixe de luz
+     turquesa brilhante com notas musicais e corações, junto da skin
+     Miku Neon. Só quem é Mega Owner tem (fora da loja comum, sem
+     compra e sem código de presente): botão no lobby (Missões >
+     Emotes, aba Owner e ciclo do botão Emote) e botão flutuante na
+     partida. Som 100% sintetizado e original, sem música protegida.
+     ===================================================================== */
+  (function () {
+    "use strict";
+    if (window.__ilhaMikuBeam) return;
+    var DUR = 3.2;                 /* duração total do emote (s) */
+    var FIRE_AT = 1.0, FIRE_END = 2.65;
+    var HAND = { x: 0, y: 1.42, z: 0.62 };  /* mãos juntas, na frente do peito */
+    var BEAM_LEN = 6.2;
+    var active = false, startedAt = 0, cooldownUntil = 0;
+    var fx = null, fxGroup = null, gunWasVisible = null;
+    var reduced = false;
+    try {
+      reduced = window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    } catch (e) {}
+
+    function isMega() {
+      try { return localStorage.getItem("ilha-mega-owner-v1") === "1"; }
+      catch (e) { return false; }
+    }
+    function game() { return window.__ilhaGame || null; }
+    function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+    function smooth(v) { v = clamp(v, 0, 1); return v * v * (3 - 2 * v); }
+    function mix(a, b, s) { return a + (b - a) * s; }
+
+    /* ---------- construtores colhidos da cena (sem THREE global) ---------- */
+    var H = null;
+    function harvest(g) {
+      if (H || !g || !g.scene || !g.plane) return H;
+      var h = { Group: g.plane.constructor, geo: {}, mat: {} };
+      g.scene.traverse(function (o) {
+        if (o.isMesh && !h.Mesh) h.Mesh = o.constructor;
+        if (o.isSprite && !h.Sprite) h.Sprite = o.constructor;
+        if (o.geometry && o.geometry.type && !h.geo[o.geometry.type])
+          h.geo[o.geometry.type] = o.geometry.constructor;
+        if (o.material && o.material.type && !h.mat[o.material.type])
+          h.mat[o.material.type] = o.material.constructor;
+        if (o.material && o.material.map && !h.CanvasTexture)
+          h.CanvasTexture = o.material.map.constructor;
+      });
+      if (h.Mesh && h.geo.CylinderGeometry && h.geo.SphereGeometry &&
+          h.mat.MeshBasicMaterial) H = h;
+      return H;
+    }
+    function glowMat(color, opacity) {
+      return new H.mat.MeshBasicMaterial({
+        color: color, transparent: true, opacity: opacity,
+        blending: 2, depthWrite: false, side: 2, fog: false
+      });
+    }
+    function emojiTexture(emoji) {
+      var c = document.createElement("canvas");
+      c.width = 128; c.height = 128;
+      var x = c.getContext("2d");
+      if (x) {
+        x.font = "92px system-ui, sans-serif";
+        x.textAlign = "center"; x.textBaseline = "middle";
+        x.shadowColor = "rgba(34,211,238,.9)"; x.shadowBlur = 16;
+        x.fillText(emoji, 64, 70);
+      }
+      var tex = new H.CanvasTexture(c);
+      tex.needsUpdate = true;
+      return tex;
+    }
+    function ensureFx(g) {
+      if (fx || !harvest(g)) return fx;
+      var grp = new H.Group();
+      grp.visible = false;
+      function beamLayer(rBottom, rTop, color, opacity) {
+        var m = new H.Mesh(
+          new H.geo.CylinderGeometry(rTop, rBottom, BEAM_LEN, 18, 1, true),
+          glowMat(color, opacity));
+        m.rotation.x = Math.PI / 2;   /* eixo do cilindro apontando pra frente (+z) */
+        m.position.set(HAND.x, HAND.y, HAND.z + BEAM_LEN / 2);
+        m.frustumCulled = false;
+        m.renderOrder = 80;
+        grp.add(m);
+        return m;
+      }
+      var beams = [
+        beamLayer(0.40, 0.24, 0x22d3ee, 0.30),
+        beamLayer(0.26, 0.15, 0x67e8f9, 0.45),
+        beamLayer(0.13, 0.07, 0xecfeff, 0.85)
+      ];
+      var orb = new H.Mesh(new H.geo.SphereGeometry(0.34, 20, 14),
+        glowMat(0xa5f3fc, 0.75));
+      orb.position.set(HAND.x, HAND.y, HAND.z);
+      orb.frustumCulled = false;
+      orb.renderOrder = 81;
+      grp.add(orb);
+      var ring = null;
+      if (H.geo.RingGeometry) {
+        ring = new H.Mesh(new H.geo.RingGeometry(0.42, 0.55, 36),
+          glowMat(0x22d3ee, 0.8));
+        ring.position.set(HAND.x, HAND.y, HAND.z + 0.05);
+        ring.frustumCulled = false;
+        ring.renderOrder = 81;
+        grp.add(ring);
+      }
+      var sprites = [];
+      if (H.Sprite && H.mat.SpriteMaterial && H.CanvasTexture) {
+        var emojis = ["🎵", "💙", "🎶", "💖", "✨", "💙"];
+        var textures = emojis.map(emojiTexture);
+        for (var i = 0; i < 14; i++) {
+          var sm = new H.mat.SpriteMaterial({
+            map: textures[i % textures.length], transparent: true,
+            opacity: 0, depthWrite: false, fog: false
+          });
+          var sp = new H.Sprite(sm);
+          sp.frustumCulled = false;
+          sp.renderOrder = 82;
+          sp.userData.seed = i / 14;
+          grp.add(sp);
+          sprites.push(sp);
+        }
+      }
+      fx = { grp: grp, beams: beams, orb: orb, ring: ring, sprites: sprites };
+      return fx;
+    }
+
+    /* ---------- som sintetizado original (arpejo + feixe + brilhos) ---------- */
+    function playSound(g) {
+      if (!g || !g.sound) return;
+      function note(freq, dur, type, vol, slide, delay) {
+        setTimeout(function () {
+          try { g.sound(freq, dur, type, vol, slide); } catch (e) {}
+        }, delay);
+      }
+      /* carregando: arpejo subindo */
+      [880, 1108, 1318, 1760].forEach(function (f, i) {
+        note(f, 0.22, "triangle", 0.09, f * 1.25, i * 150);
+      });
+      /* disparo do feixe */
+      note(1568, 1.15, "sawtooth", 0.045, 2637, FIRE_AT * 1000);
+      note(784, 1.15, "triangle", 0.07, 1318, FIRE_AT * 1000);
+      /* brilhos musicais durante o feixe (melodia inventada aqui) */
+      [1318, 1568, 1760, 2093, 1760, 1568, 2093].forEach(function (f, i) {
+        note(f, 0.3, "sine", 0.075, f * 1.12, FIRE_AT * 1000 + 120 + i * 210);
+      });
+      /* pose final */
+      note(2093, 0.4, "triangle", 0.1, 2637, 2750);
+    }
+
+    /* ---------- pose de idol ---------- */
+    var POSE_CHARGE = {  /* um braço pro alto, outro na cintura, cabecinha torta */
+      armLX: -0.7, armLZ: 0.95, armRX: -2.7, armRZ: -0.35,
+      foreLX: -1.5, foreLZ: 0.25, foreRX: -0.25, foreRZ: -0.15,
+      torsoX: 0.04, torsoY: -0.18, headX: -0.1, headZ: 0.18,
+      legLX: 0.35, legRX: -0.2, shinL: 0.5, shinR: 0.15
+    };
+    var POSE_BEAM = {    /* mãos juntas na frente do peito, disparando */
+      armLX: -1.28, armLZ: 0.44, armRX: -1.28, armRZ: -0.44,
+      foreLX: -0.42, foreLZ: 0.3, foreRX: -0.42, foreRZ: -0.3,
+      torsoX: -0.05, torsoY: 0, headX: -0.08, headZ: 0,
+      legLX: 0.28, legRX: -0.28, shinL: 0.42, shinR: 0.3
+    };
+    var POSE_FINAL = {   /* pose final de idol, braço pro alto */
+      armLX: -1.9, armLZ: 0.75, armRX: -2.75, armRZ: -0.3,
+      foreLX: -0.9, foreLZ: 0.2, foreRX: -0.2, foreRZ: -0.1,
+      torsoX: -0.04, torsoY: 0.14, headX: -0.14, headZ: -0.16,
+      legLX: 0.3, legRX: -0.15, shinL: 0.55, shinR: 0.2
+    };
+    function poseAt(t) {
+      var p = {}, k;
+      if (t < 0.55) {
+        for (k in POSE_CHARGE) p[k] = POSE_CHARGE[k];
+      } else if (t < FIRE_AT) {
+        var s = smooth((t - 0.55) / (FIRE_AT - 0.55));
+        for (k in POSE_CHARGE) p[k] = mix(POSE_CHARGE[k], POSE_BEAM[k], s);
+      } else if (t < FIRE_END) {
+        for (k in POSE_BEAM) p[k] = POSE_BEAM[k];
+        if (!reduced) {
+          var shake = Math.sin(t * 52) * 0.022;
+          p.armLX += shake; p.armRX -= shake;
+          p.headZ += Math.sin(t * 7) * 0.05;
+        }
+      } else {
+        var s2 = smooth((t - FIRE_END) / 0.4);
+        for (k in POSE_BEAM) p[k] = mix(POSE_BEAM[k], POSE_FINAL[k], s2);
+      }
+      return p;
+    }
+    function applyPose(g, dt, speed) {
+      var p = g.playerMesh;
+      if (!p || !active) return;
+      var t = (performance.now() - startedAt) / 1000;
+      if (t >= DUR) { finish(); return; }
+      var pose = poseAt(t);
+      var k = 1 - Math.exp(-Math.max(dt || 0.016, 0.001) * 16);
+      function set(obj, axis, target) {
+        if (obj) obj.rotation[axis] += (target - obj.rotation[axis]) * k;
+      }
+      set(p.armL, "x", pose.armLX); set(p.armL, "z", pose.armLZ);
+      set(p.armR, "x", pose.armRX); set(p.armR, "z", pose.armRZ);
+      set(p.foreL, "x", pose.foreLX); set(p.foreL, "z", pose.foreLZ);
+      set(p.foreR, "x", pose.foreRX); set(p.foreR, "z", pose.foreRZ);
+      set(p.torso, "x", pose.torsoX); set(p.torso, "y", pose.torsoY);
+      set(p.head, "x", pose.headX); set(p.head, "z", pose.headZ);
+      if (!speed || speed <= 0.4) {  /* parado: pernas de idol; andando, mantém o passo */
+        set(p.legL, "x", pose.legLX); set(p.legR, "x", pose.legRX);
+        set(p.shinL, "x", pose.shinL); set(p.shinR, "x", pose.shinR);
+      }
+      if (!reduced && p.group) {
+        if (t < 0.55) p.group.position.y += Math.abs(Math.sin(t * 11)) * 0.09;
+        else if (t >= FIRE_END) {
+          var hop = clamp((t - FIRE_END) / 0.45, 0, 1);
+          p.group.position.y += Math.sin(hop * Math.PI) * 0.2;
+        }
+      }
+    }
+
+    /* ---------- efeito do feixe ---------- */
+    function updateFx() {
+      if (!fx) return;
+      var t = (performance.now() - startedAt) / 1000;
+      var firing = active && t >= FIRE_AT && t < FIRE_END + 0.18;
+      var grow = firing
+        ? clamp((t - FIRE_AT) / 0.12, 0, 1) * clamp((FIRE_END + 0.18 - t) / 0.18, 0, 1)
+        : 0;
+      fx.beams.forEach(function (b, i) {
+        b.visible = grow > 0.01;
+        var pulse = reduced ? 1 : 1 + Math.sin(t * 34 + i * 1.7) * 0.1;
+        b.scale.set(pulse, Math.max(grow, 0.001), pulse);
+        b.position.z = HAND.z + (BEAM_LEN * Math.max(grow, 0.001)) / 2;
+      });
+      var orbScale = t < FIRE_AT
+        ? 0.25 + smooth(t / FIRE_AT) * 0.85
+        : firing ? 1.15 + (reduced ? 0 : Math.sin(t * 26) * 0.14)
+        : Math.max(0, 1 - (t - FIRE_END) / 0.35);
+      fx.orb.visible = active && orbScale > 0.02;
+      fx.orb.scale.set(orbScale, orbScale, orbScale);
+      if (fx.ring) {
+        var rs = 0.6 + (t % 0.55) / 0.55 * 1.5;
+        fx.ring.visible = active && t < FIRE_END;
+        fx.ring.scale.set(rs, rs, 1);
+        fx.ring.material.opacity = 0.8 * (1 - (t % 0.55) / 0.55);
+        fx.ring.rotation.z = t * 2.4;
+      }
+      fx.sprites.forEach(function (sp) {
+        var seed = sp.userData.seed;
+        if (firing) {
+          var prog = ((t - FIRE_AT) * 0.85 + seed) % 1;
+          var ang = seed * Math.PI * 2 + t * 3.2;
+          var rad = 0.32 + prog * 0.55;
+          sp.position.set(
+            HAND.x + Math.cos(ang) * rad,
+            HAND.y + Math.sin(ang) * rad * 0.8,
+            HAND.z + 0.4 + prog * (BEAM_LEN - 0.7));
+          var sc = 0.34 + prog * 0.3;
+          sp.scale.set(sc, sc, 1);
+          sp.material.opacity = Math.sin(prog * Math.PI) * 0.95;
+          sp.material.rotation = Math.sin(t * 4 + seed * 9) * 0.35;
+        } else if (active && t < FIRE_AT) {
+          var ang2 = seed * Math.PI * 2 + t * 5;
+          sp.position.set(
+            HAND.x + Math.cos(ang2) * 0.55,
+            HAND.y + Math.sin(ang2) * 0.45,
+            HAND.z + Math.sin(seed * 20) * 0.2);
+          sp.scale.set(0.3, 0.3, 1);
+          sp.material.opacity = 0.35 + smooth(t / FIRE_AT) * 0.6;
+        } else {
+          sp.material.opacity = 0;
+        }
+      });
+    }
+    function rafLoop() {
+      requestAnimationFrame(rafLoop);
+      if (!active) return;
+      var g = game();
+      var t = (performance.now() - startedAt) / 1000;
+      if (!g || t >= DUR || g.hp <= 0 ||
+          (g.phase !== "lobby" && g.phase !== "combat")) {
+        finish();
+        return;
+      }
+      updateFx();
+    }
+    requestAnimationFrame(rafLoop);
+
+    function finish() {
+      active = false;
+      cooldownUntil = performance.now() + 350;
+      if (fx) fx.grp.visible = false;
+      var g = game();
+      if (g && g.playerMesh && g.playerMesh.gun && gunWasVisible != null)
+        g.playerMesh.gun.visible = gunWasVisible;
+      gunWasVisible = null;
+      paintButton();
+    }
+    function trigger() {
+      if (!isMega() || active || performance.now() < cooldownUntil) return false;
+      var g = game();
+      if (!g || !g.playerMesh || g.hp <= 0 ||
+          (g.phase !== "lobby" && g.phase !== "combat")) return false;
+      ensureFx(g);
+      if (fx && g.playerMesh.group) {
+        if (fx.grp.parent !== g.playerMesh.group)
+          g.playerMesh.group.add(fx.grp);
+        fx.grp.visible = true;
+      }
+      if (g.playerMesh.gun) {
+        gunWasVisible = g.playerMesh.gun.visible;
+        g.playerMesh.gun.visible = false;
+      }
+      active = true;
+      startedAt = performance.now();
+      playSound(g);
+      paintButton();
+      return true;
+    }
+    window.__ilhaMikuBeam = trigger;
+    window.__ilhaMikuBeamState = function () {
+      var g = game();
+      return {
+        active: active, mega: isMega(),
+        phase: g ? g.phase : null,
+        elapsed: active ? (performance.now() - startedAt) / 1000 : 0
+      };
+    };
+
+    /* pose entra depois das animações normais (lobby e partida) */
+    var origLobby = window.__ilhaAnimLobby;
+    window.__ilhaAnimLobby = function (g, dt) {
+      if (origLobby) origLobby(g, dt);
+      if (active) { try { applyPose(g, dt, 0); } catch (e) {} }
+    };
+    var origPlayer = window.__ilhaAnimPlayer;
+    window.__ilhaAnimPlayer = function (g, dt, speed, sprint) {
+      if (origPlayer) origPlayer(g, dt, speed, sprint);
+      if (active) { try { applyPose(g, dt, speed); } catch (e) {} }
+    };
+
+    /* ---------- botão flutuante na partida (só Mega Owner) ---------- */
+    var btn = null;
+    function gameContainer() {
+      var canvas = document.querySelector("canvas");
+      if (canvas && canvas.parentElement) return canvas.parentElement;
+      return document.body;
+    }
+    var styleEl = document.createElement("style");
+    styleEl.textContent =
+      ".ilha-miku-beam-btn{position:absolute;right:10px;top:max(150px,26%);z-index:67;" +
+      "min-height:46px;padding:8px 14px;border-radius:16px;cursor:pointer;display:none;" +
+      "align-items:center;gap:6px;border:2px solid rgba(165,243,252,.9);color:#fff;" +
+      "background:linear-gradient(180deg,#0891b2,#155e75);" +
+      "font:900 13px system-ui,sans-serif;box-shadow:0 8px 22px rgba(8,145,178,.5)}" +
+      ".ilha-miku-beam-btn:active{transform:scale(.94)}" +
+      ".rotated-landscape .ilha-miku-beam-btn{top:94px;min-height:42px}" +
+      "@media (orientation:landscape) and (max-height:540px){" +
+      ".ilha-miku-beam-btn{top:94px;min-height:42px}}";
+    document.head.appendChild(styleEl);
+    function ensureButton() {
+      if (!btn) {
+        btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "ilha-miku-beam-btn";
+        btn.textContent = "🩵 Miku Miku Beam";
+        btn.setAttribute("aria-label", "Usar o emote exclusivo Miku Miku Beam");
+        btn.addEventListener("click", function () { trigger(); });
+        ["pointerdown", "touchstart"].forEach(function (type) {
+          btn.addEventListener(type, function (e) { e.stopPropagation(); });
+        });
+      }
+      var host = gameContainer();
+      if (btn.parentNode !== host) host.appendChild(btn);
+      return btn;
+    }
+    function paintButton() {
+      var g = game();
+      var show = isMega() && g && g.phase === "combat" && g.hp > 0;
+      var el = ensureButton();
+      el.style.display = show ? "flex" : "none";
+      el.style.opacity = active ? "0.55" : "1";
+    }
+    setInterval(paintButton, 300);
+    paintButton();
+
+    /* atalho no teclado (PC): tecla B, só Mega Owner */
+    document.addEventListener("keydown", function (e) {
+      if (e.repeat || (e.key !== "b" && e.key !== "B")) return;
+      var tag = e.target && e.target.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      trigger();
+    });
   })();
 
 </script>
