@@ -1,12 +1,13 @@
 <!doctype html>
 <!--
-  ILHA DO CAOS 3D — CÉU DE FOGO · VERSÃO 1.5 🏝️🔥
-  Versão 1.5: imagem nítida em todas as qualidades (piso de
-  resolução; governador alivia efeitos/sombra/vegetação antes).
+  ILHA DO CAOS 3D — CÉU DE FOGO · VERSÃO 2.0 OFICIAL 🏝️🔥☁️
+  Versão 2.0: Firebase no jogo — conta (e-mail/senha e Google),
+  perfil na nuvem, amizades, ranking online e painel Mega Owner
+  online. Sem login/sem internet, o convidado joga igual, com o
+  save local. Mantém a imagem nítida da 1.5 em todas as qualidades.
   Emote exclusivo do Mega Owner: Miku Miku Beam (pose de idol,
   mãos juntas e feixe turquesa com notas/corações), usável no
   lobby e na partida, fora da loja comum.
-  A Versão 2.0 oficial será a do Firebase (contas online).
   Atualização desempenho+mapa+queda: padrão leve em celular
   intermediário (governador rápido, LOD do cenário, sombra PCF),
   caças estilo F-16 cinza metálico, mapa grande com marcador,
@@ -95,9 +96,39 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
 <meta name="color-scheme" content="dark" />
-<meta name="description" content="Ilha do Caos 3D: battle royale no navegador do celular e do PC. A versão definitiva está a caminho." />
+<meta name="description" content="Ilha do Caos 3D — Céu de Fogo | Battle Royale grátis no navegador do celular e do PC, com conta online, amigos, ranking e sala multiplayer com código. Sem instalar nada!" />
+<meta name="keywords" content="Ilha do Caos 3D, Ilha da Batalha 3D, Céu de Fogo, battle royale grátis, jogo de tiro no navegador, jogo online grátis, battle royale celular, jogo sem instalar, multiplayer com amigos" />
+<meta name="author" content="Ryan" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://yujiitadoro.github.io/Ilha-da-batalha_3d/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Ilha do Caos 3D" />
+<meta property="og:locale" content="pt_BR" />
+<meta property="og:title" content="Ilha do Caos 3D — Céu de Fogo | Battle Royale grátis no navegador" />
+<meta property="og:description" content="Battle royale grátis no navegador do celular e do PC: conta online, amigos, ranking e sala multiplayer com código. Sem instalar nada!" />
+<meta property="og:url" content="https://yujiitadoro.github.io/Ilha-da-batalha_3d/" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Ilha do Caos 3D — Céu de Fogo | Battle Royale grátis no navegador" />
+<meta name="twitter:description" content="Battle royale grátis no navegador do celular e do PC: conta online, amigos, ranking e sala multiplayer com código. Sem instalar nada!" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "Ilha do Caos 3D — Céu de Fogo",
+  "alternateName": "Ilha da Batalha 3D",
+  "description": "Battle Royale grátis no navegador do celular e do PC, com conta online, amigos, ranking e sala multiplayer com código. Sem instalar nada!",
+  "url": "https://yujiitadoro.github.io/Ilha-da-batalha_3d/",
+  "genre": ["Battle Royale", "Tiro", "Ação"],
+  "gamePlatform": "Navegador web (celular e PC)",
+  "applicationCategory": "Game",
+  "operatingSystem": "Qualquer sistema com navegador",
+  "inLanguage": "pt-BR",
+  "author": { "@type": "Person", "name": "Ryan" },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" }
+}
+</script>
 <link rel="icon" href="data:," />
-<title>Ilha do Caos 3D</title>
+<title>Ilha do Caos 3D — Céu de Fogo | Battle Royale grátis no navegador</title>
 <style>:root{--buncss-light:initial;--buncss-dark: ;color-scheme:light dark;--twsa-safe-area-inset-top:env(safe-area-inset-top,0px);--twsa-safe-area-inset-right:env(safe-area-inset-right,0px);--twsa-safe-area-inset-bottom:env(safe-area-inset-bottom,0px);--twsa-safe-area-inset-left:env(safe-area-inset-left,0px)}@media (prefers-color-scheme:dark){:root{--buncss-light: ;--buncss-dark:initial}}html,[data-generated-space-root]{height:100%;min-height:100%}html img,html video,html canvas{height:revert-layer}@layer base{:where(button,[role=button],[role=tab],[role=menuitem],[role=option],[role=switch],[role=checkbox],[role=radio],a[href],summary,select,input:-webkit-any([type=checkbox],[type=radio],[type=file],[type=range],[type=color],[type=submit],[type=button],[type=reset])){cursor:pointer}:where(button,[role=button],[role=tab],[role=menuitem],[role=option],[role=switch],[role=checkbox],[role=radio],a[href],summary,select,input:-moz-any([type=checkbox],[type=radio],[type=file],[type=range],[type=color],[type=submit],[type=button],[type=reset])){cursor:pointer}:where(button,[role=button],[role=tab],[role=menuitem],[role=option],[role=switch],[role=checkbox],[role=radio],a[href],summary,select,input:is([type=checkbox],[type=radio],[type=file],[type=range],[type=color],[type=submit],[type=button],[type=reset])){cursor:pointer}:where(:disabled,[aria-disabled=true]){cursor:not-allowed}@media (hover:hover){:where(button,[role=button],[role=tab],[role=menuitem],[role=option]):where(:hover:not(:-webkit-any(:disabled,[aria-disabled=true]))){background-image:linear-gradient(color-mix(in srgb,currentColor 9%,transparent),color-mix(in srgb,currentColor 9%,transparent))}:where(button,[role=button],[role=tab],[role=menuitem],[role=option]):where(:hover:not(:-moz-any(:disabled,[aria-disabled=true]))){background-image:linear-gradient(color-mix(in srgb,currentColor 9%,transparent),color-mix(in srgb,currentColor 9%,transparent))}:where(button,[role=button],[role=tab],[role=menuitem],[role=option]):where(:hover:not(:is(:disabled,[aria-disabled=true]))){background-image:linear-gradient(color-mix(in srgb,currentColor 9%,transparent),color-mix(in srgb,currentColor 9%,transparent))}}:where(button,[role=button],[role=tab],[role=menuitem],[role=option]):where(:active:not(:-webkit-any(:disabled,[aria-disabled=true]))){background-image:linear-gradient(color-mix(in srgb,currentColor 16%,transparent),color-mix(in srgb,currentColor 16%,transparent))}:where(button,[role=button],[role=tab],[role=menuitem],[role=option]):where(:active:not(:-moz-any(:disabled,[aria-disabled=true]))){background-image:linear-gradient(color-mix(in srgb,currentColor 16%,transparent),color-mix(in srgb,currentColor 16%,transparent))}:where(button,[role=button],[role=tab],[role=menuitem],[role=option]):where(:active:not(:is(:disabled,[aria-disabled=true]))){background-image:linear-gradient(color-mix(in srgb,currentColor 16%,transparent),color-mix(in srgb,currentColor 16%,transparent))}:where(:focus-visible){outline:2px solid var(--space-accent,var(--accent,Highlight));outline-offset:2px}:where(body){overflow-wrap:break-word}}@layer base{:where(:focus-visible){outline:2px solid var(--space-accent,var(--accent,#2563eb));outline-offset:2px;box-shadow:0 0 0 4px color-mix(in srgb,var(--space-accent,var(--accent,#2563eb))28%,transparent)}@media (min-width:641px){:where(header,nav) :where(a,button){white-space:nowrap;flex-shrink:0}}:where(form,[role=search]) :where(input:not([type=checkbox]):not([type=radio]):not([type=range]),select){box-sizing:border-box;min-height:2.5rem}:where(a[href],button,input,select,textarea,summary,[tabindex]){scroll-margin-block:5rem}:where(th,td){vertical-align:top;padding-inline-start:.5rem;padding-inline-end:.5rem}:where(input,select,textarea){min-width:0;max-width:100%}:where(dialog){overscroll-behavior:contain;max-width:calc(100dvw - 2rem)}:where([role=dialog]:not(.fixed),[role=alertdialog]:not(.fixed),[role=dialog].fixed>:where(div,form,section,article):not(:-webkit-any(.absolute,[aria-hidden=true])),[role=alertdialog].fixed>:where(div,form,section,article):not(:-webkit-any(.absolute,[aria-hidden=true]))){overscroll-behavior:contain}:where([role=dialog]:not(.fixed),[role=alertdialog]:not(.fixed),[role=dialog].fixed>:where(div,form,section,article):not(:-moz-any(.absolute,[aria-hidden=true])),[role=alertdialog].fixed>:where(div,form,section,article):not(:-moz-any(.absolute,[aria-hidden=true]))){overscroll-behavior:contain}:where([role=dialog]:not(.fixed),[role=alertdialog]:not(.fixed),[role=dialog].fixed>:where(div,form,section,article):not(:is(.absolute,[aria-hidden=true])),[role=alertdialog].fixed>:where(div,form,section,article):not(:is(.absolute,[aria-hidden=true]))){overscroll-behavior:contain}:where(aside){min-height:0}:where(fieldset){min-inline-size:0}:where(.grid,[class*=\:grid])>*{min-width:0}:where(form,fieldset):where(.grid,[class*=\:grid]){align-content: start}:where(.grid,[class*=\:grid])>:where(form,aside){align-self: start}:where(.flex,[class*=\:flex])>:where(div,main,section,article,aside,form,ul,ol,nav,header,footer,fieldset){min-width:0}:where(.flex)>label:has(>:where(input,select,textarea)){min-width:0;max-width:100%}:where(svg){flex-shrink:0}:where(canvas,pre){max-width:100%}:where(pre){overflow-x:auto}.recharts-tooltip-wrapper{max-width:min(18rem,100dvw - 1rem)}:where(.recharts-tooltip-wrapper:has(>.recharts-default-tooltip)){width:max-content}:where(.recharts-default-tooltip)>:where(.recharts-tooltip-label,.recharts-tooltip-item-list){white-space:normal;overflow-wrap:anywhere}@media (pointer:coarse),(max-width:64rem){:where(input[type=checkbox],input[type=radio]){min-width:2rem;min-height:2rem}:where(a[href]:not([role]):not(:has(>img,>video,>canvas))){min-width:2rem;min-height:2rem}:where(a[href]:not(:-webkit-any([role],.flex,.inline-flex,.block,.inline-block,.grid)):not(:has(>img,>video,>canvas))){padding-block-start:max(0px,1rem - .55em);padding-block-end:max(0px,1rem - .55em)}:where(a[href]:not(:-moz-any([role],.flex,.inline-flex,.block,.inline-block,.grid)):not(:has(>img,>video,>canvas))){padding-block-start:max(0px,1rem - .55em);padding-block-end:max(0px,1rem - .55em)}:where(a[href]:not(:is([role],.flex,.inline-flex,.block,.inline-block,.grid)):not(:has(>img,>video,>canvas))){padding-block-start:max(0px,1rem - .55em);padding-block-end:max(0px,1rem - .55em)}:where(label:has(>input:-webkit-any([type=checkbox],[type=radio]))){min-height:2rem}:where(label:has(>input:-moz-any([type=checkbox],[type=radio]))){min-height:2rem}:where(label:has(>input:is([type=checkbox],[type=radio]))){min-height:2rem}:where([role=slider]){min-width:2rem}button[aria-label]:not(:-webkit-any(.absolute,[role=gridcell])){min-width:2rem;min-height:2rem}button[aria-label]:not(:-moz-any(.absolute,[role=gridcell])){min-width:2rem;min-height:2rem}button[aria-label]:not(:is(.absolute,[role=gridcell])){min-width:2rem;min-height:2rem}}@media (max-width:640px){:where(button,[role=button],[role=tab],[role=menuitem],select,input[type=checkbox],input[type=radio]){touch-action:manipulation}}:where(label:has(>input:focus-visible),label[data-hatch-focus-visible="1"]){outline:2px solid var(--ring,var(--space-accent,var(--accent,#2563eb)));outline-offset:2px}:where(.overflow-hidden)>:where(button[aria-pressed]:focus-visible){outline-offset:-2px}@media screen and (max-width:40rem),screen and (max-height:30rem){:where([class~="text-[10px]"],[class~="text-[11px]"]):not(:-webkit-any([class*=md\:text-],[class*=lg\:text-],[class*=xl\:text-])){font-size:12px}:where([class~="text-[10px]"],[class~="text-[11px]"]):not(:-moz-any([class*=md\:text-],[class*=lg\:text-],[class*=xl\:text-])){font-size:12px}:where([class~="text-[10px]"],[class~="text-[11px]"]):not(:is([class*=md\:text-],[class*=lg\:text-],[class*=xl\:text-])){font-size:12px}}@media screen and (max-width:30rem){:where(.grid-cols-3,.grid-cols-4):has(>*>input[type=date]){grid-template-columns:minmax(0,1fr)}}}[data-hatch-unstick="1"]{position:static!important}[data-hatch-dialog-scroll="1"]{overflow-y:auto;max-height:calc(100dvh - 1rem)}:-webkit-any([role=dialog],[role=alertdialog],dialog).pb-safe{padding-bottom:max(var(--twsa-safe-area-inset-bottom,0px),1.25rem)}:-moz-any([role=dialog],[role=alertdialog],dialog).pb-safe{padding-bottom:max(var(--twsa-safe-area-inset-bottom,0px),1.25rem)}:is([role=dialog],[role=alertdialog],dialog).pb-safe{padding-bottom:max(var(--twsa-safe-area-inset-bottom,0px),1.25rem)}:-webkit-any([role=dialog],[role=alertdialog],dialog) .pb-safe{padding-bottom:max(var(--twsa-safe-area-inset-bottom,0px),1.25rem)}:-moz-any([role=dialog],[role=alertdialog],dialog) .pb-safe{padding-bottom:max(var(--twsa-safe-area-inset-bottom,0px),1.25rem)}:is([role=dialog],[role=alertdialog],dialog) .pb-safe{padding-bottom:max(var(--twsa-safe-area-inset-bottom,0px),1.25rem)}[data-hatch-table-scroll="1"]{overflow-x:auto;max-width:100%}[data-generated-space-root]{overflow:auto;position:fixed;scrollbar-width:none;inset:0}.hatch-space-root[data-hatch-space-root]{box-sizing:border-box;min-height:100%;padding-top:var(--header-height,0px);padding-bottom:max(var(--bottom-padding,0px),var(--twsa-safe-area-inset-bottom,0px));background:var(--bg,#f4f7fb);color:var(--text,#0f172a);min-height:100dvh}[data-hatch-one-screen]>:not([data-hatch-one-screen-fill]){flex-shrink:0}[data-hatch-one-screen].pb-safe,[data-hatch-one-screen] .pb-safe:not(:-webkit-any([class*=fixed],[class*=absolute],[style*=position],dialog,[popover],[class*=fixed] *,[class*=absolute] *,[style*=position] *,dialog *,[popover] *)){padding-bottom:0}[data-hatch-one-screen].pb-safe,[data-hatch-one-screen] .pb-safe:not(:-moz-any([class*=fixed],[class*=absolute],[style*=position],dialog,[popover],[class*=fixed] *,[class*=absolute] *,[style*=position] *,dialog *,[popover] *)){padding-bottom:0}[data-hatch-one-screen].pb-safe,[data-hatch-one-screen] .pb-safe:not(:is([class*=fixed],[class*=absolute],[style*=position],dialog,[popover],[class*=fixed] *,[class*=absolute] *,[style*=position] *,dialog *,[popover] *)){padding-bottom:0}[data-hatch-one-screen-fill] [data-hatch-one-screen]{max-height:100%}@media (prefers-color-scheme:dark){:root:not([data-hatch-host-theme][data-hatch-color-scheme=light]) .hatch-space-root[data-hatch-space-root]{background:var(--bg,#0c111b);color:var(--text,#e5eef9)}:root:not([data-hatch-host-theme][data-hatch-color-scheme=light]) .recharts-default-tooltip:-webkit-any([style*="background-color: rgb(255, 255, 255)"],[style*="background-color: #fff"],[style*="background-color: #ffffff"],[style*="background-color: white"]){background-color:var(--surface,#1a1a1a)!important;border-color:var(--border,#2d2d2d)!important;color:var(--text,#f0f0f0)!important}:root:not([data-hatch-host-theme][data-hatch-color-scheme=light]) .recharts-default-tooltip:-moz-any([style*="background-color: rgb(255, 255, 255)"],[style*="background-color: #fff"],[style*="background-color: #ffffff"],[style*="background-color: white"]){background-color:var(--surface,#1a1a1a)!important;border-color:var(--border,#2d2d2d)!important;color:var(--text,#f0f0f0)!important}:root:not([data-hatch-host-theme][data-hatch-color-scheme=light]) .recharts-default-tooltip:is([style*="background-color: rgb(255, 255, 255)"],[style*="background-color: #fff"],[style*="background-color: #ffffff"],[style*="background-color: white"]){background-color:var(--surface,#1a1a1a)!important;border-color:var(--border,#2d2d2d)!important;color:var(--text,#f0f0f0)!important}:root:not([data-hatch-host-theme][data-hatch-color-scheme=light]) :where(.recharts-tooltip-item,.recharts-tooltip-label){color:var(--foreground,var(--text,#f0f0f0))!important}}:root[data-hatch-host-theme][data-hatch-color-scheme=dark] .hatch-space-root[data-hatch-space-root]{background:var(--bg,#0c111b);color:var(--text,#e5eef9)}:root[data-hatch-host-theme][data-hatch-color-scheme=dark] .recharts-default-tooltip:-webkit-any([style*="background-color: rgb(255, 255, 255)"],[style*="background-color: #fff"],[style*="background-color: #ffffff"],[style*="background-color: white"]){background-color:var(--surface,#1a1a1a)!important;border-color:var(--border,#2d2d2d)!important;color:var(--text,#f0f0f0)!important}:root[data-hatch-host-theme][data-hatch-color-scheme=dark] .recharts-default-tooltip:-moz-any([style*="background-color: rgb(255, 255, 255)"],[style*="background-color: #fff"],[style*="background-color: #ffffff"],[style*="background-color: white"]){background-color:var(--surface,#1a1a1a)!important;border-color:var(--border,#2d2d2d)!important;color:var(--text,#f0f0f0)!important}:root[data-hatch-host-theme][data-hatch-color-scheme=dark] .recharts-default-tooltip:is([style*="background-color: rgb(255, 255, 255)"],[style*="background-color: #fff"],[style*="background-color: #ffffff"],[style*="background-color: white"]){background-color:var(--surface,#1a1a1a)!important;border-color:var(--border,#2d2d2d)!important;color:var(--text,#f0f0f0)!important}:root[data-hatch-host-theme][data-hatch-color-scheme=dark] :where(.recharts-tooltip-item,.recharts-tooltip-label){color:var(--foreground,var(--text,#f0f0f0))!important}[data-generated-space-root]::-webkit-scrollbar{display:none}/*! tailwindcss v4.0.9 | MIT License | https://tailwindcss.com */@layer theme,base,components,utilities;@layer theme{:root,:host{--color-red-400:oklch(70.4% .191 22.216);--color-red-500:oklch(63.7% .237 25.331);--color-red-600:oklch(57.7% .245 27.325);--color-red-700:oklch(50.5% .213 27.518);--color-orange-100:oklch(95.4% .038 75.164);--color-orange-300:oklch(83.7% .128 66.29);--color-orange-400:oklch(75% .183 55.934);--color-orange-500:oklch(70.5% .213 47.604);--color-orange-600:oklch(64.6% .222 41.116);--color-amber-300:oklch(87.9% .169 91.605);--color-amber-400:oklch(82.8% .189 84.429);--color-amber-500:oklch(76.9% .188 70.08);--color-amber-600:oklch(66.6% .179 58.318);--color-yellow-200:oklch(94.5% .129 101.54);--color-yellow-400:oklch(85.2% .199 91.936);--color-emerald-300:oklch(84.5% .143 164.978);--color-emerald-400:oklch(76.5% .177 163.223);--color-emerald-500:oklch(69.6% .17 162.48);--color-emerald-600:oklch(59.6% .145 163.225);--color-cyan-200:oklch(91.7% .08 205.041);--color-cyan-300:oklch(86.5% .127 207.078);--color-cyan-400:oklch(78.9% .154 211.53);--color-cyan-950:oklch(30.2% .056 229.695);--color-sky-200:oklch(90.1% .058 230.902);--color-sky-300:oklch(82.8% .111 230.318);--color-sky-400:oklch(74.6% .16 232.661);--color-sky-500:oklch(68.5% .169 237.323);--color-sky-600:oklch(58.8% .158 241.966);--color-purple-700:oklch(49.6% .265 301.924);--color-fuchsia-100:oklch(95.2% .037 318.852);--color-fuchsia-300:oklch(83.3% .145 321.434);--color-fuchsia-400:oklch(74% .238 322.16);--color-fuchsia-500:oklch(66.7% .295 322.15);--color-fuchsia-600:oklch(59.1% .293 322.896);--color-slate-200:oklch(92.9% .013 255.508);--color-slate-300:oklch(86.9% .022 252.894);--color-slate-400:oklch(70.4% .04 256.788);--color-slate-500:oklch(55.4% .046 257.417);--color-black:#000;--color-white:#fff;--spacing:.25rem;--container-xs:20rem;--container-sm:24rem;--container-md:28rem;--container-xl:36rem;--container-2xl:42rem;--text-xs:12px;--text-xs--line-height:16px;--text-sm:14px;--text-sm--line-height:20px;--text-base:16px;--text-base--line-height:24px;--text-lg:18px;--text-lg--line-height:28px;--text-xl:20px;--text-xl--line-height:28px;--text-2xl:24px;--text-2xl--line-height:32px;--text-3xl:30px;--text-3xl--line-height:36px;--text-4xl:36px;--text-4xl--line-height:40px;--text-5xl:48px;--text-5xl--line-height:52px;--font-weight-semibold:600;--font-weight-bold:700;--font-weight-black:900;--tracking-tight:-.025em;--tracking-wide:.025em;--tracking-wider:.05em;--tracking-widest:.1em;--leading-tight:1.25;--leading-snug:1.375;--leading-relaxed:1.625;--radius-md:.375rem;--radius-lg:.5rem;--radius-xl:.75rem;--radius-2xl:1rem;--radius-3xl:1.5rem;--blur-sm:8px;--blur-md:12px;--default-transition-duration:.15s;--default-transition-timing-function:cubic-bezier(.4,0,.2,1)}}@layer base{*,:after,:before{box-sizing:border-box;border:0 solid;margin:0;padding:0}::backdrop{box-sizing:border-box;border:0 solid;margin:0;padding:0}::-webkit-file-upload-button{box-sizing:border-box;border:0 solid;margin:0;padding:0}::file-selector-button{box-sizing:border-box;border:0 solid;margin:0;padding:0}html,:host{-webkit-text-size-adjust:100%;tab-size:4;font-feature-settings:initial;font-variation-settings:initial;-webkit-tap-highlight-color:transparent;font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Noto Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;line-height:1.5}hr{color:inherit;border-top-width:1px;height:0}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;-webkit-text-decoration:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,samp,pre{font-feature-settings:initial;font-variation-settings:initial;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-size:1em}small{font-size:80%}sub,sup{position:relative;vertical-align:baseline;font-size:75%;line-height:0}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}:-moz-focusring{outline:auto}progress{vertical-align:baseline}summary{display:list-item}ol,ul,menu{list-style:none}img,svg,video,canvas,audio,iframe,embed,object{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}button,input,select,optgroup,textarea{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}::-webkit-file-upload-button{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}::file-selector-button{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}:where(select:-webkit-any([multiple],[size])) optgroup{font-weight:bolder}:where(select:-moz-any([multiple],[size])) optgroup{font-weight:bolder}:where(select:is([multiple],[size])) optgroup{font-weight:bolder}:where(select:-webkit-any([multiple],[size])) optgroup option{padding-inline-start:20px}:where(select:-moz-any([multiple],[size])) optgroup option{padding-inline-start:20px}:where(select:is([multiple],[size])) optgroup option{padding-inline-start:20px}::-webkit-file-upload-button{margin-inline-end:4px}::file-selector-button{margin-inline-end:4px}::placeholder{opacity:1}@supports ( not (-webkit-appearance: -apple-pay-button)) or (contain-intrinsic-size: 1px){::placeholder{color:color-mix(in oklab,currentcolor 50%,transparent)}}textarea{resize:vertical}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-date-and-time-value{text-align:inherit;min-height:1lh}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-datetime-edit{padding-block-start:0;padding-block-end:0}::-webkit-datetime-edit-year-field{padding-block-start:0;padding-block-end:0}::-webkit-datetime-edit-month-field{padding-block-start:0;padding-block-end:0}::-webkit-datetime-edit-day-field{padding-block-start:0;padding-block-end:0}::-webkit-datetime-edit-hour-field{padding-block-start:0;padding-block-end:0}::-webkit-datetime-edit-minute-field{padding-block-start:0;padding-block-end:0}::-webkit-datetime-edit-second-field{padding-block-start:0;padding-block-end:0}::-webkit-datetime-edit-millisecond-field{padding-block-start:0;padding-block-end:0}::-webkit-datetime-edit-meridiem-field{padding-block-start:0;padding-block-end:0}::-webkit-calendar-picker-indicator{line-height:1}:-moz-ui-invalid{box-shadow:none}button{appearance:button}input:where([type=button],[type=reset],[type=submit]){appearance:button}::-webkit-file-upload-button{appearance:button}::file-selector-button{appearance:button}::-webkit-inner-spin-button{height:auto}::-webkit-outer-spin-button{height:auto}[hidden]:where(:not([hidden=until-found])){display:none!important}}@layer utilities{.pointer-events-none{pointer-events:none}.\!visible{visibility:visible!important}.invisible{visibility:hidden}.visible{visibility:visible}.absolute{position:absolute}.fixed{position:fixed}.relative{position:relative}.static{position:static}.sticky{position:sticky}.inset-0{inset:calc(var(--spacing)*0)}.inset-x-0{inset-inline:calc(var(--spacing)*0)}.top-1\.5{top:calc(var(--spacing)*1.5)}.top-1\/2{top:50%}.top-2{top:calc(var(--spacing)*2)}.top-14{top:calc(var(--spacing)*14)}.top-16{top:calc(var(--spacing)*16)}.top-44{top:calc(var(--spacing)*44)}.top-\[13\%\]{top:13%}.top-\[16\%\]{top:16%}.right-1\.5{right:calc(var(--spacing)*1.5)}.right-2{right:calc(var(--spacing)*2)}.right-3{right:calc(var(--spacing)*3)}.bottom-0{bottom:calc(var(--spacing)*0)}.bottom-1\.5{bottom:calc(var(--spacing)*1.5)}.bottom-28{bottom:calc(var(--spacing)*28)}.bottom-48{bottom:calc(var(--spacing)*48)}.bottom-\[16\.5rem\]{bottom:16.5rem}.left-1\.5{left:calc(var(--spacing)*1.5)}.left-1\/2{left:50%}.left-2{left:calc(var(--spacing)*2)}.left-3{left:calc(var(--spacing)*3)}.left-4{left:calc(var(--spacing)*4)}.z-20{z-index:20}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.z-\[65\]{z-index:65}.z-\[80\]{z-index:80}.\!container{width:100%!important}@media (min-width:40rem){.\!container{max-width:40rem!important}}@media (min-width:48rem){.\!container{max-width:48rem!important}}@media (min-width:64rem){.\!container{max-width:64rem!important}}@media (min-width:80rem){.\!container{max-width:80rem!important}}@media (min-width:96rem){.\!container{max-width:96rem!important}}.container{width:100%}@media (min-width:40rem){.container{max-width:40rem}}@media (min-width:48rem){.container{max-width:48rem}}@media (min-width:64rem){.container{max-width:64rem}}@media (min-width:80rem){.container{max-width:80rem}}@media (min-width:96rem){.container{max-width:96rem}}.mx-auto{margin-inline-start:auto;margin-inline-end:auto}.my-5{margin-block:calc(var(--spacing)*5)}.mt-1{margin-top:calc(var(--spacing)*1)}.mt-1\.5{margin-top:calc(var(--spacing)*1.5)}.mt-2{margin-top:calc(var(--spacing)*2)}.mt-2\.5{margin-top:calc(var(--spacing)*2.5)}.mt-3{margin-top:calc(var(--spacing)*3)}.mt-3\.5{margin-top:calc(var(--spacing)*3.5)}.mt-4{margin-top:calc(var(--spacing)*4)}.mr-1\.5{margin-right:calc(var(--spacing)*1.5)}.mb-1{margin-bottom:calc(var(--spacing)*1)}.mb-2{margin-bottom:calc(var(--spacing)*2)}.mb-2\.5{margin-bottom:calc(var(--spacing)*2.5)}.mb-4{margin-bottom:calc(var(--spacing)*4)}.mb-6{margin-bottom:calc(var(--spacing)*6)}.ml-0\.5{margin-left:calc(var(--spacing)*.5)}.ml-1{margin-left:calc(var(--spacing)*1)}.\!table{display:table!important}.block{display:block}.contents{display:contents}.flex{display:flex}.grid{display:grid}.hidden{display:none}.inline{display:inline}.table{display:table}.h-2\.5{height:calc(var(--spacing)*2.5)}.h-3\.5{height:calc(var(--spacing)*3.5)}.h-6{height:calc(var(--spacing)*6)}.h-11{height:calc(var(--spacing)*11)}.h-12{height:calc(var(--spacing)*12)}.h-16{height:calc(var(--spacing)*16)}.h-20{height:calc(var(--spacing)*20)}.h-\[54px\]{height:54px}.h-\[68px\]{height:68px}.h-\[76px\]{height:76px}.h-\[96px\]{height:96px}.h-\[140px\]{height:140px}.h-full{height:100%}.max-h-\[56dvh\]{max-height:56dvh}.max-h-\[92dvh\]{max-height:92dvh}.min-h-0{min-height:calc(var(--spacing)*0)}.min-h-12{min-height:calc(var(--spacing)*12)}.min-h-\[52px\]{min-height:52px}.min-h-\[54px\]{min-height:54px}.min-h-\[56px\]{min-height:56px}.min-h-\[58px\]{min-height:58px}.min-h-\[60px\]{min-height:60px}.min-h-\[62px\]{min-height:62px}.min-h-\[64px\]{min-height:64px}.min-h-\[66px\]{min-height:66px}.min-h-\[70px\]{min-height:70px}.min-h-\[74px\]{min-height:74px}.w-6{width:calc(var(--spacing)*6)}.w-8{width:calc(var(--spacing)*8)}.w-11{width:calc(var(--spacing)*11)}.w-12{width:calc(var(--spacing)*12)}.w-16{width:calc(var(--spacing)*16)}.w-60{width:calc(var(--spacing)*60)}.w-\[54px\]{width:54px}.w-\[68px\]{width:68px}.w-\[76px\]{width:76px}.w-\[96px\]{width:96px}.w-\[140px\]{width:140px}.w-fit{width:-moz-fit-content;width:fit-content}.w-full{width:100%}.max-w-2xl{max-width:var(--container-2xl)}.max-w-\[46vw\]{max-width:46vw}.max-w-\[62vw\]{max-width:62vw}.max-w-\[72px\]{max-width:72px}.max-w-\[118px\]{max-width:118px}.max-w-\[calc\(100\%-148px\)\]{max-width:calc(100% - 148px)}.max-w-md{max-width:var(--container-md)}.max-w-sm{max-width:var(--container-sm)}.max-w-xl{max-width:var(--container-xl)}.max-w-xs{max-width:var(--container-xs)}.min-w-0{min-width:calc(var(--spacing)*0)}.flex-1{flex:1}.shrink{flex-shrink:1}.shrink-0{flex-shrink:0}.grow{flex-grow:1}.-translate-x-1\/2{--tw-translate-x:calc(calc(1/2*100%)*-1);translate:var(--tw-translate-x)var(--tw-translate-y)}.-translate-y-1\/2{--tw-translate-y:calc(calc(1/2*100%)*-1);translate:var(--tw-translate-x)var(--tw-translate-y)}.scale-105{--tw-scale-x:105%;--tw-scale-y:105%;--tw-scale-z:105%;scale:var(--tw-scale-x)var(--tw-scale-y)}.-rotate-90{rotate:-90deg}.rotate-90{rotate:90deg}.rotate-180{rotate:180deg}.transform{transform:var(--tw-rotate-x)var(--tw-rotate-y)var(--tw-rotate-z)var(--tw-skew-x)var(--tw-skew-y)}.touch-none{touch-action:none}.resize{resize:both}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items: center}.items-end{align-items: flex-end}.items-start{align-items: flex-start}.items-stretch{align-items:stretch}.justify-between{justify-content:space-between}.justify-center{justify-content:center}.gap-0\.5{gap:calc(var(--spacing)*.5)}.gap-1{gap:calc(var(--spacing)*1)}.gap-1\.5{gap:calc(var(--spacing)*1.5)}.gap-2{gap:calc(var(--spacing)*2)}.gap-2\.5{gap:calc(var(--spacing)*2.5)}.gap-3{gap:calc(var(--spacing)*3)}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:var(--radius-2xl)}.rounded-3xl{border-radius:var(--radius-3xl)}.rounded-full{border-radius:3.40282e38px}.rounded-lg{border-radius:var(--radius-lg)}.rounded-md{border-radius:var(--radius-md)}.rounded-xl{border-radius:var(--radius-xl)}.rounded-t-3xl{border-top-left-radius:var(--radius-3xl);border-top-right-radius:var(--radius-3xl)}.border{border-style:var(--tw-border-style);border-width:1px}.bg-\[\#0b2018\]\/97{background-color:#0b2018f7;background-color:color(display-p3 .0640157 .123558 .0960426/.97);background-color:lab(10.2988% -10.7605 2.74636/.97)}.bg-\[\#0d1830\]\/92{background-color:#0d1830eb;background-color:color(display-p3 .0603469 .0929576 .181541/.92);background-color:lab(8.33743% 2.2915 -17.833/.92)}.bg-\[\#1a0b2e\]\/92{background-color:#1a0b2eeb;background-color:color(display-p3 .0938177 .0459144 .172955/.92);background-color:lab(5.73917% 14.2394 -20.3791/.92)}.bg-\[\#101d33\]\/95{background-color:#101d33f2;background-color:color(display-p3 .0739349 .112368 .193517/.95);background-color:lab(10.5335% .617184 -16.5241/.95)}.bg-\[\#14102e\]\/97{background-color:#14102ef7;background-color:color(display-p3 .0758368 .0633133 .17324/.97);background-color:lab(6.2573% 9.16054 -19.6127/.97)}.bg-\[var\(--bg\)\]{background-color:var(--bg)}.bg-\[var\(--surface\)\]{background-color:var(--surface)}.bg-amber-400{background-color:var(--color-amber-400)}.bg-amber-500\/90{background-color:color-mix(in oklab,var(--color-amber-500)90%,transparent)}.bg-black\/45{background-color:color-mix(in oklab,var(--color-black)45%,transparent)}.bg-black\/55{background-color:color-mix(in oklab,var(--color-black)55%,transparent)}.bg-black\/60{background-color:color-mix(in oklab,var(--color-black)60%,transparent)}.bg-black\/65{background-color:color-mix(in oklab,var(--color-black)65%,transparent)}.bg-black\/70{background-color:color-mix(in oklab,var(--color-black)70%,transparent)}.bg-cyan-950\/70{background-color:color-mix(in oklab,var(--color-cyan-950)70%,transparent)}.bg-emerald-400{background-color:var(--color-emerald-400)}.bg-emerald-500{background-color:var(--color-emerald-500)}.bg-emerald-500\/25{background-color:color-mix(in oklab,var(--color-emerald-500)25%,transparent)}.bg-fuchsia-500{background-color:var(--color-fuchsia-500)}.bg-fuchsia-500\/15{background-color:color-mix(in oklab,var(--color-fuchsia-500)15%,transparent)}.bg-fuchsia-500\/25{background-color:color-mix(in oklab,var(--color-fuchsia-500)25%,transparent)}.bg-fuchsia-600{background-color:var(--color-fuchsia-600)}.bg-fuchsia-600\/95{background-color:color-mix(in oklab,var(--color-fuchsia-600)95%,transparent)}.bg-orange-500{background-color:var(--color-orange-500)}.bg-red-500{background-color:var(--color-red-500)}.bg-red-600{background-color:var(--color-red-600)}.bg-sky-400{background-color:var(--color-sky-400)}.bg-sky-500{background-color:var(--color-sky-500)}.bg-sky-500\/25{background-color:color-mix(in oklab,var(--color-sky-500)25%,transparent)}.bg-white\/5{background-color:color-mix(in oklab,var(--color-white)5%,transparent)}.bg-white\/6{background-color:color-mix(in oklab,var(--color-white)6%,transparent)}.bg-white\/8{background-color:color-mix(in oklab,var(--color-white)8%,transparent)}.bg-white\/10{background-color:color-mix(in oklab,var(--color-white)10%,transparent)}.bg-white\/12{background-color:color-mix(in oklab,var(--color-white)12%,transparent)}.bg-white\/15{background-color:color-mix(in oklab,var(--color-white)15%,transparent)}.bg-white\/25{background-color:color-mix(in oklab,var(--color-white)25%,transparent)}.bg-white\/35{background-color:color-mix(in oklab,var(--color-white)35%,transparent)}.bg-white\/70{background-color:color-mix(in oklab,var(--color-white)70%,transparent)}.bg-gradient-to-b{--tw-gradient-position:to bottom in oklab;background-image:linear-gradient(var(--tw-gradient-stops))}.bg-gradient-to-r{--tw-gradient-position:to right in oklab;background-image:linear-gradient(var(--tw-gradient-stops))}.from-amber-400{--tw-gradient-from:var(--color-amber-400);--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position),var(--tw-gradient-from)var(--tw-gradient-from-position),var(--tw-gradient-to)var(--tw-gradient-to-position))}.from-emerald-400{--tw-gradient-from:var(--color-emerald-400);--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position),var(--tw-gradient-from)var(--tw-gradient-from-position),var(--tw-gradient-to)var(--tw-gradient-to-position))}.from-fuchsia-500{--tw-gradient-from:var(--color-fuchsia-500);--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position),var(--tw-gradient-from)var(--tw-gradient-from-position),var(--tw-gradient-to)var(--tw-gradient-to-position))}.from-orange-300{--tw-gradient-from:var(--color-orange-300);--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position),var(--tw-gradient-from)var(--tw-gradient-from-position),var(--tw-gradient-to)var(--tw-gradient-to-position))}.from-orange-400{--tw-gradient-from:var(--color-orange-400);--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position),var(--tw-gradient-from)var(--tw-gradient-from-position),var(--tw-gradient-to)var(--tw-gradient-to-position))}.from-red-500{--tw-gradient-from:var(--color-red-500);--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position),var(--tw-gradient-from)var(--tw-gradient-from-position),var(--tw-gradient-to)var(--tw-gradient-to-position))}.from-sky-400{--tw-gradient-from:var(--color-sky-400);--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position),var(--tw-gradient-from)var(--tw-gradient-from-position),var(--tw-gradient-to)var(--tw-gradient-to-position))}.from-yellow-200{--tw-gradient-from:var(--color-yellow-200);--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position),var(--tw-gradient-from)var(--tw-gradient-from-position),var(--tw-gradient-to)var(--tw-gradient-to-position))}.via-amber-400{--tw-gradient-via:var(--color-amber-400);--tw-gradient-via-stops:var(--tw-gradient-position),var(--tw-gradient-from)var(--tw-gradient-from-position),var(--tw-gradient-via)var(--tw-gradient-via-position),var(--tw-gradient-to)var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-via-stops)}.to-amber-500{--tw-gradient-to:var(--color-amber-500);--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position),var(--tw-gradient-from)var(--tw-gradient-from-position),var(--tw-gradient-to)var(--tw-gradient-to-position))}.to-amber-600{--tw-gradient-to:var(--color-amber-600);--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position),var(--tw-gradient-from)var(--tw-gradient-from-position),var(--tw-gradient-to)var(--tw-gradient-to-position))}.to-emerald-600{--tw-gradient-to:var(--color-emerald-600);--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position),var(--tw-gradient-from)var(--tw-gradient-from-position),var(--tw-gradient-to)var(--tw-gradient-to-position))}.to-orange-500{--tw-gradient-to:var(--color-orange-500);--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position),var(--tw-gradient-from)var(--tw-gradient-from-position),var(--tw-gradient-to)var(--tw-gradient-to-position))}.to-orange-600{--tw-gradient-to:var(--color-orange-600);--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position),var(--tw-gradient-from)var(--tw-gradient-from-position),var(--tw-gradient-to)var(--tw-gradient-to-position))}.to-purple-700{--tw-gradient-to:var(--color-purple-700);--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position),var(--tw-gradient-from)var(--tw-gradient-from-position),var(--tw-gradient-to)var(--tw-gradient-to-position))}.to-red-700{--tw-gradient-to:var(--color-red-700);--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position),var(--tw-gradient-from)var(--tw-gradient-from-position),var(--tw-gradient-to)var(--tw-gradient-to-position))}.to-sky-600{--tw-gradient-to:var(--color-sky-600);--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position),var(--tw-gradient-from)var(--tw-gradient-from-position),var(--tw-gradient-to)var(--tw-gradient-to-position))}.bg-clip-text{-webkit-background-clip:text;background-clip:text}.p-1\.5{padding:calc(var(--spacing)*1.5)}.p-3{padding:calc(var(--spacing)*3)}.p-5{padding:calc(var(--spacing)*5)}.p-6{padding:calc(var(--spacing)*6)}.px-1{padding-inline:calc(var(--spacing)*1)}.px-1\.5{padding-inline:calc(var(--spacing)*1.5)}.px-2{padding-inline:calc(var(--spacing)*2)}.px-2\.5{padding-inline:calc(var(--spacing)*2.5)}.px-3{padding-inline:calc(var(--spacing)*3)}.px-3\.5{padding-inline:calc(var(--spacing)*3.5)}.px-4{padding-inline:calc(var(--spacing)*4)}.px-5{padding-inline:calc(var(--spacing)*5)}.px-6{padding-inline:calc(var(--spacing)*6)}.px-10{padding-inline:calc(var(--spacing)*10)}.px-12{padding-inline:calc(var(--spacing)*12)}.py-0\.5{padding-block:calc(var(--spacing)*.5)}.py-1{padding-block:calc(var(--spacing)*1)}.py-1\.5{padding-block:calc(var(--spacing)*1.5)}.py-2{padding-block:calc(var(--spacing)*2)}.py-2\.5{padding-block:calc(var(--spacing)*2.5)}.py-3{padding-block:calc(var(--spacing)*3)}.py-3\.5{padding-block:calc(var(--spacing)*3.5)}.py-4{padding-block:calc(var(--spacing)*4)}.py-5{padding-block:calc(var(--spacing)*5)}.py-6{padding-block:calc(var(--spacing)*6)}.pt-1{padding-top:calc(var(--spacing)*1)}.pt-3{padding-top:calc(var(--spacing)*3)}.pt-3\.5{padding-top:calc(var(--spacing)*3.5)}.pt-4{padding-top:calc(var(--spacing)*4)}.pt-safe{padding-top:var(--twsa-safe-area-inset-top)}.pr-3\.5{padding-right:calc(var(--spacing)*3.5)}.pr-4{padding-right:calc(var(--spacing)*4)}.pr-12{padding-right:calc(var(--spacing)*12)}.pb-1{padding-bottom:calc(var(--spacing)*1)}.pb-4{padding-bottom:calc(var(--spacing)*4)}.pb-5{padding-bottom:calc(var(--spacing)*5)}.pb-safe{padding-bottom:var(--twsa-safe-area-inset-bottom)}.pl-2\.5{padding-left:calc(var(--spacing)*2.5)}.pl-3\.5{padding-left:calc(var(--spacing)*3.5)}.pl-12{padding-left:calc(var(--spacing)*12)}.text-center{text-align:center}.text-left{text-align:left}.text-right{text-align:right}.text-2xl{font-size:var(--text-2xl);line-height:var(--tw-leading,var(--text-2xl--line-height))}.text-3xl{font-size:var(--text-3xl);line-height:var(--tw-leading,var(--text-3xl--line-height))}.text-4xl{font-size:var(--text-4xl);line-height:var(--tw-leading,var(--text-4xl--line-height))}.text-5xl{font-size:var(--text-5xl);line-height:var(--tw-leading,var(--text-5xl--line-height))}.text-base{font-size:var(--text-base);line-height:var(--tw-leading,var(--text-base--line-height))}.text-lg{font-size:var(--text-lg);line-height:var(--tw-leading,var(--text-lg--line-height))}.text-sm{font-size:var(--text-sm);line-height:var(--tw-leading,var(--text-sm--line-height))}.text-xl{font-size:var(--text-xl);line-height:var(--tw-leading,var(--text-xl--line-height))}.text-xs{font-size:var(--text-xs);line-height:var(--tw-leading,var(--text-xs--line-height))}.text-\[8\.5px\]{font-size:8.5px}.text-\[8px\]{font-size:8px}.text-\[9px\]{font-size:9px}.text-\[10\.5px\]{font-size:10.5px}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[12\.5px\]{font-size:12.5px}.text-\[13px\]{font-size:13px}.text-\[14px\]{font-size:14px}.text-\[15px\]{font-size:15px}.text-\[17px\]{font-size:17px}.text-\[22px\]{font-size:22px}.text-\[26px\]{font-size:26px}.text-\[34px\]{font-size:34px}.leading-\[0\.95\]{--tw-leading:.95;line-height:.95}.leading-none{--tw-leading:1;line-height:1}.leading-relaxed{--tw-leading:var(--leading-relaxed);line-height:var(--leading-relaxed)}.leading-snug{--tw-leading:var(--leading-snug);line-height:var(--leading-snug)}.leading-tight{--tw-leading:var(--leading-tight);line-height:var(--leading-tight)}.font-black{--tw-font-weight:var(--font-weight-black);font-weight:var(--font-weight-black)}.font-bold{--tw-font-weight:var(--font-weight-bold);font-weight:var(--font-weight-bold)}.font-semibold{--tw-font-weight:var(--font-weight-semibold);font-weight:var(--font-weight-semibold)}.tracking-tight{--tw-tracking:var(--tracking-tight);letter-spacing:var(--tracking-tight)}.tracking-wide{--tw-tracking:var(--tracking-wide);letter-spacing:var(--tracking-wide)}.tracking-wider{--tw-tracking:var(--tracking-wider);letter-spacing:var(--tracking-wider)}.tracking-widest{--tw-tracking:var(--tracking-widest);letter-spacing:var(--tracking-widest)}.whitespace-nowrap{white-space:nowrap}.text-\[var\(--text\)\]{color:var(--text)}.text-amber-300{color:var(--color-amber-300)}.text-cyan-200{color:var(--color-cyan-200)}.text-cyan-300{color:var(--color-cyan-300)}.text-emerald-300{color:var(--color-emerald-300)}.text-fuchsia-100{color:var(--color-fuchsia-100)}.text-fuchsia-300{color:var(--color-fuchsia-300)}.text-orange-100{color:var(--color-orange-100)}.text-orange-400{color:var(--color-orange-400)}.text-red-400{color:var(--color-red-400)}.text-sky-200{color:var(--color-sky-200)}.text-sky-300{color:var(--color-sky-300)}.text-slate-200{color:var(--color-slate-200)}.text-slate-300{color:var(--color-slate-300)}.text-slate-400{color:var(--color-slate-400)}.text-slate-500{color:var(--color-slate-500)}.text-transparent{color:#0000}.text-white{color:var(--color-white)}.text-white\/30{color:color-mix(in oklab,var(--color-white)30%,transparent)}.text-white\/50{color:color-mix(in oklab,var(--color-white)50%,transparent)}.text-white\/90{color:color-mix(in oklab,var(--color-white)90%,transparent)}.text-yellow-400{color:var(--color-yellow-400)}.uppercase{text-transform:uppercase}.line-through{text-decoration-line:line-through}.accent-fuchsia-500{accent-color:var(--color-fuchsia-500)}.shadow{--tw-shadow:0 1px 3px 0 var(--tw-shadow-color,#0000001a),0 1px 2px -1px var(--tw-shadow-color,#0000001a);box-shadow:var(--tw-inset-shadow),var(--tw-inset-ring-shadow),var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px var(--tw-shadow-color,#00000040);box-shadow:var(--tw-inset-shadow),var(--tw-inset-ring-shadow),var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow)}.shadow-\[0_8px_24px_rgba\(220\,38\,38\,0\.5\)\]{--tw-shadow:0 8px 24px var(--tw-shadow-color,#dc262680);box-shadow:var(--tw-inset-shadow),var(--tw-inset-ring-shadow),var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow)}.shadow-\[0_10px_28px_rgba\(192\,38\,211\,0\.45\)\]{--tw-shadow:0 10px 28px var(--tw-shadow-color,#c026d373);box-shadow:var(--tw-inset-shadow),var(--tw-inset-ring-shadow),var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px var(--tw-shadow-color,#0000001a),0 4px 6px -4px var(--tw-shadow-color,#0000001a);box-shadow:var(--tw-inset-shadow),var(--tw-inset-ring-shadow),var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px var(--tw-shadow-color,#0000001a),0 8px 10px -6px var(--tw-shadow-color,#0000001a);box-shadow:var(--tw-inset-shadow),var(--tw-inset-ring-shadow),var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow)}.ring,.ring-1{--tw-ring-shadow:var(--tw-ring-inset,)0 0 0 calc(1px + var(--tw-ring-offset-width))var(--tw-ring-color,currentColor);box-shadow:var(--tw-inset-shadow),var(--tw-inset-ring-shadow),var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow)}.ring-2{--tw-ring-shadow:var(--tw-ring-inset,)0 0 0 calc(2px + var(--tw-ring-offset-width))var(--tw-ring-color,currentColor);box-shadow:var(--tw-inset-shadow),var(--tw-inset-ring-shadow),var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow)}.ring-4{--tw-ring-shadow:var(--tw-ring-inset,)0 0 0 calc(4px + var(--tw-ring-offset-width))var(--tw-ring-color,currentColor);box-shadow:var(--tw-inset-shadow),var(--tw-inset-ring-shadow),var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow)}.ring-\[3px\]{--tw-ring-shadow:var(--tw-ring-inset,)0 0 0 calc(3px + var(--tw-ring-offset-width))var(--tw-ring-color,currentColor);box-shadow:var(--tw-inset-shadow),var(--tw-inset-ring-shadow),var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow)}.ring-cyan-400\/50{--tw-ring-color:color-mix(in oklab,var(--color-cyan-400)50%,transparent)}.ring-emerald-400{--tw-ring-color:var(--color-emerald-400)}.ring-emerald-500\/50{--tw-ring-color:color-mix(in oklab,var(--color-emerald-500)50%,transparent)}.ring-fuchsia-400{--tw-ring-color:var(--color-fuchsia-400)}.ring-fuchsia-400\/30{--tw-ring-color:color-mix(in oklab,var(--color-fuchsia-400)30%,transparent)}.ring-fuchsia-400\/40{--tw-ring-color:color-mix(in oklab,var(--color-fuchsia-400)40%,transparent)}.ring-fuchsia-500\/50{--tw-ring-color:color-mix(in oklab,var(--color-fuchsia-500)50%,transparent)}.ring-fuchsia-500\/60{--tw-ring-color:color-mix(in oklab,var(--color-fuchsia-500)60%,transparent)}.ring-sky-400\/40{--tw-ring-color:color-mix(in oklab,var(--color-sky-400)40%,transparent)}.ring-sky-400\/50{--tw-ring-color:color-mix(in oklab,var(--color-sky-400)50%,transparent)}.ring-white{--tw-ring-color:var(--color-white)}.ring-white\/10{--tw-ring-color:color-mix(in oklab,var(--color-white)10%,transparent)}.ring-white\/12{--tw-ring-color:color-mix(in oklab,var(--color-white)12%,transparent)}.ring-white\/15{--tw-ring-color:color-mix(in oklab,var(--color-white)15%,transparent)}.ring-white\/20{--tw-ring-color:color-mix(in oklab,var(--color-white)20%,transparent)}.ring-white\/25{--tw-ring-color:color-mix(in oklab,var(--color-white)25%,transparent)}.ring-white\/30{--tw-ring-color:color-mix(in oklab,var(--color-white)30%,transparent)}.ring-white\/35{--tw-ring-color:color-mix(in oklab,var(--color-white)35%,transparent)}.ring-white\/40{--tw-ring-color:color-mix(in oklab,var(--color-white)40%,transparent)}.ring-white\/60{--tw-ring-color:color-mix(in oklab,var(--color-white)60%,transparent)}.blur{--tw-blur:blur(8px);filter:var(--tw-blur,)var(--tw-brightness,)var(--tw-contrast,)var(--tw-grayscale,)var(--tw-hue-rotate,)var(--tw-invert,)var(--tw-saturate,)var(--tw-sepia,)var(--tw-drop-shadow,)}.drop-shadow-\[0_0_3px_rgba\(0\,0\,0\,0\.9\)\]{--tw-drop-shadow:drop-shadow(0 0 3px #000000e6);filter:var(--tw-blur,)var(--tw-brightness,)var(--tw-contrast,)var(--tw-grayscale,)var(--tw-hue-rotate,)var(--tw-invert,)var(--tw-saturate,)var(--tw-sepia,)var(--tw-drop-shadow,)}.drop-shadow-\[0_1px_2px_rgba\(0\,0\,0\,0\.9\)\]{--tw-drop-shadow:drop-shadow(0 1px 2px #000000e6);filter:var(--tw-blur,)var(--tw-brightness,)var(--tw-contrast,)var(--tw-grayscale,)var(--tw-hue-rotate,)var(--tw-invert,)var(--tw-saturate,)var(--tw-sepia,)var(--tw-drop-shadow,)}.drop-shadow-\[0_2px_3px_rgba\(0\,0\,0\,0\.9\)\]{--tw-drop-shadow:drop-shadow(0 2px 3px #000000e6);filter:var(--tw-blur,)var(--tw-brightness,)var(--tw-contrast,)var(--tw-grayscale,)var(--tw-hue-rotate,)var(--tw-invert,)var(--tw-saturate,)var(--tw-sepia,)var(--tw-drop-shadow,)}.drop-shadow-\[0_3px_0_rgba\(0\,0\,0\,0\.45\)\]{--tw-drop-shadow:drop-shadow(0 3px 0 #00000073);filter:var(--tw-blur,)var(--tw-brightness,)var(--tw-contrast,)var(--tw-grayscale,)var(--tw-hue-rotate,)var(--tw-invert,)var(--tw-saturate,)var(--tw-sepia,)var(--tw-drop-shadow,)}.grayscale{--tw-grayscale:grayscale(100%);filter:var(--tw-blur,)var(--tw-brightness,)var(--tw-contrast,)var(--tw-grayscale,)var(--tw-hue-rotate,)var(--tw-invert,)var(--tw-saturate,)var(--tw-sepia,)var(--tw-drop-shadow,)}.invert{--tw-invert:invert(100%);filter:var(--tw-blur,)var(--tw-brightness,)var(--tw-contrast,)var(--tw-grayscale,)var(--tw-hue-rotate,)var(--tw-invert,)var(--tw-saturate,)var(--tw-sepia,)var(--tw-drop-shadow,)}.filter{filter:var(--tw-blur,)var(--tw-brightness,)var(--tw-contrast,)var(--tw-grayscale,)var(--tw-hue-rotate,)var(--tw-invert,)var(--tw-saturate,)var(--tw-sepia,)var(--tw-drop-shadow,)}.backdrop-blur{--tw-backdrop-blur:blur(8px);-webkit-backdrop-filter:var(--tw-backdrop-blur,)var(--tw-backdrop-brightness,)var(--tw-backdrop-contrast,)var(--tw-backdrop-grayscale,)var(--tw-backdrop-hue-rotate,)var(--tw-backdrop-invert,)var(--tw-backdrop-opacity,)var(--tw-backdrop-saturate,)var(--tw-backdrop-sepia,);backdrop-filter:var(--tw-backdrop-blur,)var(--tw-backdrop-brightness,)var(--tw-backdrop-contrast,)var(--tw-backdrop-grayscale,)var(--tw-backdrop-hue-rotate,)var(--tw-backdrop-invert,)var(--tw-backdrop-opacity,)var(--tw-backdrop-saturate,)var(--tw-backdrop-sepia,)}.backdrop-blur-\[2px\]{--tw-backdrop-blur:blur(2px);-webkit-backdrop-filter:var(--tw-backdrop-blur,)var(--tw-backdrop-brightness,)var(--tw-backdrop-contrast,)var(--tw-backdrop-grayscale,)var(--tw-backdrop-hue-rotate,)var(--tw-backdrop-invert,)var(--tw-backdrop-opacity,)var(--tw-backdrop-saturate,)var(--tw-backdrop-sepia,);backdrop-filter:var(--tw-backdrop-blur,)var(--tw-backdrop-brightness,)var(--tw-backdrop-contrast,)var(--tw-backdrop-grayscale,)var(--tw-backdrop-hue-rotate,)var(--tw-backdrop-invert,)var(--tw-backdrop-opacity,)var(--tw-backdrop-saturate,)var(--tw-backdrop-sepia,)}.backdrop-blur-md{--tw-backdrop-blur:blur(var(--blur-md));-webkit-backdrop-filter:var(--tw-backdrop-blur,)var(--tw-backdrop-brightness,)var(--tw-backdrop-contrast,)var(--tw-backdrop-grayscale,)var(--tw-backdrop-hue-rotate,)var(--tw-backdrop-invert,)var(--tw-backdrop-opacity,)var(--tw-backdrop-saturate,)var(--tw-backdrop-sepia,);backdrop-filter:var(--tw-backdrop-blur,)var(--tw-backdrop-brightness,)var(--tw-backdrop-contrast,)var(--tw-backdrop-grayscale,)var(--tw-backdrop-hue-rotate,)var(--tw-backdrop-invert,)var(--tw-backdrop-opacity,)var(--tw-backdrop-saturate,)var(--tw-backdrop-sepia,)}.backdrop-blur-sm{--tw-backdrop-blur:blur(var(--blur-sm));-webkit-backdrop-filter:var(--tw-backdrop-blur,)var(--tw-backdrop-brightness,)var(--tw-backdrop-contrast,)var(--tw-backdrop-grayscale,)var(--tw-backdrop-hue-rotate,)var(--tw-backdrop-invert,)var(--tw-backdrop-opacity,)var(--tw-backdrop-saturate,)var(--tw-backdrop-sepia,);backdrop-filter:var(--tw-backdrop-blur,)var(--tw-backdrop-brightness,)var(--tw-backdrop-contrast,)var(--tw-backdrop-grayscale,)var(--tw-backdrop-hue-rotate,)var(--tw-backdrop-invert,)var(--tw-backdrop-opacity,)var(--tw-backdrop-saturate,)var(--tw-backdrop-sepia,)}.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur,)var(--tw-backdrop-brightness,)var(--tw-backdrop-contrast,)var(--tw-backdrop-grayscale,)var(--tw-backdrop-hue-rotate,)var(--tw-backdrop-invert,)var(--tw-backdrop-opacity,)var(--tw-backdrop-saturate,)var(--tw-backdrop-sepia,);backdrop-filter:var(--tw-backdrop-blur,)var(--tw-backdrop-brightness,)var(--tw-backdrop-contrast,)var(--tw-backdrop-grayscale,)var(--tw-backdrop-hue-rotate,)var(--tw-backdrop-invert,)var(--tw-backdrop-opacity,)var(--tw-backdrop-saturate,)var(--tw-backdrop-sepia,)}.transition{transition-property:color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to,opacity,box-shadow,transform,translate,scale,rotate,filter,-webkit-backdrop-filter,backdrop-filter;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.transition-all{transition-property:all;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.transition-opacity{transition-property:opacity;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.transition-transform{transition-property:transform,translate,scale,rotate;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.duration-200{--tw-duration:.2s;transition-duration:.2s}.duration-300{--tw-duration:.3s;transition-duration:.3s}.safe{--twsa-safe-area-inset-top:env(safe-area-inset-top);--twsa-safe-area-inset-right:env(safe-area-inset-right);--twsa-safe-area-inset-bottom:env(safe-area-inset-bottom);--twsa-safe-area-inset-left:env(safe-area-inset-left)}.placeholder\:font-semibold::placeholder{--tw-font-weight:var(--font-weight-semibold);font-weight:var(--font-weight-semibold)}.placeholder\:text-slate-400::placeholder{color:var(--color-slate-400)}.placeholder\:text-slate-500::placeholder{color:var(--color-slate-500)}.focus\:ring-2:focus{--tw-ring-shadow:var(--tw-ring-inset,)0 0 0 calc(2px + var(--tw-ring-offset-width))var(--tw-ring-color,currentColor);box-shadow:var(--tw-inset-shadow),var(--tw-inset-ring-shadow),var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow)}.focus\:ring-fuchsia-400:focus{--tw-ring-color:var(--color-fuchsia-400)}.focus\:ring-sky-400:focus{--tw-ring-color:var(--color-sky-400)}.focus\:outline-none:focus{--tw-outline-style:none;outline-style:none}.active\:scale-90:active{--tw-scale-x:90%;--tw-scale-y:90%;--tw-scale-z:90%;scale:var(--tw-scale-x)var(--tw-scale-y)}.active\:scale-95:active{--tw-scale-x:95%;--tw-scale-y:95%;--tw-scale-z:95%;scale:var(--tw-scale-x)var(--tw-scale-y)}.active\:scale-\[0\.98\]:active{scale:.98}.disabled\:opacity-60:disabled{opacity:.6}@media (max-width:639.999px){.max-\[640px\]\:hidden{display:none}}@media (max-width:638.999px){.max-\[639px\]\:hidden{display:none}}@media (max-width:339.999px){.max-\[340px\]\:hidden{display:none}}@media (min-width:480px){.min-\[480px\]\:flex{display:flex}}@media (min-width:480px){.min-\[480px\]\:text-\[28px\]{font-size:28px}}@media (min-width:560px){.min-\[560px\]\:flex{display:flex}}@media (min-width:560px){.min-\[560px\]\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (min-width:640px){.min-\[640px\]\:bottom-32{bottom:calc(var(--spacing)*32)}}@media (min-width:640px){.min-\[640px\]\:bottom-52{bottom:calc(var(--spacing)*52)}}@media (min-width:640px){.min-\[640px\]\:bottom-\[17\.5rem\]{bottom:17.5rem}}@media (min-width:640px){.min-\[640px\]\:left-1\/2{left:50%}}@media (min-width:640px){.min-\[640px\]\:h-\[76px\]{height:76px}}@media (min-width:640px){.min-\[640px\]\:max-w-\[84px\]{max-width:84px}}@media (min-width:640px){.min-\[640px\]\:max-w-none{max-width:none}}@media (min-width:640px){.min-\[640px\]\:-translate-x-1\/2{--tw-translate-x:calc(calc(1/2*100%)*-1);translate:var(--tw-translate-x)var(--tw-translate-y)}}@media (min-width:640px){.min-\[640px\]\:items-center{align-items: center}}@media (min-width:640px){.min-\[640px\]\:rounded-3xl{border-radius:var(--radius-3xl)}}@media (min-width:640px){.min-\[640px\]\:p-5{padding:calc(var(--spacing)*5)}}@media (min-width:640px){.min-\[640px\]\:text-5xl{font-size:var(--text-5xl);line-height:var(--tw-leading,var(--text-5xl--line-height))}}}:root{--twsa-safe-area-inset-top:env(safe-area-inset-top);--twsa-safe-area-inset-right:env(safe-area-inset-right);--twsa-safe-area-inset-bottom:env(safe-area-inset-bottom);--twsa-safe-area-inset-left:env(safe-area-inset-left);--buncss-light: ;--buncss-dark:initial;--buncss-light: ;--buncss-dark:initial;color-scheme:dark;--bg:#0b1220;--surface:#111c30;--text:#f1f5f9;--dim:#94a3b8;--border:#26354f;--accent:#f97316;--on-accent:#fff;--radius:14px;--space-surface:var(--surface);--space-surface-alt:#16233c;--space-muted:var(--dim);--space-border:var(--border);--space-accent:var(--accent)}html,body{background:var(--bg);overscroll-behavior:none}body{font-family:system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Noto Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif}.game-font{letter-spacing:-.01em;font-family:system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Noto Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif;font-style:italic;font-weight:900}.no-select{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}@keyframes toast-in{0%{opacity:0;transform:translateY(-10px)scale(.94)}to{opacity:1;transform:translateY(0)scale(1)}}.toast-in{animation:.22s ease-out toast-in}@keyframes feed-in{0%{opacity:0;transform:translate(-14px)}to{opacity:1;transform:translate(0)}}.feed-in{animation:.25s ease-out feed-in}@keyframes pulse-glow{0%,to{box-shadow:0 0 #f973168c,0 10px 28px #f9731659}50%{box-shadow:0 0 0 9px #f9731600,0 10px 34px #f973168c}}.play-glow{animation:1.8s ease-in-out infinite pulse-glow}@keyframes victory-pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.08);opacity:1}to{transform:scale(1);opacity:1}}.victory-pop{animation:.55s cubic-bezier(.2,1.4,.4,1) victory-pop}.eq-bars{display:inline-flex;align-items: flex-end;gap:2.5px;height:16px}.eq-bars span{animation:.7s ease-in-out infinite eq-bounce;background:currentColor;border-radius:2px;width:3.5px}.eq-bars span:first-child{height:60%}.eq-bars span:nth-child(2){animation-delay:.18s;height:100%}.eq-bars span:nth-child(3){animation-delay:.36s;height:45%}@keyframes eq-bounce{0%,to{transform:scaleY(.45)}50%{transform:scaleY(1)}}.eq-bars span{transform-origin:bottom}@media (prefers-reduced-motion:reduce){.toast-in,.feed-in,.play-glow,.victory-pop,.eq-bars span{animation:none}}@media (orientation:landscape) and (max-height:540px){.hud-minimap{width:82px;height:82px}.hud-joystick{width:112px;height:112px;bottom:4.6rem}.hud-joystick>div:last-child{width:56px;height:56px}.hud-actions{transform-origin:bottom right;bottom:4.2rem;transform:scale(.75)}.hud-slots button{height:50px}.hud-weapon{bottom:11.6rem}.hud-center-action{bottom:7.6rem}.lobby-head{padding-top:1.1rem}.lobby-title{font-size:24px}.lobby-sub,.lobby-rarities,.lobby-hint,.lobby-music-track{display:none}.lobby-music{min-height:46px}.lobby-play{min-height:52px;margin-top:.6rem;padding-top:.65rem;padding-bottom:.65rem;font-size:20px}.lobby-scroll{max-height:58dvh}}.rotated-landscape .hud-minimap{width:82px;height:82px}.rotated-landscape .hud-joystick{width:112px;height:112px;bottom:4.6rem}.rotated-landscape .hud-joystick>div:last-child{width:56px;height:56px}.rotated-landscape .hud-actions{transform-origin:bottom right;bottom:4.2rem;transform:scale(.75)}.rotated-landscape .hud-slots button{height:50px}.rotated-landscape .hud-weapon{bottom:11.6rem}.rotated-landscape .hud-center-action{bottom:7.6rem}.rotated-landscape .lobby-head{padding-top:1.1rem}.rotated-landscape .lobby-title{font-size:24px}.rotated-landscape .lobby-sub,.rotated-landscape .lobby-rarities,.rotated-landscape .lobby-hint,.rotated-landscape .lobby-music-track{display:none}.rotated-landscape .lobby-music{min-height:46px}.rotated-landscape .lobby-play{min-height:52px;margin-top:.6rem;padding-top:.65rem;padding-bottom:.65rem;font-size:20px}.rotated-landscape .lobby-scroll{max-height:58dvw}@layer base{button,[role=button],select,summary,input:not(:-webkit-any([type=checkbox],[type=radio])){min-height:2.75rem}button,[role=button],select,summary,input:not(:-moz-any([type=checkbox],[type=radio])){min-height:2.75rem}button,[role=button],select,summary,input:not(:is([type=checkbox],[type=radio])){min-height:2.75rem}button,[role=button]{touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer}button:focus-visible{outline:3px solid #38bdf8;outline-offset:2px}[role=button]:focus-visible{outline:3px solid #38bdf8;outline-offset:2px}input:focus-visible{outline:3px solid #38bdf8;outline-offset:2px}}@property --tw-translate-x{syntax:"*";inherits:false;initial-value:0}@property --tw-translate-y{syntax:"*";inherits:false;initial-value:0}@property --tw-translate-z{syntax:"*";inherits:false;initial-value:0}@property --tw-scale-x{syntax:"*";inherits:false;initial-value:1}@property --tw-scale-y{syntax:"*";inherits:false;initial-value:1}@property --tw-scale-z{syntax:"*";inherits:false;initial-value:1}@property --tw-rotate-x{syntax:"*";inherits:false;initial-value:rotateX(0)}@property --tw-rotate-y{syntax:"*";inherits:false;initial-value:rotateY(0)}@property --tw-rotate-z{syntax:"*";inherits:false;initial-value:rotateZ(0)}@property --tw-skew-x{syntax:"*";inherits:false;initial-value:skewX(0)}@property --tw-skew-y{syntax:"*";inherits:false;initial-value:skewY(0)}@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-gradient-position{syntax:"*";inherits:false}@property --tw-gradient-from{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-via{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-to{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-stops{syntax:"*";inherits:false}@property --tw-gradient-via-stops{syntax:"*";inherits:false}@property --tw-gradient-from-position{syntax:"<length-percentage>";inherits:false;initial-value:0%}@property --tw-gradient-via-position{syntax:"<length-percentage>";inherits:false;initial-value:50%}@property --tw-gradient-to-position{syntax:"<length-percentage>";inherits:false;initial-value:100%}@property --tw-leading{syntax:"*";inherits:false}@property --tw-font-weight{syntax:"*";inherits:false}@property --tw-tracking{syntax:"*";inherits:false}@property --tw-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-shadow-color{syntax:"*";inherits:false}@property --tw-inset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-shadow-color{syntax:"*";inherits:false}@property --tw-ring-color{syntax:"*";inherits:false}@property --tw-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-ring-color{syntax:"*";inherits:false}@property --tw-inset-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-ring-inset{syntax:"*";inherits:false}@property --tw-ring-offset-width{syntax:"<length>";inherits:false;initial-value:0}@property --tw-ring-offset-color{syntax:"*";inherits:false;initial-value:#fff}@property --tw-ring-offset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-blur{syntax:"*";inherits:false}@property --tw-brightness{syntax:"*";inherits:false}@property --tw-contrast{syntax:"*";inherits:false}@property --tw-grayscale{syntax:"*";inherits:false}@property --tw-hue-rotate{syntax:"*";inherits:false}@property --tw-invert{syntax:"*";inherits:false}@property --tw-opacity{syntax:"*";inherits:false}@property --tw-saturate{syntax:"*";inherits:false}@property --tw-sepia{syntax:"*";inherits:false}@property --tw-drop-shadow{syntax:"*";inherits:false}@property --tw-backdrop-blur{syntax:"*";inherits:false}@property --tw-backdrop-brightness{syntax:"*";inherits:false}@property --tw-backdrop-contrast{syntax:"*";inherits:false}@property --tw-backdrop-grayscale{syntax:"*";inherits:false}@property --tw-backdrop-hue-rotate{syntax:"*";inherits:false}@property --tw-backdrop-invert{syntax:"*";inherits:false}@property --tw-backdrop-opacity{syntax:"*";inherits:false}@property --tw-backdrop-saturate{syntax:"*";inherits:false}@property --tw-backdrop-sepia{syntax:"*";inherits:false}@property --tw-duration{syntax:"*";inherits:false}
 </style>
 
@@ -9985,7 +10016,7 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
 })();
 
 /* =====================================================================
-   ILHA DO CAOS 3D — CÉU DE FOGO · VERSÃO 1.5
+   ILHA DO CAOS 3D — CÉU DE FOGO · VERSÃO 2.0
    Trailer de abertura cinematográfico dentro do próprio jogo (com
    botão PULAR e opção de rever no lobby), cada jogador no seu caça
    realista em formação (ejeção com paraquedas; quem não sai até o fim
@@ -10005,7 +10036,7 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
 (function () {
   "use strict";
 
-  var VERSION = "1.5";
+  var VERSION = "2.0";
   var GAME_NAME = "Ilha do Caos 3D — Céu de Fogo";
   var KEY = "ilha-ceu-de-fogo-v1";
   var state = { trailerSeen: false };
@@ -10133,7 +10164,9 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
     "⚙️ Dica: nas configurações dá pra ajustar sensibilidade e qualidade gráfica.",
     "🗺️ Dica: Porto, Mirante e Bosque Antigo escondem loot dos bons.",
     "🎵 Dica: o botão Música tem trilhas pra ouvir enquanto joga.",
-    "👑 Dica: a Skin 67 é exclusiva — só pelo código escondido no mapa."
+    "👑 Dica: a Skin 67 é exclusiva — só pelo código escondido no mapa.",
+    "☁️ Dica da Versão 2.0: cria sua conta no lobby e seu progresso te segue em qualquer celular!",
+    "👥 Dica: adiciona amigos pelo código e convida direto pra sua sala!"
   ];
   var loadingEl = null, loadingBar = null, loadingPct = null, loadingTip = null;
   var bootStarted = Date.now();
@@ -10144,7 +10177,7 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
       "padding:18px;box-sizing:border-box;color:#fff;font-family:system-ui,sans-serif;text-align:center;" +
       "background:radial-gradient(130% 95% at 50% 0%,#9a3412 0%,#7c2d12 26%,#581c87 58%,#0b1026 100%)");
     loadingEl.setAttribute("role", "dialog");
-    loadingEl.setAttribute("aria-label", "Carregando Ilha do Caos 3D — Céu de Fogo, Versão 1.5");
+    loadingEl.setAttribute("aria-label", "Carregando Ilha do Caos 3D — Céu de Fogo, Versão 2.0");
     var card = el("div", "width:min(480px,100%)");
     card.className = "ceu-pop";
     card.appendChild(el("div", "font-size:56px;line-height:1", "🔥")).className = "ceu-flame";
@@ -10160,7 +10193,7 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
     card.appendChild(el("div",
       "display:inline-block;margin-top:10px;padding:5px 16px;border-radius:999px;" +
       "background:rgba(0,0,0,.5);border:2px solid rgba(253,224,71,.85);color:#fde68a;" +
-      "font:900 14px system-ui,sans-serif;letter-spacing:.14em", "VERSÃO 1.5 · IMAGEM NÍTIDA"));
+      "font:900 14px system-ui,sans-serif;letter-spacing:.14em", "VERSÃO 2.0 · CONTAS ONLINE ☁️"));
     var barWrap = el("div",
       "height:20px;border-radius:999px;background:rgba(255,255,255,.16);overflow:hidden;" +
       "margin:24px auto 8px;max-width:400px;border:2px solid rgba(255,255,255,.4)");
@@ -15496,7 +15529,7 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
       "position:" + (inContainer ? "absolute" : "fixed") + ";inset:0;z-index:1200;" +
       "pointer-events:none;font-family:system-ui,sans-serif;color:#fff;overflow:hidden");
     trailerEl.setAttribute("role", "dialog");
-    trailerEl.setAttribute("aria-label", "Trailer de Ilha do Caos 3D — Céu de Fogo, Versão 1.5");
+    trailerEl.setAttribute("aria-label", "Trailer de Ilha do Caos 3D — Céu de Fogo, Versão 2.0");
     var barTop = el("div",
       "position:absolute;top:0;left:0;right:0;height:7.5%;background:#000;" +
       "transition:height .8s ease");
@@ -15561,7 +15594,7 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
     trailerLogo.appendChild(el("div",
       "display:inline-block;margin-top:14px;padding:6px 20px;border-radius:999px;" +
       "background:rgba(0,0,0,.55);border:2px solid rgba(253,224,71,.9);color:#fde68a;" +
-      "font:900 15px system-ui,sans-serif;letter-spacing:.16em", "VERSÃO 1.5"));
+      "font:900 15px system-ui,sans-serif;letter-spacing:.16em", "VERSÃO 2.0"));
     trailerEnterBtn = el("button",
       "margin-top:26px;pointer-events:auto;cursor:pointer;min-height:62px;padding:14px 38px;" +
       "border-radius:20px;border:none;background:linear-gradient(180deg,#a3e635,#16a34a);" +
@@ -15701,7 +15734,7 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
       g.camera.updateProjectionMatrix();
     }
     if (!skipped && !trailer.replay)
-      toast("🔥 Bem-vindo à Versão 1.5 — Céu de Fogo, agora com imagem nítida! Bora jogar, chefe!", "#fb923c");
+      toast("☁️ Bem-vindo à Versão 2.0 oficial — Céu de Fogo com contas online, amigos e ranking! Bora jogar, chefe!", "#fb923c");
   }
   function trailerFormationAt(t) {
     /* 0–6.4s: formação orbitando a ilha; depois reta pra perseguição */
@@ -16004,8 +16037,8 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
     if (window.__ilhaManutencao) return;
     document.title = GAME_NAME;
     var title = document.querySelector(".ilha-banner-title");
-    if (title && title.textContent.indexOf("VERSÃO 1.5") < 0)
-      title.textContent = "🔥 CÉU DE FOGO — VERSÃO 1.5";
+    if (title && title.textContent.indexOf("VERSÃO 2.0") < 0)
+      title.textContent = "☁️ CÉU DE FOGO — VERSÃO 2.0";
     var sub = document.querySelector(".ilha-banner-sub");
     if (sub && sub.textContent.indexOf("caça") < 0)
       sub.textContent = "Lançamento oficial: caças, ejeção e realismo ao pôr do sol!";
@@ -16021,8 +16054,8 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
       }
     }
     var lobbySub = document.querySelector(".lobby-sub");
-    if (lobbySub && lobbySub.textContent.indexOf("Versão 1.5") < 0)
-      lobbySub.textContent = "Céu de Fogo · Versão 1.5 · Solo · Dupla · Esquadrão";
+    if (lobbySub && lobbySub.textContent.indexOf("Versão 2.0") < 0)
+      lobbySub.textContent = "Céu de Fogo · Versão 2.0 · Conta online · Amigos · Ranking";
     /* botão de pular vira EJETAR; textos do avião viram caça */
     var buttons = document.querySelectorAll("button");
     for (var b = 0; b < buttons.length; b++) {
@@ -16047,7 +16080,7 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
           .replace(/avião/g, "caça").replace(/Avião/g, "Caça")
           .replace(/BETA 2\.5/g, "MISSÕES DA ILHA")
           .replace(/FASE 2 · BETA/g, "MULTIPLAYER")
-          .replace(/Fase 1 · mapa maior e queda fluida/g, "Céu de Fogo · Versão 1.5");
+          .replace(/Fase 1 · mapa maior e queda fluida/g, "Céu de Fogo · Versão 2.0");
       }
     }
     /* botão da tela antiga da Beta sai de cena na Versão 1.0 */
@@ -19500,8 +19533,7 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
       row3.appendChild(resetB);
       box.appendChild(row3);
       box.appendChild(el("div", "margin-top:10px;font:600 11.5px system-ui,sans-serif;color:#c4b5fd;line-height:1.5",
-        "⚠️ Por enquanto o controle é só dos perfis salvos neste aparelho. Controlar contas de verdade " +
-        "(jogadores online, outros celulares) precisa de servidor — é a etapa do Firebase, depois."));
+        "☁️ Versão 2.0: o controle das contas de verdade (jogadores online) fica no botão CONTA ONLINE > aba Owner, com o Firebase."));
       scroll.appendChild(box);
     }
 
@@ -19909,6 +19941,2310 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
     });
   })();
 
+
+  /* =====================================================================
+     ILHA DO CAOS 3D — VERSÃO 2.0 OFICIAL · FIREBASE (contas online)
+     Login/cadastro (e-mail+senha e Google), perfil na nuvem
+     (Firestore: nome, nível/XP, moedas, skins/emotes, estatísticas),
+     amizades (buscar por nome/código, pedidos, online/offline,
+     convite pra sala multiplayer), ranking online e painel Mega
+     Owner online (dar moedas/nível/skins exclusivas pra uma conta).
+     O SDK modular entra por import dinâmico do CDN do Google só
+     quando precisa: sem internet ou sem login, o modo convidado
+     continua igual, com o save local de sempre. Nada aqui mexe no
+     multiplayer P2P, nas skins exclusivas, no Miku Miku Beam nem
+     nas qualidades/nitidez.
+     Coleções: users/{uid} · friendCodes/{codigo} ·
+     friendRequests/{de_para} · friendships/{par} · invites/{id}
+     ===================================================================== */
+  (function () {
+    "use strict";
+    if (window.__ilhaCloud) return;
+
+    var VERSION = "2.0";
+    var FIREBASE_CONFIG = {
+      apiKey: "AIzaSyB6bh1uMf1k9VpTiChXZBByegRA-Qgw2U8",
+      authDomain: "ilha-do-caos-3d.firebaseapp.com",
+      projectId: "ilha-do-caos-3d",
+      storageBucket: "ilha-do-caos-3d.firebasestorage.app",
+      messagingSenderId: "48008052456",
+      appId: "1:48008052456:web:fc06572c14281386a0d35d",
+      measurementId: "G-E5D7STTHCK"
+    };
+    var SDK_BASE = "https://www.gstatic.com/firebasejs/10.12.2/";
+    var SYNC_KEY = "ilha-cloud-sync-v1";
+    var SESSION_KEY = "ilha-cloud-session-v1";
+    var SPLASH_KEY = "ilha-v20-v1";
+    var MEGA_SKINS = [
+      ["ratunimico", "Miku Neon"], ["rei-do-pop", "Rei do Pop"],
+      ["pop-brasileira", "Pop Brasileira"], ["verde-neon", "Verde Neon"],
+      ["flor-delta", "Flor Delta"]
+    ];
+    var CODE_CHARS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+
+    /* ---------------- estado ---------------- */
+    var FB = null;              /* módulos do SDK */
+    var auth = null, db = null;
+    var sdkPromise = null;
+    var user = null;            /* usuário do Firebase Auth */
+    var myDoc = null;           /* meu documento users/{uid} */
+    var status = "convidado";   /* convidado|conectando|online|erro */
+    var statusMsg = "";
+    var syncError = "";
+    var lastSyncAt = 0;
+    var pendingName = "";
+    var setupUid = "";
+    var unsubs = [];
+    var friendDocUnsubs = {};
+    var friendDocs = {};        /* uid -> doc do amigo */
+    var friendships = [];       /* [{id, users, names}] */
+    var requestsIn = [], requestsOut = [], invitesIn = [];
+    var seenRequestIds = {}, seenInviteIds = {};
+    var firstRequestsSnap = true, firstInvitesSnap = true;
+    var lastSync = null;        /* último progresso sincronizado neste aparelho */
+    var lastWrittenHash = "";
+    var applyingCloud = false;
+    var megaClaimError = false;
+    var roomCodeSent = null;
+    var panelOpen = false, panelTab = "conta", helpOpen = false;
+    var busy = false;
+    var searchResults = null, searchMsg = "";
+    var ranking = { mode: "level", rows: null, loading: false, msg: "" };
+    var ownerList = null, ownerLoading = false, ownerMsg = "", ownerSelected = null;
+    try {
+      var rawSync = localStorage.getItem(SYNC_KEY);
+      if (rawSync) lastSync = JSON.parse(rawSync);
+    } catch (e) {}
+
+    /* ---------------- utilidades ---------------- */
+    function el(tag, css, html) {
+      var n = document.createElement(tag);
+      if (css) n.style.cssText = css;
+      if (html != null) n.innerHTML = html;
+      return n;
+    }
+    function esc(s) {
+      return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+      });
+    }
+    function toast(msg, color) {
+      if (window.__ilhaToast25) {
+        try { window.__ilhaToast25(msg, color || "#67e8f9"); return; } catch (e) {}
+      }
+      var g = window.__ilhaGame;
+      if (g && g.cb && g.cb.onToast) {
+        try { g.cb.onToast(msg, color || "#67e8f9"); } catch (e) {}
+      }
+    }
+    function cleanName(s) {
+      s = String(s || "").replace(/[<>&"']/g, "").replace(/\s+/g, " ").trim();
+      if (s.length > 16) s = s.slice(0, 16).trim();
+      return s;
+    }
+    function isMegaLocal() {
+      try { return localStorage.getItem("ilha-mega-owner-v1") === "1"; }
+      catch (e) { return false; }
+    }
+    function isMegaCloud() { return !!(myDoc && myDoc.megaOwner); }
+    function num(v) { v = Math.floor(Number(v) || 0); return v > 0 ? v : 0; }
+    function uniq(arr) {
+      var out = [];
+      (Array.isArray(arr) ? arr : []).forEach(function (x) {
+        if (typeof x === "string" && x && out.indexOf(x) < 0) out.push(x);
+      });
+      return out;
+    }
+    function union(a, b) { return uniq((a || []).concat(b || [])); }
+    function fmtCoins(n) {
+      return n >= 999999999 ? "∞" : num(n).toLocaleString("pt-BR");
+    }
+
+    /* nível/XP: mesma fórmula da loja (ilha-xp-v1) */
+    function xpForLevel(l) { return 100 + (l - 1) * 60; }
+    function levelInfo(total) {
+      total = num(total);
+      var l = 1, acc = 0;
+      while (total >= acc + xpForLevel(l)) { acc += xpForLevel(l); l++; }
+      return { level: l, into: total - acc, need: xpForLevel(l) };
+    }
+    function xpStartOfLevel(l) {
+      var acc = 0;
+      for (var i = 1; i < l; i++) acc += xpForLevel(i);
+      return acc;
+    }
+
+    /* ---------------- progresso local (saves que já existem) ---------------- */
+    function localName() {
+      try {
+        var st = window.__ilhaFase2 ? window.__ilhaFase2.state() : null;
+        if (st && st.name) return cleanName(st.name);
+      } catch (e) {}
+      try {
+        var raw = JSON.parse(localStorage.getItem("ilha-fase2-v1") || "{}");
+        if (raw && raw.name) return cleanName(raw.name);
+      } catch (e) {}
+      return "";
+    }
+    function localProgress() {
+      var p = {};
+      try { p = (window.__ilhaProfile25 && window.__ilhaProfile25.get()) || {}; }
+      catch (e) {}
+      var xp = 0;
+      try {
+        if (window.__ilhaXp) xp = window.__ilhaXp.info().xp || 0;
+        else xp = (JSON.parse(localStorage.getItem("ilha-xp-v1") || "{}").xp) || 0;
+      } catch (e) {}
+      var shop = { emotes: [], xp2: false };
+      try { shop = JSON.parse(localStorage.getItem("ilha-loja-v1") || "{}") || shop; }
+      catch (e) {}
+      var rank = {};
+      try { rank = JSON.parse(localStorage.getItem("ilha-ranqueada-v1") || "{}") || {}; }
+      catch (e) {}
+      return {
+        name: pendingName || localName() || "Jogador",
+        coins: num(p.coins), skins: uniq(p.skins), equipped: p.equipped || "soldado",
+        codes: uniq(p.codes), found: uniq(p.found), exoticNext: !!p.exoticNext,
+        wins: num(p.wins), kills: num(p.kills), matches: num(p.matches),
+        best: num(p.best), xp: num(xp), emotes: uniq(shop.emotes),
+        xp2: !!shop.xp2, rankPoints: num(rank.points)
+      };
+    }
+    function cloudProgress(d) {
+      d = d || {};
+      return {
+        name: cleanName(d.name) || "Jogador",
+        coins: num(d.coins), skins: uniq(d.skins),
+        equipped: d.equipped || "soldado",
+        codes: uniq(d.codes), found: uniq(d.found),
+        exoticNext: !!d.exoticNext,
+        wins: num(d.wins), kills: num(d.kills), matches: num(d.matches),
+        best: num(d.best), xp: num(d.xp), emotes: uniq(d.emotes),
+        xp2: !!d.xp2, rankPoints: num(d.rankPoints)
+      };
+    }
+    function progressHash(prog) {
+      var c = {};
+      Object.keys(prog).sort().forEach(function (k) {
+        c[k] = Array.isArray(prog[k]) ? prog[k].slice().sort() : prog[k];
+      });
+      return JSON.stringify(c);
+    }
+    /* junta o progresso do aparelho com o da nuvem sem perder nada:
+       skins/códigos/emotes unem, estatísticas/XP pegam o maior (com o
+       ganho offline deste aparelho somado), moedas seguem a nuvem
+       mais o que mudou neste aparelho desde a última sincronização */
+    function mergeProgress(local, cloud, last, sameDevice) {
+      if (!cloud) return local;
+      var m = {};
+      m.name = cloud.name || local.name;
+      if (sameDevice && last) {
+        m.coins = Math.max(0, cloud.coins + (local.coins - num(last.coins)));
+      } else if (local.matches > 0 && local.coins > 800 && local.coins < 1000000) {
+        m.coins = cloud.coins + (local.coins - 800); /* migração do convidado */
+      } else {
+        m.coins = cloud.coins;
+      }
+      if (local.coins >= 999999999 || cloud.coins >= 999999999)
+        m.coins = Math.max(local.coins, cloud.coins);
+      ["xp", "wins", "kills", "matches", "rankPoints"].forEach(function (k) {
+        var v = Math.max(cloud[k], local[k]);
+        if (sameDevice && last)
+          v = Math.max(v, cloud[k] + Math.max(0, local[k] - num(last[k])));
+        m[k] = v;
+      });
+      m.best = local.best && cloud.best ? Math.min(local.best, cloud.best)
+        : (local.best || cloud.best || 0);
+      m.skins = union(cloud.skins, local.skins);
+      if (m.skins.indexOf("soldado") < 0) m.skins.unshift("soldado");
+      m.codes = union(cloud.codes, local.codes);
+      m.found = union(cloud.found, local.found);
+      m.emotes = union(cloud.emotes, local.emotes);
+      var eq = (sameDevice && last && local.equipped !== last.equipped)
+        ? local.equipped : cloud.equipped;
+      m.equipped = m.skins.indexOf(eq) >= 0 ? eq
+        : (m.skins.indexOf(local.equipped) >= 0 ? local.equipped : "soldado");
+      m.exoticNext = (sameDevice && last && local.exoticNext !== !!last.exoticNext)
+        ? local.exoticNext : cloud.exoticNext;
+      m.xp2 = (sameDevice && last && local.xp2 !== !!last.xp2)
+        ? local.xp2 : cloud.xp2;
+      return m;
+    }
+    /* aplica o progresso (da nuvem/mesclado) nos saves do aparelho */
+    function applyProgress(prog) {
+      applyingCloud = true;
+      try {
+        if (window.__ilhaProfile25) {
+          var cur = {};
+          try { cur = window.__ilhaProfile25.get() || {}; } catch (e) {}
+          window.__ilhaProfile25.save({
+            coins: prog.coins, skins: prog.skins, equipped: prog.equipped,
+            codes: prog.codes, found: prog.found, admin: !!cur.admin,
+            exoticNext: prog.exoticNext, wins: prog.wins, kills: prog.kills,
+            matches: prog.matches, best: prog.best
+          });
+          if (window.__ilhaSyncProfile) window.__ilhaSyncProfile();
+        }
+        if (window.__ilhaXp) {
+          var curXp = 0;
+          try { curXp = window.__ilhaXp.info().xp || 0; } catch (e) {}
+          if (curXp !== prog.xp) {
+            var li = levelInfo(prog.xp);
+            window.__ilhaXp.setLevel(li.level);
+            if (li.into > 0) window.__ilhaXp.add(li.into);
+          }
+        } else {
+          try { localStorage.setItem("ilha-xp-v1", JSON.stringify({ xp: prog.xp })); }
+          catch (e) {}
+        }
+        try {
+          localStorage.setItem("ilha-loja-v1",
+            JSON.stringify({ emotes: prog.emotes, xp2: prog.xp2 }));
+        } catch (e) {}
+        try {
+          var rank = JSON.parse(localStorage.getItem("ilha-ranqueada-v1") || "{}") || {};
+          rank.points = Math.max(num(rank.points), prog.rankPoints);
+          localStorage.setItem("ilha-ranqueada-v1", JSON.stringify(rank));
+        } catch (e) {}
+        try {
+          var fase2 = JSON.parse(localStorage.getItem("ilha-fase2-v1") || "{}") || {};
+          if (prog.name) fase2.name = prog.name;
+          localStorage.setItem("ilha-fase2-v1", JSON.stringify(fase2));
+        } catch (e) {}
+      } catch (e) {}
+      applyingCloud = false;
+    }
+    function saveLastSync(prog) {
+      lastSync = Object.assign({ uid: user ? user.uid : "" }, prog);
+      lastWrittenHash = progressHash(prog);
+      lastSyncAt = Date.now();
+      try { localStorage.setItem(SYNC_KEY, JSON.stringify(lastSync)); } catch (e) {}
+    }
+    function cloudFields(prog) {
+      return {
+        name: prog.name, nameLower: prog.name.toLowerCase(),
+        level: levelInfo(prog.xp).level, xp: prog.xp, coins: prog.coins,
+        skins: prog.skins, equipped: prog.equipped, emotes: prog.emotes,
+        xp2: prog.xp2, codes: prog.codes, found: prog.found,
+        exoticNext: prog.exoticNext, wins: prog.wins, kills: prog.kills,
+        matches: prog.matches, best: prog.best, rankPoints: prog.rankPoints,
+        updatedAt: FB.fs.serverTimestamp()
+      };
+    }
+
+    /* ---------------- SDK do Firebase (import dinâmico) ---------------- */
+    function loadSdk() {
+      if (FB) return Promise.resolve(FB);
+      if (sdkPromise) return sdkPromise;
+      status = "conectando"; paintButton(); renderPanel();
+      sdkPromise = Promise.all([
+        import(SDK_BASE + "firebase-app.js"),
+        import(SDK_BASE + "firebase-auth.js"),
+        import(SDK_BASE + "firebase-firestore.js")
+      ]).then(function (mods) {
+        FB = { app: mods[0], auth: mods[1], fs: mods[2] };
+        var app = FB.app.initializeApp(FIREBASE_CONFIG);
+        auth = FB.auth.getAuth(app);
+        db = FB.fs.getFirestore(app);
+        try {
+          FB.auth.setPersistence(auth, FB.auth.browserLocalPersistence)
+            .catch(function () {});
+        } catch (e) {}
+        FB.auth.getRedirectResult(auth).catch(function (err) {
+          if (err && err.code) { statusMsg = authErrorText(err); renderPanel(); }
+        });
+        FB.auth.onAuthStateChanged(auth, onAuthChanged);
+        return FB;
+      }).catch(function (err) {
+        sdkPromise = null;
+        status = user ? "online" : "erro";
+        statusMsg = "Sem conexão com o Firebase agora 😕 " +
+          "O modo convidado continua funcionando — confere a internet e tenta de novo.";
+        paintButton(); renderPanel();
+        throw err;
+      });
+      return sdkPromise;
+    }
+    function authErrorText(err) {
+      var code = (err && err.code) || "";
+      if (code === "auth/operation-not-allowed")
+        return "Esse tipo de login ainda não foi ativado no Firebase 😕 " +
+          "O dono precisa ativar E-mail/senha e Google em Authentication > Sign-in method (passo a passo no botão de configuração aqui embaixo).";
+      if (code === "auth/unauthorized-domain")
+        return "Esse endereço do jogo ainda não foi autorizado no Firebase 😕 " +
+          "O dono precisa adicionar o domínio do site em Authentication > Settings > Authorized domains.";
+      if (code === "auth/invalid-credential" || code === "auth/wrong-password" ||
+          code === "auth/user-not-found" || code === "auth/invalid-email")
+        return "E-mail ou senha não conferem 😕 Confere e tenta de novo — ou cria a conta se é a primeira vez.";
+      if (code === "auth/email-already-in-use")
+        return "Esse e-mail já tem conta 😕 Toca em ENTRAR com a sua senha.";
+      if (code === "auth/weak-password")
+        return "Senha fraquinha 😕 Usa pelo menos 6 caracteres.";
+      if (code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request")
+        return "A janelinha do Google fechou antes de terminar 😕 Tenta de novo.";
+      if (code === "auth/network-request-failed")
+        return "A internet falhou 😕 Confere a conexão e tenta de novo.";
+      if (code === "auth/too-many-requests")
+        return "Muitas tentativas seguidas 😕 Espera um pouquinho e tenta de novo.";
+      return "Deu um problema no login 😕 (" + (code || "erro") + ") Tenta de novo daqui a pouco.";
+    }
+    function firestoreErrorText(err) {
+      var code = (err && err.code) || "";
+      if (code === "permission-denied")
+        return "O Firestore recusou 😕 O dono precisa criar o banco Firestore e colar as regras de segurança no console (passo a passo e regras prontas no botão de configuração aqui embaixo).";
+      if (code === "unavailable" || code === "failed-precondition")
+        return "A nuvem não respondeu agora 😕 Pode ser internet ou o banco Firestore ainda não criado no console. Seu progresso local tá salvo no aparelho.";
+      return "A nuvem deu um problema 😕 (" + (code || "erro") + ") Seu progresso local tá salvo no aparelho.";
+    }
+
+    /* ---------------- sessão / sincronização ---------------- */
+    function teardownListeners() {
+      unsubs.forEach(function (u) { try { u(); } catch (e) {} });
+      unsubs = [];
+      Object.keys(friendDocUnsubs).forEach(function (k) {
+        try { friendDocUnsubs[k](); } catch (e) {}
+      });
+      friendDocUnsubs = {}; friendDocs = {}; friendships = [];
+      requestsIn = []; requestsOut = []; invitesIn = [];
+      firstRequestsSnap = true; firstInvitesSnap = true;
+      seenRequestIds = {}; seenInviteIds = {};
+    }
+    function onAuthChanged(u) {
+      user = u || null;
+      teardownListeners();
+      if (!user) {
+        myDoc = null; setupUid = ""; megaClaimError = false;
+        status = "convidado"; syncError = "";
+        try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
+        paintButton(); renderPanel();
+        return;
+      }
+      try { localStorage.setItem(SESSION_KEY, user.uid); } catch (e) {}
+      status = "conectando";
+      paintButton(); renderPanel();
+      setupCloud().catch(function () {});
+    }
+    function genFriendCode() {
+      var c = "";
+      for (var i = 0; i < 6; i++)
+        c += CODE_CHARS[Math.floor(Math.random() * CODE_CHARS.length)];
+      return c;
+    }
+    function ensureFriendCode(prog) {
+      var fs = FB.fs;
+      function attempt(n) {
+        var code = (myDoc && myDoc.friendCode) || genFriendCode();
+        return fs.getDoc(fs.doc(db, "friendCodes", code)).then(function (snap) {
+          if (snap.exists() && snap.data().uid !== user.uid && n < 8)
+            return attempt(n + 1);
+          var writes = [];
+          if (!snap.exists() || snap.data().name !== prog.name)
+            writes.push(fs.setDoc(fs.doc(db, "friendCodes", code),
+              { uid: user.uid, name: prog.name }, { merge: true }));
+          if (!myDoc || myDoc.friendCode !== code) {
+            writes.push(fs.updateDoc(fs.doc(db, "users", user.uid),
+              { friendCode: code }));
+            if (myDoc) myDoc.friendCode = code;
+          }
+          return Promise.all(writes).then(function () { return code; });
+        });
+      }
+      return attempt(0);
+    }
+    function setupCloud() {
+      if (!user || setupUid === user.uid) return Promise.resolve();
+      setupUid = user.uid;
+      var fs = FB.fs;
+      var ref = fs.doc(db, "users", user.uid);
+      return fs.getDoc(ref).then(function (snap) {
+        var local = localProgress();
+        if (!pendingName && user.displayName &&
+            (!local.name || /^Jogador\d*$/.test(local.name)))
+          local.name = cleanName(user.displayName) || local.name;
+        var sameDevice = !!(lastSync && lastSync.uid === user.uid);
+        if (!snap.exists()) {
+          /* primeira vez: migra o progresso local pra nuvem */
+          myDoc = { friendCode: "", megaOwner: false };
+          var fields = cloudFields(local);
+          fields.friendCode = "";
+          fields.megaOwner = false;
+          fields.banStrikes = 0;
+          fields.banUntilMs = 0;
+          fields.banPermanent = false;
+          fields.banReason = "";
+          fields.banAtMs = 0;
+          fields.online = true;
+          fields.roomCode = currentRoomCode();
+          fields.lastSeen = fs.serverTimestamp();
+          fields.createdAt = fs.serverTimestamp();
+          return fs.setDoc(ref, fields).then(function () {
+            myDoc = Object.assign({}, fields, { friendCode: "" });
+            return ensureFriendCode(local);
+          }).then(function () {
+            saveLastSync(local);
+            status = "online"; syncError = "";
+            toast("☁️ Conta criada e progresso migrado pra nuvem! " +
+              "Agora suas moedas, skins e nível te seguem em qualquer aparelho 🎮", "#4ade80");
+            afterSetup(local);
+          });
+        }
+        myDoc = snap.data() || {};
+        mergeBanFromCloud(myDoc);
+        var merged = mergeProgress(local, cloudProgress(myDoc),
+          sameDevice ? lastSync : null, sameDevice);
+        if (pendingName) merged.name = pendingName;
+        applyProgress(merged);
+        var fields2 = cloudFields(merged);
+        fields2.online = true;
+        fields2.roomCode = currentRoomCode();
+        fields2.lastSeen = fs.serverTimestamp();
+        return fs.updateDoc(ref, fields2).then(function () {
+          return ensureFriendCode(merged);
+        }).then(function () {
+          saveLastSync(merged);
+          status = "online"; syncError = "";
+          toast("☁️ Bem-vindo de volta, " + merged.name + "! " +
+            "Progresso sincronizado: ⭐ Nv " + levelInfo(merged.xp).level +
+            " · 🪙 " + fmtCoins(merged.coins), "#4ade80");
+          afterSetup(merged);
+        });
+      }).catch(function (err) {
+        setupUid = "";
+        status = "erro";
+        syncError = firestoreErrorText(err);
+        helpOpen = true;
+        paintButton(); renderPanel();
+        throw err;
+      });
+    }
+    function afterSetup(prog) {
+      pendingName = "";
+      baselineReset = true;
+      if (banActive()) showBanScreen();
+      startListeners();
+      paintButton(); renderPanel();
+    }
+    function currentRoomCode() {
+      try {
+        var st = window.__ilhaFase2 ? window.__ilhaFase2.state() : null;
+        if (st && st.role && st.code && st.roomState !== "off") return st.code;
+      } catch (e) {}
+      return "";
+    }
+    function pushLocalToCloud() {
+      if (!user || !myDoc || applyingCloud || banActive()) return Promise.resolve();
+      var prog = localProgress();
+      if (progressHash(prog) === lastWrittenHash) return Promise.resolve();
+      var fields = cloudFields(prog);
+      saveLastSync(prog);
+      return FB.fs.updateDoc(FB.fs.doc(db, "users", user.uid), fields)
+        .then(function () {
+          if (status !== "online") { status = "online"; syncError = ""; }
+          paintButton();
+        })
+        .catch(function (err) {
+          status = "erro"; syncError = firestoreErrorText(err);
+          paintButton(); renderPanel();
+        });
+    }
+    function handleRemoteDoc(data) {
+      if (!data) return;
+      myDoc = data;
+      mergeBanFromCloud(data);
+      baselineReset = true;
+      var remote = cloudProgress(data);
+      if (progressHash(remote) === lastWrittenHash) { paintButton(); return; }
+      var local = localProgress();
+      var sameDevice = !!(lastSync && lastSync.uid === user.uid);
+      var merged = mergeProgress(local, remote,
+        sameDevice ? lastSync : null, sameDevice);
+      var before = progressHash(local);
+      applyProgress(merged);
+      saveLastSync(merged);
+      if (progressHash(merged) !== before)
+        toast("☁️ Progresso atualizado pela nuvem: ⭐ Nv " +
+          levelInfo(merged.xp).level + " · 🪙 " + fmtCoins(merged.coins) +
+          " · 👕 " + merged.skins.length + " skins", "#67e8f9");
+      if (progressHash(merged) !== progressHash(remote)) {
+        FB.fs.updateDoc(FB.fs.doc(db, "users", user.uid), cloudFields(merged))
+          .catch(function () {});
+      }
+      paintButton(); renderPanel();
+    }
+    function startListeners() {
+      var fs = FB.fs, uid = user.uid;
+      unsubs.push(fs.onSnapshot(fs.doc(db, "users", uid), function (snap) {
+        if (snap.exists()) handleRemoteDoc(snap.data());
+      }, function () {}));
+      unsubs.push(fs.onSnapshot(
+        fs.query(fs.collection(db, "friendRequests"),
+          fs.where("toUid", "==", uid)),
+        function (snap) {
+          requestsIn = snap.docs.map(function (d) {
+            return Object.assign({ id: d.id }, d.data());
+          }).filter(function (r) { return r.status === "pending"; });
+          requestsIn.forEach(function (r) {
+            if (!firstRequestsSnap && !seenRequestIds[r.id])
+              toast("👥 " + (r.fromName || "Um jogador") +
+                " quer ser seu amigo! Abre ☁️ CONTA > Amigos pra aceitar", "#67e8f9");
+            seenRequestIds[r.id] = true;
+          });
+          firstRequestsSnap = false;
+          paintButton(); if (panelTab === "amigos") renderPanel();
+        }, function () {}));
+      unsubs.push(fs.onSnapshot(
+        fs.query(fs.collection(db, "friendRequests"),
+          fs.where("fromUid", "==", uid)),
+        function (snap) {
+          requestsOut = snap.docs.map(function (d) {
+            return Object.assign({ id: d.id }, d.data());
+          }).filter(function (r) { return r.status === "pending"; });
+          if (panelTab === "amigos") renderPanel();
+        }, function () {}));
+      unsubs.push(fs.onSnapshot(
+        fs.query(fs.collection(db, "invites"), fs.where("toUid", "==", uid)),
+        function (snap) {
+          invitesIn = snap.docs.map(function (d) {
+            return Object.assign({ id: d.id }, d.data());
+          }).filter(function (r) { return r.status === "pending"; });
+          invitesIn.forEach(function (r) {
+            if (!firstInvitesSnap && !seenInviteIds[r.id])
+              toast("🎮 " + (r.fromName || "Um amigo") +
+                " te convidou pra sala " + r.roomCode +
+                "! Abre ☁️ CONTA > Amigos pra entrar", "#4ade80");
+            seenInviteIds[r.id] = true;
+          });
+          firstInvitesSnap = false;
+          paintButton(); if (panelTab === "amigos") renderPanel();
+        }, function () {}));
+      unsubs.push(fs.onSnapshot(
+        fs.query(fs.collection(db, "friendships"),
+          fs.where("users", "array-contains", uid)),
+        function (snap) {
+          friendships = snap.docs.map(function (d) {
+            return Object.assign({ id: d.id }, d.data());
+          });
+          syncFriendDocListeners();
+          if (panelTab === "amigos") renderPanel();
+        }, function () {}));
+    }
+    function friendUidOf(f) {
+      return f.users[0] === user.uid ? f.users[1] : f.users[0];
+    }
+    function syncFriendDocListeners() {
+      var fs = FB.fs;
+      var wanted = {};
+      friendships.forEach(function (f) { wanted[friendUidOf(f)] = true; });
+      Object.keys(friendDocUnsubs).forEach(function (uid) {
+        if (!wanted[uid]) {
+          try { friendDocUnsubs[uid](); } catch (e) {}
+          delete friendDocUnsubs[uid];
+          delete friendDocs[uid];
+        }
+      });
+      Object.keys(wanted).forEach(function (uid) {
+        if (friendDocUnsubs[uid]) return;
+        friendDocUnsubs[uid] = fs.onSnapshot(fs.doc(db, "users", uid),
+          function (snap) {
+            if (snap.exists()) friendDocs[uid] = snap.data();
+            if (panelTab === "amigos") renderPanel();
+          }, function () {});
+      });
+    }
+    function isOnlineDoc(d) {
+      if (!d || !d.online) return false;
+      var t = d.lastSeen && d.lastSeen.toMillis ? d.lastSeen.toMillis() : 0;
+      return !t || (Date.now() - t) < 150000;
+    }
+    function presence(online) {
+      if (!user || !FB) return;
+      if (online && banActive()) online = false;
+      FB.fs.updateDoc(FB.fs.doc(db, "users", user.uid), {
+        online: !!online, roomCode: online ? currentRoomCode() : "",
+        lastSeen: FB.fs.serverTimestamp()
+      }).catch(function () {});
+      roomCodeSent = online ? currentRoomCode() : "";
+    }
+
+    /* ---------------- ações de conta ---------------- */
+    function formValue(id) {
+      var n = document.getElementById(id);
+      return n ? String(n.value || "").trim() : "";
+    }
+    function setBusy(v) { busy = v; renderPanel(); }
+    function doEmailAuth(create) {
+      var name = cleanName(formValue("fb2-name"));
+      var email = formValue("fb2-email");
+      var pass = formValue("fb2-pass");
+      if (!email || !pass) {
+        statusMsg = "Digita seu e-mail e uma senha pra continuar 📧";
+        renderPanel(); return;
+      }
+      if (create && pass.length < 6) {
+        statusMsg = "Senha fraquinha 😕 Usa pelo menos 6 caracteres.";
+        renderPanel(); return;
+      }
+      pendingName = name;
+      statusMsg = ""; setBusy(true);
+      loadSdk().then(function () {
+        var p = create
+          ? FB.auth.createUserWithEmailAndPassword(auth, email, pass)
+          : FB.auth.signInWithEmailAndPassword(auth, email, pass);
+        return p.then(function (cred) {
+          if (create && name && cred.user)
+            return FB.auth.updateProfile(cred.user, { displayName: name })
+              .catch(function () {});
+        });
+      }).then(function () {
+        setBusy(false);
+        panelTab = "conta"; renderPanel();
+      }).catch(function (err) {
+        setBusy(false);
+        statusMsg = authErrorText(err);
+        if (err && err.code === "auth/operation-not-allowed") helpOpen = true;
+        renderPanel();
+      });
+    }
+    function doGoogle() {
+      pendingName = cleanName(formValue("fb2-name"));
+      statusMsg = ""; setBusy(true);
+      loadSdk().then(function () {
+        var provider = new FB.auth.GoogleAuthProvider();
+        return FB.auth.signInWithPopup(auth, provider).catch(function (err) {
+          if (err && (err.code === "auth/popup-blocked" ||
+              err.code === "auth/cancelled-popup-request"))
+            return FB.auth.signInWithRedirect(auth, provider);
+          throw err;
+        });
+      }).then(function () {
+        setBusy(false); renderPanel();
+      }).catch(function (err) {
+        setBusy(false);
+        statusMsg = authErrorText(err);
+        if (err && (err.code === "auth/operation-not-allowed" ||
+            err.code === "auth/unauthorized-domain")) helpOpen = true;
+        renderPanel();
+      });
+    }
+    function doResetPassword() {
+      var email = formValue("fb2-email");
+      if (!email) {
+        statusMsg = "Digita seu e-mail primeiro, aí toca em esqueci a senha 📧";
+        renderPanel(); return;
+      }
+      setBusy(true);
+      loadSdk().then(function () {
+        return FB.auth.sendPasswordResetEmail(auth, email);
+      }).then(function () {
+        setBusy(false);
+        statusMsg = "📧 Mandei um link pra trocar a senha pro seu e-mail!";
+        renderPanel();
+      }).catch(function (err) {
+        setBusy(false); statusMsg = authErrorText(err); renderPanel();
+      });
+    }
+    function doSignOut() {
+      if (!FB || !auth) return;
+      presence(false);
+      pushLocalToCloud().catch(function () {}).then(function () {
+        return FB.auth.signOut(auth);
+      }).then(function () {
+        toast("👋 Você saiu da conta. O progresso continua salvo " +
+          "neste aparelho como convidado — e na nuvem, te esperando ☁️", "#facc15");
+        renderPanel();
+      }).catch(function () { renderPanel(); });
+    }
+    function doSaveName() {
+      var name = cleanName(formValue("fb2-myname"));
+      if (!name || !user) return;
+      setBusy(true);
+      var prog = localProgress();
+      prog.name = name;
+      applyProgress(prog);
+      saveLastSync(prog);
+      var writes = [FB.fs.updateDoc(FB.fs.doc(db, "users", user.uid),
+        { name: name, nameLower: name.toLowerCase(),
+          updatedAt: FB.fs.serverTimestamp() })];
+      if (myDoc && myDoc.friendCode)
+        writes.push(FB.fs.setDoc(
+          FB.fs.doc(db, "friendCodes", myDoc.friendCode),
+          { uid: user.uid, name: name }, { merge: true }));
+      Promise.all(writes).then(function () {
+        setBusy(false);
+        toast("✏️ Nome salvo: " + name +
+          " (na sala com amigos vale ao reabrir o jogo)", "#4ade80");
+        renderPanel();
+      }).catch(function (err) {
+        setBusy(false); statusMsg = firestoreErrorText(err); renderPanel();
+      });
+    }
+
+    /* ---------------- amigos / busca / convites ---------------- */
+    function searchPlayers(q) {
+      var fs = FB.fs;
+      q = String(q || "").trim();
+      if (!q) return Promise.resolve([]);
+      var found = {};
+      var jobs = [];
+      var code = q.toUpperCase().replace(/[^A-Z0-9]/g, "");
+      if (code.length === 6) {
+        jobs.push(fs.getDoc(fs.doc(db, "friendCodes", code)).then(function (snap) {
+          if (!snap.exists()) return null;
+          var uid = snap.data().uid;
+          return fs.getDoc(fs.doc(db, "users", uid)).then(function (u) {
+            if (u.exists()) found[uid] = Object.assign({ uid: uid }, u.data());
+          });
+        }).catch(function () {}));
+      }
+      var lower = q.toLowerCase();
+      jobs.push(fs.getDocs(fs.query(fs.collection(db, "users"),
+        fs.where("nameLower", ">=", lower),
+        fs.where("nameLower", "<=", lower + "\uf8ff"),
+        fs.limit(10))).then(function (snap) {
+          snap.docs.forEach(function (d) {
+            found[d.id] = Object.assign({ uid: d.id }, d.data());
+          });
+        }));
+      return Promise.all(jobs).then(function () {
+        return Object.keys(found).map(function (k) { return found[k]; });
+      });
+    }
+    function isFriend(uid) {
+      return friendships.some(function (f) { return friendUidOf(f) === uid; });
+    }
+    function sendFriendRequest(target) {
+      var fs = FB.fs;
+      if (!user || target.uid === user.uid) return;
+      if (isFriend(target.uid)) {
+        toast("👥 Vocês já são amigos!", "#67e8f9"); return;
+      }
+      var reverseId = target.uid + "_" + user.uid;
+      fs.getDoc(fs.doc(db, "friendRequests", reverseId)).then(function (snap) {
+        if (snap.exists() && snap.data().status === "pending") {
+          acceptFriendRequest(Object.assign({ id: reverseId }, snap.data()));
+          return null;
+        }
+        return fs.setDoc(fs.doc(db, "friendRequests",
+          user.uid + "_" + target.uid), {
+            fromUid: user.uid, toUid: target.uid,
+            fromName: (myDoc && myDoc.name) || localName() || "Jogador",
+            toName: target.name || "Jogador",
+            status: "pending", createdAt: fs.serverTimestamp()
+          });
+      }).then(function () {
+        toast("👥 Pedido de amizade enviado pra " +
+          (target.name || "jogador") + "! Ele aceita na aba Amigos dele", "#4ade80");
+        renderPanel();
+      }).catch(function (err) {
+        statusMsg = firestoreErrorText(err); renderPanel();
+      });
+    }
+    function acceptFriendRequest(req) {
+      var fs = FB.fs;
+      var pair = [user.uid, req.fromUid].sort();
+      var names = {};
+      names[user.uid] = (myDoc && myDoc.name) || localName() || "Jogador";
+      names[req.fromUid] = req.fromName || "Jogador";
+      fs.setDoc(fs.doc(db, "friendships", pair.join("_")), {
+        users: pair, names: names, createdAt: fs.serverTimestamp()
+      }).then(function () {
+        return fs.deleteDoc(fs.doc(db, "friendRequests", req.id));
+      }).then(function () {
+        toast("🎉 Agora você e " + (req.fromName || "seu amigo") +
+          " são amigos na Ilha!", "#4ade80");
+        renderPanel();
+      }).catch(function (err) {
+        statusMsg = firestoreErrorText(err); renderPanel();
+      });
+    }
+    function deleteDocSafe(collection, id) {
+      FB.fs.deleteDoc(FB.fs.doc(db, collection, id))
+        .then(function () { renderPanel(); })
+        .catch(function (err) {
+          statusMsg = firestoreErrorText(err); renderPanel();
+        });
+    }
+    function inviteFriend(friendUid, friendName) {
+      var fs = FB.fs;
+      function send(code) {
+        fs.addDoc(fs.collection(db, "invites"), {
+          fromUid: user.uid, toUid: friendUid,
+          fromName: (myDoc && myDoc.name) || localName() || "Jogador",
+          roomCode: code, status: "pending",
+          createdAt: fs.serverTimestamp()
+        }).then(function () {
+          toast("🎮 Convite enviado pra " + friendName +
+            "! Sala " + code + " — espera ele entrar 👥", "#4ade80");
+        }).catch(function (err) {
+          toast(firestoreErrorText(err), "#f87171");
+        });
+      }
+      var code = currentRoomCode();
+      if (code) { send(code); return; }
+      if (!window.__ilhaFase2) {
+        toast("Carregando o multiplayer… tenta de novo em 1s 🌐", "#facc15");
+        return;
+      }
+      closePanel();
+      toast("🏠 Criando sua sala pra convidar " + friendName + "…", "#67e8f9");
+      window.__ilhaFase2.createRoom();
+      var tries = 0;
+      var timer = setInterval(function () {
+        tries++;
+        var c = currentRoomCode();
+        if (c) { clearInterval(timer); presence(true); send(c); }
+        else if (tries > 30) {
+          clearInterval(timer);
+          toast("Não consegui criar a sala 😕 Confere a internet e tenta de novo", "#f87171");
+        }
+      }, 500);
+    }
+    function acceptInvite(inv) {
+      deleteDocSafe("invites", inv.id);
+      closePanel();
+      if (window.__ilhaFase2) {
+        toast("🚀 Entrando na sala " + inv.roomCode + "…", "#4ade80");
+        window.__ilhaFase2.joinRoom(inv.roomCode);
+      }
+    }
+
+    /* ---------------- ranking / painel do dono ---------------- */
+    function loadRanking() {
+      if (!user || ranking.loading) return;
+      ranking.loading = true; ranking.msg = ""; renderPanel();
+      var fs = FB.fs;
+      fs.getDocs(fs.query(fs.collection(db, "users"),
+        fs.orderBy(ranking.mode === "wins" ? "wins" : "level", "desc"),
+        fs.limit(20))).then(function (snap) {
+          ranking.rows = snap.docs.map(function (d) {
+            return Object.assign({ uid: d.id }, d.data());
+          });
+          ranking.loading = false; renderPanel();
+        }).catch(function (err) {
+          ranking.loading = false;
+          ranking.msg = firestoreErrorText(err);
+          renderPanel();
+        });
+    }
+    function loadOwnerList() {
+      if (!user || ownerLoading) return;
+      ownerLoading = true; ownerMsg = ""; renderPanel();
+      var fs = FB.fs;
+      fs.getDocs(fs.query(fs.collection(db, "users"),
+        fs.orderBy("lastSeen", "desc"), fs.limit(30))).then(function (snap) {
+          ownerList = snap.docs.map(function (d) {
+            return Object.assign({ uid: d.id }, d.data());
+          });
+          ownerLoading = false; renderPanel();
+        }).catch(function (err) {
+          ownerLoading = false;
+          ownerMsg = firestoreErrorText(err);
+          renderPanel();
+        });
+    }
+    function ownerUpdate(target, fields, okMsg) {
+      FB.fs.updateDoc(FB.fs.doc(db, "users", target.uid), fields)
+        .then(function () {
+          toast(okMsg, "#fde047");
+          if (ownerSelected && ownerSelected.uid === target.uid)
+            ownerSelected = Object.assign({}, ownerSelected, fields);
+          loadOwnerList();
+        })
+        .catch(function (err) {
+          ownerMsg = (err && err.code === "permission-denied")
+            ? "O Firestore recusou 😕 Pra controlar contas, sua conta precisa " +
+              "estar marcada como Mega Owner na nuvem: no console do Firebase, " +
+              "Firestore > users > seu documento > adiciona o campo megaOwner " +
+              "(boolean) = true. E confere se as regras foram coladas."
+            : firestoreErrorText(err);
+          renderPanel();
+        });
+    }
+
+
+    /* ---------------- anti-hacker / anti-mod ----------------
+       Proteção no cliente + regras do Firestore (honesto: não é
+       100% à prova de tudo, mas pega os mods comuns e registra).
+       Detecta valores impossíveis, saltos absurdos no save,
+       poderes de Owner sem título, vida/escudo acima do máximo,
+       velocidade/teleporte anormais e eliminações impossíveis.
+       1ª vez: ban de 1 dia. 2ª vez: ban permanente. O ban fica
+       no aparelho e na conta (Firestore), e as regras impedem o
+       jogador de apagar o próprio ban — só o Mega Owner desbane
+       pelo painel. Mega Owner/dono nunca é banido. */
+    var BAN_KEY = "ilha-ban-v1";
+    var ban = { strikes: 0, untilMs: 0, permanent: false, reason: "", atMs: 0 };
+    try {
+      var rawBan = JSON.parse(localStorage.getItem(BAN_KEY) || "null");
+      if (rawBan && typeof rawBan === "object") {
+        ban.strikes = num(rawBan.strikes);
+        ban.untilMs = num(rawBan.untilMs);
+        ban.permanent = !!rawBan.permanent;
+        ban.reason = String(rawBan.reason || "");
+        ban.atMs = num(rawBan.atMs);
+      }
+    } catch (e) {}
+    var banScreenEl = null, banTimer = null;
+    var baseline = null, baselineAt = 0, baselineReset = true;
+    var moveSample = null, speedHits = 0, killSample = null;
+    function isExempt() {
+      if (isMegaLocal() || isMegaCloud()) return true;
+      try { return localStorage.getItem("ilha-owner-v1") === "1"; }
+      catch (e) { return false; }
+    }
+    function banActive() {
+      if (isExempt()) return false;
+      return ban.permanent || ban.untilMs > Date.now();
+    }
+    function saveBanLocal() {
+      try { localStorage.setItem(BAN_KEY, JSON.stringify(ban)); } catch (e) {}
+    }
+    function banFields() {
+      return {
+        banStrikes: ban.strikes, banUntilMs: ban.untilMs,
+        banPermanent: ban.permanent, banReason: ban.reason,
+        banAtMs: ban.atMs
+      };
+    }
+    function syncBanToCloud() {
+      if (!user || !FB || isExempt()) return Promise.resolve();
+      return FB.fs.updateDoc(FB.fs.doc(db, "users", user.uid), banFields())
+        .catch(function () {});
+    }
+    /* junta o ban do aparelho com o da conta (vale o mais forte) */
+    function mergeBanFromCloud(d) {
+      if (!d) return;
+      if (isExempt()) {
+        if (ban.strikes || ban.permanent || ban.untilMs) {
+          ban = { strikes: 0, untilMs: 0, permanent: false, reason: "", atMs: 0 };
+          saveBanLocal(); hideBanScreen();
+        }
+        return;
+      }
+      var cloud = {
+        strikes: num(d.banStrikes), untilMs: num(d.banUntilMs),
+        permanent: !!d.banPermanent, reason: String(d.banReason || ""),
+        atMs: num(d.banAtMs)
+      };
+      var before = JSON.stringify(ban);
+      if (cloud.strikes > ban.strikes || cloud.permanent ||
+          cloud.untilMs > ban.untilMs) {
+        ban = {
+          strikes: Math.max(ban.strikes, cloud.strikes),
+          untilMs: Math.max(ban.untilMs, cloud.untilMs),
+          permanent: ban.permanent || cloud.permanent,
+          reason: cloud.reason || ban.reason,
+          atMs: Math.max(ban.atMs, cloud.atMs)
+        };
+      }
+      /* dono desbaniu na nuvem: conta limpa manda no aparelho */
+      if (cloud.strikes === 0 && !cloud.permanent && cloud.untilMs === 0 &&
+          d.banStrikes !== undefined && ban.atMs && cloud.atMs >= ban.atMs) {
+        ban = cloud;
+      }
+      if (JSON.stringify(ban) !== before) saveBanLocal();
+      if (banActive()) showBanScreen(); else hideBanScreen();
+      /* ban local (convidado) sobe pra conta ao logar */
+      if ((ban.strikes > cloud.strikes || ban.permanent !== cloud.permanent ||
+           ban.untilMs > cloud.untilMs) && user)
+        syncBanToCloud();
+    }
+    function fmtRemaining(ms) {
+      if (ms <= 0) return "0s";
+      var s = Math.ceil(ms / 1000);
+      var d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600),
+        m = Math.floor(s % 3600 / 60), sec = s % 60;
+      if (d) return d + "d " + h + "h " + m + "min";
+      if (h) return h + "h " + m + "min " + sec + "s";
+      if (m) return m + "min " + sec + "s";
+      return sec + "s";
+    }
+    function showBanScreen() {
+      if (!banActive()) { hideBanScreen(); return; }
+      if (banScreenEl) { paintBanScreen(); return; }
+      banScreenEl = el("div",
+        "position:fixed;inset:0;z-index:2000;display:flex;align-items:center;" +
+        "justify-content:center;padding:16px;box-sizing:border-box;color:#fff;" +
+        "font-family:system-ui,sans-serif;text-align:center;" +
+        "background:radial-gradient(130% 95% at 50% 0%,#7f1d1d 0%,#450a0a 45%,#0b1026 100%)");
+      banScreenEl.setAttribute("role", "alertdialog");
+      banScreenEl.setAttribute("aria-label", "Conta banida por trapaça");
+      var card = el("div", "width:min(460px,100%)");
+      card.className = "fb2-pop";
+      card.appendChild(el("div", "font-size:56px;line-height:1", "🚫"));
+      card.appendChild(el("div",
+        "font:italic 900 clamp(30px,9vw,44px)/1.05 system-ui,sans-serif;" +
+        "margin-top:8px;text-shadow:0 4px 0 rgba(0,0,0,.45)",
+        ban.permanent ? "BAN PERMANENTE" : "BAN DE 1 DIA"));
+      var info = el("div",
+        "margin:18px auto 4px;max-width:400px;text-align:left;background:rgba(0,0,0,.45);" +
+        "border:2px solid rgba(248,113,113,.6);border-radius:20px;padding:14px 18px;" +
+        "font:700 14.5px/1.65 system-ui,sans-serif");
+      info.id = "fb2-ban-info";
+      card.appendChild(info);
+      var out = btn(user ? "🚪 Sair da conta" : "Entendi",
+        "linear-gradient(180deg,#475569,#1e293b)", function () {
+          if (user) doSignOut();
+          else toast("🚫 Ban ativo: volta quando o tempo acabar.", "#f87171");
+        });
+      out.style.minHeight = "56px";
+      card.appendChild(out);
+      card.appendChild(el("div",
+        "margin-top:12px;font:600 12px/1.5 system-ui,sans-serif;color:#fca5a5",
+        "🛡️ Proteção anti-hacker/anti-mod do jogo (cliente + regras da nuvem). " +
+        "Não é 100% à prova de tudo, mas trapaça detectada é registrada na conta. " +
+        "Acha que foi engano? Fala com o dono do jogo — só o Mega Owner desbane."));
+      banScreenEl.appendChild(card);
+      ["pointerdown", "pointermove", "touchstart", "touchmove", "click"]
+        .forEach(function (type) {
+          banScreenEl.addEventListener(type, function (e) {
+            e.stopPropagation();
+          });
+        });
+      document.body.appendChild(banScreenEl);
+      paintBanScreen();
+      if (banTimer) clearInterval(banTimer);
+      banTimer = setInterval(function () {
+        if (!banActive()) {
+          hideBanScreen();
+          toast("✅ Ban acabou! Joga limpo pra não tomar o permanente 🛡️", "#4ade80");
+          baselineReset = true;
+        } else paintBanScreen();
+      }, 1000);
+    }
+    function paintBanScreen() {
+      if (!banScreenEl) return;
+      var info = banScreenEl.querySelector("#fb2-ban-info");
+      if (!info) return;
+      info.innerHTML =
+        "⚠️ <b>Motivo:</b> " + esc(ban.reason || "trapaça/mod detectado") + "<br>" +
+        "📋 <b>Infrações:</b> " + ban.strikes +
+        (ban.permanent ? " (permanente)" : " de 2 — na próxima é permanente") + "<br>" +
+        (ban.permanent
+          ? "⏳ <b>Tempo restante:</b> para sempre 🚫"
+          : "⏳ <b>Tempo restante:</b> " + fmtRemaining(ban.untilMs - Date.now()) +
+            "<br>🕐 <b>Libera em:</b> " +
+            new Date(ban.untilMs).toLocaleString("pt-BR"));
+    }
+    function hideBanScreen() {
+      if (banTimer) { clearInterval(banTimer); banTimer = null; }
+      if (banScreenEl) { banScreenEl.remove(); banScreenEl = null; }
+    }
+    function correctedProgress(prog) {
+      var base = baseline || lastSync || null;
+      var c = Object.assign({}, prog);
+      if (c.coins > 2000000) c.coins = base ? Math.min(base.coins, 2000000) : 800;
+      if (c.xp > 30000000) c.xp = base ? base.xp : 0;
+      if (c.wins > c.matches) c.wins = c.matches;
+      if (c.kills > c.matches * 49 + 49) c.kills = c.matches * 49;
+      if (c.best > 50) c.best = 0;
+      return c;
+    }
+    function applyStrike(reason) {
+      if (isExempt() || banActive()) return false;
+      ban.strikes += 1;
+      ban.reason = reason;
+      ban.atMs = Date.now();
+      if (ban.strikes >= 2) {
+        ban.permanent = true;
+        ban.untilMs = 0;
+      } else {
+        ban.permanent = false;
+        ban.untilMs = Date.now() + 24 * 60 * 60 * 1000;
+      }
+      saveBanLocal();
+      /* desfaz o ganho da trapaça antes de travar */
+      try { applyProgress(correctedProgress(localProgress())); } catch (e) {}
+      baselineReset = true;
+      syncBanToCloud();
+      presence(false);
+      closePanel();
+      showBanScreen();
+      return true;
+    }
+    /* valores impossíveis + saltos absurdos no save */
+    function checkProgress() {
+      if (isExempt() || banActive()) return;
+      var prog = localProgress();
+      var reason = "";
+      if (prog.coins >= 999999999)
+        reason = "moedas infinitas sem ser Owner/Mega Owner";
+      else if (prog.coins > 2000000)
+        reason = "moedas em valor impossível (" +
+          prog.coins.toLocaleString("pt-BR") + ")";
+      else if (prog.xp > 30000000 || levelInfo(prog.xp).level > 999)
+        reason = "nível/XP em valor impossível";
+      else if (prog.wins > prog.matches)
+        reason = "vitórias maiores que partidas jogadas (save adulterado)";
+      else if (prog.kills > prog.matches * 49 + 49)
+        reason = "eliminações impossíveis pras partidas jogadas (save adulterado)";
+      else if (prog.best > 50)
+        reason = "colocação impossível no save";
+      if (!reason && baseline && !baselineReset &&
+          Date.now() - baselineAt < 30000) {
+        var dCoins = prog.coins - baseline.coins;
+        var dXp = prog.xp - baseline.xp;
+        var dSkins = prog.skins.filter(function (s) {
+          return baseline.skins.indexOf(s) < 0;
+        }).length;
+        var dCodes = prog.codes.filter(function (s) {
+          return baseline.codes.indexOf(s) < 0;
+        }).length;
+        if (dCoins > 20000)
+          reason = "salto impossível de moedas (+" +
+            dCoins.toLocaleString("pt-BR") + " de uma vez)";
+        else if (dXp > 6000)
+          reason = "salto impossível de XP/nível de uma vez";
+        else if (dSkins > 4)
+          reason = "várias skins liberadas de uma vez (mod de desbloqueio)";
+        else if (dCodes > 3)
+          reason = "códigos secretos resgatados de uma vez (save adulterado)";
+        else if (prog.wins - baseline.wins > 2 ||
+                 prog.matches - baseline.matches > 2)
+          reason = "estatísticas pulando de uma vez (save adulterado)";
+        else if (prog.rankPoints - baseline.rankPoints > 1000)
+          reason = "pontos de ranqueada em salto impossível";
+      }
+      if (reason) { applyStrike(reason); return; }
+      baseline = prog;
+      baselineAt = Date.now();
+      baselineReset = false;
+    }
+    /* poderes, vida/escudo, velocidade/teleporte e kills na partida */
+    function checkMatch() {
+      if (isExempt() || banActive()) return;
+      var g = window.__ilhaGame;
+      if (!g) return;
+      if (g.admin && (g.admin.god || g.admin.fly || g.admin.speed ||
+          g.admin.infiniteAmmo)) {
+        applyStrike("poderes de Owner ativados sem o título (mod)");
+        return;
+      }
+      if (g.phase !== "combat") { moveSample = null; speedHits = 0; return; }
+      if ((g.hp || 0) > 150 || (g.shield || 0) > 150) {
+        applyStrike("vida/escudo acima do máximo do jogo (mod)");
+        return;
+      }
+      var now = Date.now();
+      if (killSample && now - killSample.at < 3000 &&
+          (g.kills || 0) - killSample.kills > 6) {
+        applyStrike("eliminações impossíveis em poucos segundos (mod de dano)");
+        return;
+      }
+      if (!killSample || now - killSample.at >= 3000)
+        killSample = { kills: g.kills || 0, at: now };
+      if (!g.pos || (g.hp || 0) <= 0) { moveSample = null; return; }
+      if (moveSample) {
+        var dt = (now - moveSample.at) / 1000;
+        if (dt >= 0.35 && dt <= 2) {
+          var dist = Math.hypot(g.pos.x - moveSample.x, g.pos.z - moveSample.z);
+          var speed = dist / dt;
+          if (dist > 70) {
+            applyStrike("teleporte detectado na partida");
+            return;
+          }
+          if (speed > 35) {
+            speedHits++;
+            if (speedHits >= 3) {
+              applyStrike("velocidade impossível na partida (speed hack)");
+              return;
+            }
+          } else speedHits = 0;
+        }
+      }
+      moveSample = { x: g.pos.x, z: g.pos.z, at: now };
+    }
+
+    /* ---------------- interface ---------------- */
+    var css =
+      ".fb2-btn{position:relative;width:100%;min-height:46px;margin-top:8px;border:none;" +
+      "border-radius:12px;color:#fff;cursor:pointer;text-align:left;padding:6px 10px;" +
+      "background:linear-gradient(180deg,#0891b2,#1d4ed8 60%,#6d28d9);" +
+      "box-shadow:0 8px 20px rgba(8,145,178,.45);font-family:system-ui,sans-serif}" +
+      ".fb2-btn:active{transform:scale(.97)}" +
+      ".fb2-btn b{display:block;font:900 13.5px system-ui,sans-serif;line-height:1.15;" +
+      "white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
+      ".fb2-btn span{display:block;font:700 10.5px system-ui,sans-serif;opacity:.92;" +
+      "white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
+      ".fb2-badge{position:absolute;top:-7px;right:-5px;min-width:22px;height:22px;" +
+      "border-radius:999px;background:#ef4444;border:2.5px solid #fff;color:#fff;" +
+      "font:900 12px/18px system-ui,sans-serif;text-align:center;padding:0 4px;" +
+      "box-sizing:border-box}" +
+      ".fb2-overlay{position:fixed;inset:0;z-index:135;display:flex;align-items:center;" +
+      "justify-content:center;padding:14px;padding-bottom:max(14px," +
+      "env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));box-sizing:border-box;" +
+      "background:rgba(6,4,24,.74);font-family:system-ui,sans-serif}" +
+      ".fb2-card{width:min(560px,96vw);max-height:92dvh;overflow-y:auto;border-radius:22px;" +
+      "background:linear-gradient(180deg,#1e1b4b,#12082e);color:#fff;" +
+      "border:2px solid rgba(103,232,249,.55);padding:16px;box-sizing:border-box;" +
+      "box-shadow:0 18px 50px rgba(0,0,0,.65)}" +
+      ".fb2-h{font:italic 900 21px system-ui,sans-serif;line-height:1.1}" +
+      ".fb2-sub{font:700 12.5px/1.45 system-ui,sans-serif;color:#bae6fd;margin-top:4px}" +
+      ".fb2-tabs{display:flex;gap:6px;margin:12px 0;flex-wrap:wrap}" +
+      ".fb2-tab{flex:1;min-width:70px;min-height:44px;border:none;border-radius:12px;" +
+      "color:#fff;cursor:pointer;font:900 13px system-ui,sans-serif;" +
+      "background:rgba(255,255,255,.12);padding:6px 2px}" +
+      ".fb2-tab.on{background:linear-gradient(180deg,#0891b2,#2563eb)}" +
+      ".fb2-label{font:900 11.5px system-ui,sans-serif;letter-spacing:.05em;" +
+      "color:#7dd3fc;margin:12px 0 5px}" +
+      ".fb2-input{width:100%;box-sizing:border-box;min-height:50px;border-radius:14px;" +
+      "border:2px solid rgba(255,255,255,.3);background:rgba(0,0,0,.35);color:#fff;" +
+      "font:800 16px system-ui,sans-serif;padding:10px 12px;outline:none}" +
+      ".fb2-input:focus{border-color:#22d3ee}" +
+      ".fb2-big{width:100%;min-height:52px;border:none;border-radius:15px;cursor:pointer;" +
+      "color:#fff;font:900 15.5px system-ui,sans-serif;padding:10px;margin-top:10px}" +
+      ".fb2-big:active{transform:scale(.98)}.fb2-big:disabled{opacity:.5}" +
+      ".fb2-row{display:flex;gap:8px}.fb2-row>*{flex:1}" +
+      ".fb2-ghost{min-height:48px;border-radius:14px;cursor:pointer;color:#e2e8f0;" +
+      "background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.28);" +
+      "font:900 13.5px system-ui,sans-serif;padding:8px}" +
+      ".fb2-player{display:flex;align-items:center;gap:10px;border-radius:16px;" +
+      "padding:10px 12px;background:rgba(255,255,255,.07);" +
+      "border:2px solid rgba(255,255,255,.14);margin-top:8px}" +
+      ".fb2-ava{width:42px;height:42px;border-radius:50%;flex:0 0 42px;display:flex;" +
+      "align-items:center;justify-content:center;font:900 18px system-ui,sans-serif;" +
+      "color:#fff;border:2.5px solid rgba(255,255,255,.65);" +
+      "background:linear-gradient(160deg,#0891b2,#7c3aed)}" +
+      ".fb2-pname{font:900 15px system-ui,sans-serif;line-height:1.15}" +
+      ".fb2-psub{font:700 12px system-ui,sans-serif;color:#a5f3fc;line-height:1.35}" +
+      ".fb2-mini{min-height:42px;border:none;border-radius:12px;cursor:pointer;color:#fff;" +
+      "font:900 12.5px system-ui,sans-serif;padding:7px 11px;flex-shrink:0}" +
+      ".fb2-note{margin-top:12px;border-radius:14px;padding:10px 12px;" +
+      "font:700 12.5px/1.5 system-ui,sans-serif}" +
+      ".fb2-code{font:900 30px ui-monospace,monospace;letter-spacing:.24em;" +
+      "text-align:center;color:#fde047;text-shadow:0 3px 0 rgba(0,0,0,.45)}" +
+      "@keyframes fb2-pop{0%{transform:scale(.9);opacity:0}100%{transform:scale(1);opacity:1}}" +
+      ".fb2-pop{animation:fb2-pop .28s ease both}" +
+      "@media (prefers-reduced-motion:reduce){.fb2-pop{animation:none}}";
+    var styleEl = document.createElement("style");
+    styleEl.textContent = css;
+    document.head.appendChild(styleEl);
+
+    var cloudBtn = null, cloudBtnHtml = "";
+    function badgeCount() {
+      return requestsIn.length + invitesIn.length;
+    }
+    function ensureButton() {
+      var modos = document.querySelector(".ilha-modos");
+      if (!modos) return;
+      if (!cloudBtn) {
+        cloudBtn = document.createElement("button");
+        cloudBtn.type = "button";
+        cloudBtn.className = "fb2-btn";
+        cloudBtn.setAttribute("aria-label",
+          "Conta online, amigos e ranking — Versão 2.0");
+        cloudBtn.addEventListener("click", function () { openPanel("conta"); });
+        ["pointerdown", "touchstart"].forEach(function (type) {
+          cloudBtn.addEventListener(type, function (e) { e.stopPropagation(); });
+        });
+      }
+      if (cloudBtn.parentNode !== modos) modos.appendChild(cloudBtn);
+      paintButton();
+    }
+    function paintButton() {
+      if (!cloudBtn) return;
+      var title, sub;
+      if (user && myDoc) {
+        title = "☁️ " + (myDoc.name || "Minha conta");
+        sub = "⭐ Nv " + levelInfo(myDoc.xp).level +
+          " · Amigos e ranking · v" + VERSION;
+      } else if (user || status === "conectando") {
+        title = "☁️ Conectando…";
+        sub = "Versão " + VERSION + " · contas online";
+      } else {
+        title = "☁️ CONTA ONLINE";
+        sub = "Versão " + VERSION + " · amigos e ranking";
+      }
+      var n = badgeCount();
+      var html = "<b>" + esc(title) + "</b><span>" + esc(sub) + "</span>" +
+        (n ? "<i class='fb2-badge'>" + n + "</i>" : "");
+      if (html !== cloudBtnHtml) { cloudBtnHtml = html; cloudBtn.innerHTML = html; }
+    }
+
+    var panelEl = null;
+    function openPanel(tab) {
+      panelTab = tab || panelTab || "conta";
+      panelOpen = true;
+      renderPanel();
+      if (!FB) loadSdk().catch(function () {});
+      if (panelTab === "ranking" && user && !ranking.rows) loadRanking();
+      if (panelTab === "owner" && user && !ownerList) loadOwnerList();
+    }
+    function closePanel() {
+      panelOpen = false;
+      if (panelEl) { panelEl.remove(); panelEl = null; }
+    }
+    function preserveInputs() {
+      var vals = {};
+      if (panelEl) {
+        panelEl.querySelectorAll("input").forEach(function (i) {
+          if (i.id) vals[i.id] = i.value;
+        });
+      }
+      return vals;
+    }
+    function restoreInputs(vals) {
+      if (!panelEl) return;
+      Object.keys(vals).forEach(function (id) {
+        var n = panelEl.querySelector("#" + id);
+        if (n && document.activeElement !== n) n.value = vals[id];
+        else if (n) n.value = vals[id];
+      });
+    }
+    function btn(label, bg, fn, cls) {
+      var b = el("button", bg ? "background:" + bg : "", label);
+      b.type = "button";
+      b.className = cls || "fb2-big";
+      if (busy) b.disabled = true;
+      b.addEventListener("click", fn);
+      return b;
+    }
+    function playerRow(d, actions) {
+      var row = el("div", "");
+      row.className = "fb2-player";
+      var initial = esc(String(d.name || "?").charAt(0).toUpperCase());
+      row.appendChild(el("div", "", initial)).className = "fb2-ava";
+      var mid = el("div", "flex:1;min-width:0");
+      var online = isOnlineDoc(d);
+      mid.appendChild(el("div", "",
+        (d.megaOwner ? "👑 " : "") +
+        ((d.banPermanent || num(d.banUntilMs) > Date.now()) ? "🚫 " : "") +
+        esc(d.name || "Jogador") +
+        (user && d.uid === user.uid ? " (você)" : ""))).className = "fb2-pname";
+      mid.appendChild(el("div", "",
+        (online ? "🟢 online" : "⚪ offline") +
+        " · ⭐ Nv " + (d.level || levelInfo(d.xp).level) +
+        " · 🏆 " + num(d.wins) + " vitórias" +
+        (d.roomCode ? " · 🎮 na sala " + esc(d.roomCode) : "")))
+        .className = "fb2-psub";
+      row.appendChild(mid);
+      (actions || []).forEach(function (a) { row.appendChild(a); });
+      return row;
+    }
+    function miniBtn(label, bg, fn) {
+      var b = btn(label, bg, fn, "fb2-mini");
+      return b;
+    }
+
+    function renderPanel() {
+      if (!panelOpen) return;
+      var saved = preserveInputs();
+      if (panelEl) panelEl.remove();
+      var overlay = el("div", "");
+      overlay.className = "fb2-overlay";
+      overlay.setAttribute("role", "dialog");
+      overlay.setAttribute("aria-label", "Conta online, amigos e ranking");
+      var card = el("div", "position:relative");
+      card.className = "fb2-card fb2-pop";
+      var head = el("div", "display:flex;align-items:flex-start;gap:8px");
+      var headText = el("div", "flex:1;min-width:0");
+      headText.appendChild(el("div", "",
+        "☁️ Ilha Online <span style='background:linear-gradient(90deg,#f59e0b,#ef4444);" +
+        "border-radius:999px;padding:2px 10px;font:900 11.5px system-ui,sans-serif;" +
+        "vertical-align:middle'>VERSÃO " + VERSION + "</span>")).className = "fb2-h";
+      headText.appendChild(el("div", "",
+        user
+          ? (status === "online"
+              ? "🟢 Conectado · progresso salvo na nuvem" +
+                (lastSyncAt ? " · sincronizado às " +
+                  new Date(lastSyncAt).toLocaleTimeString("pt-BR",
+                    { hour: "2-digit", minute: "2-digit" }) : "")
+              : status === "erro" ? "⚠️ Conta logada, nuvem com problema"
+              : "⏳ Conectando na nuvem…")
+          : "Conta grátis: seu progresso, amigos e ranking em qualquer aparelho"))
+        .className = "fb2-sub";
+      head.appendChild(headText);
+      var x = el("button",
+        "width:42px;height:42px;flex:0 0 42px;border:none;border-radius:12px;" +
+        "background:rgba(255,255,255,.14);color:#fff;font:900 16px system-ui,sans-serif;" +
+        "cursor:pointer", "✕");
+      x.type = "button";
+      x.setAttribute("aria-label", "Fechar painel da conta online");
+      x.addEventListener("click", closePanel);
+      head.appendChild(x);
+      card.appendChild(head);
+
+      var tabs = el("div", "");
+      tabs.className = "fb2-tabs";
+      var tabDefs = [["conta", "☁️ Conta"],
+        ["amigos", "👥 Amigos" + (badgeCount() ? " (" + badgeCount() + ")" : "")],
+        ["ranking", "🏆 Ranking"]];
+      if (isMegaLocal() || isMegaCloud()) tabDefs.push(["owner", "👑 Owner"]);
+      tabDefs.forEach(function (t) {
+        var b = el("button", "", t[1]);
+        b.type = "button";
+        b.className = "fb2-tab" + (panelTab === t[0] ? " on" : "");
+        b.addEventListener("click", function () {
+          panelTab = t[0];
+          renderPanel();
+          if (t[0] === "ranking" && user && !ranking.rows) loadRanking();
+          if (t[0] === "owner" && user && !ownerList) loadOwnerList();
+        });
+        tabs.appendChild(b);
+      });
+      card.appendChild(tabs);
+
+      var body = el("div", "");
+      card.appendChild(body);
+      if (panelTab === "amigos") renderFriends(body);
+      else if (panelTab === "ranking") renderRanking(body);
+      else if (panelTab === "owner") renderOwner(body);
+      else renderAccount(body);
+
+      if (statusMsg)
+        card.appendChild(el("div",
+          "background:rgba(250,204,21,.14);border:2px solid rgba(250,204,21,.5);" +
+          "color:#fef3c7", esc(statusMsg))).className = "fb2-note";
+      if (syncError && user)
+        card.appendChild(el("div",
+          "background:rgba(239,68,68,.16);border:2px solid rgba(248,113,113,.6);" +
+          "color:#fecaca", esc(syncError))).className = "fb2-note";
+      renderHelp(card);
+
+      overlay.appendChild(card);
+      ["pointerdown", "pointermove", "touchstart", "touchmove"].forEach(function (type) {
+        overlay.addEventListener(type, function (e) { e.stopPropagation(); });
+      });
+      overlay.addEventListener("click", function (e) {
+        if (e.target === overlay) closePanel();
+      });
+      document.body.appendChild(overlay);
+      panelEl = overlay;
+      restoreInputs(saved);
+    }
+    function loginPrompt(body, what) {
+      body.appendChild(el("div",
+        "text-align:center;padding:18px 8px;font:800 15px/1.55 system-ui,sans-serif;color:#e0e7ff",
+        "🔐 Entra na sua conta pra ver " + what + ".<br>" +
+        "<span style='font-size:13px;color:#a5b4fc'>É grátis e rapidinho — " +
+        "ou continua jogando como convidado, sem conta.</span>"));
+      body.appendChild(btn("☁️ ENTRAR / CRIAR CONTA",
+        "linear-gradient(180deg,#0891b2,#2563eb)",
+        function () { panelTab = "conta"; renderPanel(); }));
+    }
+    function renderAccount(body) {
+      var prog = localProgress();
+      if (!user) {
+        body.appendChild(el("div", "",
+          "Com a conta, suas <b>moedas, skins, emotes, nível e estatísticas</b> " +
+          "ficam salvos na nuvem e te seguem em qualquer celular. " +
+          "Na primeira vez, o progresso deste aparelho é migrado sozinho ☁️"))
+          .className = "fb2-sub";
+        body.appendChild(el("div", "", "SEU NOME NO JOGO")).className = "fb2-label";
+        var nameIn = el("input", "");
+        nameIn.className = "fb2-input"; nameIn.id = "fb2-name";
+        nameIn.maxLength = 16; nameIn.autocomplete = "nickname";
+        nameIn.placeholder = "Ex.: Ryan";
+        nameIn.value = prog.name && !/^Jogador\d*$/.test(prog.name) ? prog.name : "";
+        nameIn.setAttribute("aria-label", "Seu nome no jogo");
+        body.appendChild(nameIn);
+        body.appendChild(el("div", "", "E-MAIL")).className = "fb2-label";
+        var emailIn = el("input", "");
+        emailIn.className = "fb2-input"; emailIn.id = "fb2-email";
+        emailIn.type = "email"; emailIn.autocomplete = "email";
+        emailIn.placeholder = "seu@email.com";
+        emailIn.setAttribute("aria-label", "E-mail da conta");
+        body.appendChild(emailIn);
+        body.appendChild(el("div", "", "SENHA")).className = "fb2-label";
+        var passIn = el("input", "");
+        passIn.className = "fb2-input"; passIn.id = "fb2-pass";
+        passIn.type = "password"; passIn.autocomplete = "current-password";
+        passIn.placeholder = "Pelo menos 6 caracteres";
+        passIn.setAttribute("aria-label", "Senha da conta");
+        passIn.addEventListener("keydown", function (e) {
+          if (e.key === "Enter") doEmailAuth(false);
+        });
+        body.appendChild(passIn);
+        var row = el("div", "margin-top:2px");
+        row.className = "fb2-row";
+        row.appendChild(btn(busy ? "⏳ AGUARDA…" : "▶ ENTRAR",
+          "linear-gradient(180deg,#059669,#065f46)",
+          function () { doEmailAuth(false); }));
+        row.appendChild(btn(busy ? "⏳ AGUARDA…" : "✨ CRIAR CONTA",
+          "linear-gradient(180deg,#db2777,#9d174d)",
+          function () { doEmailAuth(true); }));
+        body.appendChild(row);
+        var gBtn = btn(
+          "<span style='display:inline-flex;width:24px;height:24px;border-radius:50%;" +
+          "background:#fff;color:#1d4ed8;align-items:center;justify-content:center;" +
+          "font:900 15px system-ui,sans-serif;margin-right:8px;vertical-align:-6px'>G</span>" +
+          "Entrar com Google",
+          "linear-gradient(180deg,#f8fafc,#cbd5e1)", doGoogle);
+        gBtn.style.color = "#1e293b";
+        body.appendChild(gBtn);
+        var forgot = btn("Esqueci minha senha", "", doResetPassword, "fb2-ghost");
+        forgot.style.width = "100%"; forgot.style.marginTop = "10px";
+        body.appendChild(forgot);
+        body.appendChild(el("div",
+          "background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.16);" +
+          "color:#cbd5e1",
+          "🎮 <b>Sem conta também joga!</b> Como convidado, o progresso " +
+          "(🪙 " + fmtCoins(prog.coins) + " · 👕 " + prog.skins.length +
+          " skins · ⭐ Nv " + levelInfo(prog.xp).level +
+          ") fica salvo só neste aparelho."))
+          .className = "fb2-note";
+        return;
+      }
+      var d = myDoc || {};
+      var li = levelInfo(prog.xp);
+      var pct = Math.min(100, Math.round(li.into / li.need * 100));
+      var top = el("div", "");
+      top.className = "fb2-player";
+      top.appendChild(el("div", "",
+        esc(String(d.name || prog.name || "?").charAt(0).toUpperCase())))
+        .className = "fb2-ava";
+      var mid = el("div", "flex:1;min-width:0");
+      mid.appendChild(el("div", "",
+        (isMegaCloud() ? "👑 " : "") + esc(d.name || prog.name) +
+        (isMegaCloud() ? " · MEGA OWNER" : ""))).className = "fb2-pname";
+      mid.appendChild(el("div", "",
+        esc(user.email || "Conta Google") + " · ⭐ Nível " + li.level +
+        " (" + li.into + "/" + li.need + " XP)")).className = "fb2-psub";
+      mid.appendChild(el("div",
+        "height:9px;border-radius:99px;background:rgba(255,255,255,.2);" +
+        "overflow:hidden;margin-top:5px",
+        "<div style='height:100%;width:" + pct +
+        "%;background:linear-gradient(90deg,#facc15,#fb923c)'></div>"));
+      top.appendChild(mid);
+      body.appendChild(top);
+      body.appendChild(el("div",
+        "display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:10px",
+        [["🪙", fmtCoins(prog.coins), "moedas"], ["👕", prog.skins.length, "skins"],
+         ["🏆", prog.wins, "vitórias"], ["🎯", prog.kills, "eliminações"]]
+          .map(function (s) {
+            return "<div style='text-align:center;border-radius:14px;padding:9px 2px;" +
+              "background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.13)'>" +
+              "<div style='font-size:19px'>" + s[0] + "</div>" +
+              "<div style='font:900 15px system-ui,sans-serif'>" + s[1] + "</div>" +
+              "<div style='font:700 10.5px system-ui,sans-serif;color:#a5b4fc'>" +
+              s[2] + "</div></div>";
+          }).join("")));
+      body.appendChild(el("div", "", "SEU CÓDIGO DE AMIGO (manda pros amigos te acharem)"))
+        .className = "fb2-label";
+      body.appendChild(el("div", "", esc(d.friendCode || "······")))
+        .className = "fb2-code";
+      var copyBtn = btn("📋 Copiar meu código", "", function () {
+        copyText(d.friendCode || "", "Código " + (d.friendCode || "") +
+          " copiado! Manda pros amigos 👥");
+      }, "fb2-ghost");
+      copyBtn.style.width = "100%";
+      body.appendChild(copyBtn);
+      body.appendChild(el("div", "", "NOME NO JOGO")).className = "fb2-label";
+      var row2 = el("div", "");
+      row2.className = "fb2-row";
+      var myNameIn = el("input", "");
+      myNameIn.className = "fb2-input"; myNameIn.id = "fb2-myname";
+      myNameIn.maxLength = 16; myNameIn.value = d.name || prog.name;
+      myNameIn.setAttribute("aria-label", "Seu nome no jogo");
+      row2.appendChild(myNameIn);
+      var saveNameBtn = btn("Salvar nome",
+        "linear-gradient(180deg,#0891b2,#155e75)", doSaveName, "fb2-mini");
+      saveNameBtn.style.minHeight = "50px";
+      row2.appendChild(saveNameBtn);
+      body.appendChild(row2);
+      if (ban.strikes > 0 && !banActive())
+        body.appendChild(el("div",
+          "background:rgba(250,204,21,.14);border:2px solid rgba(250,204,21,.55);" +
+          "color:#fef3c7",
+          "🛡️ <b>Aviso anti-hacker:</b> sua conta tem " + ban.strikes +
+          " infração(ões) registrada(s) (" + esc(ban.reason) + "). " +
+          "Na próxima detecção o ban é <b>permanente</b>. Joga limpo!"))
+          .className = "fb2-note";
+      body.appendChild(btn("🚪 SAIR DA CONTA",
+        "linear-gradient(180deg,#475569,#1e293b)", doSignOut));
+      body.appendChild(el("div",
+        "background:rgba(74,222,128,.1);border:2px solid rgba(74,222,128,.4);" +
+        "color:#bbf7d0",
+        "☁️ Tudo sincroniza sozinho enquanto você joga: moedas, skins, " +
+        "emotes, nível e estatísticas. Troca de celular, entra na conta " +
+        "e continua de onde parou!"))
+        .className = "fb2-note";
+    }
+    function copyText(text, okMsg) {
+      function fallback() {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.cssText = "position:fixed;opacity:0;top:0;left:0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); toast(okMsg, "#4ade80"); }
+        catch (e) { toast("Anota aí: " + text, "#facc15"); }
+        ta.remove();
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText)
+        navigator.clipboard.writeText(text)
+          .then(function () { toast(okMsg, "#4ade80"); }, fallback);
+      else fallback();
+    }
+
+    function renderFriends(body) {
+      if (!user) { loginPrompt(body, "seus amigos"); return; }
+      if (invitesIn.length) {
+        body.appendChild(el("div", "", "🎮 CONVITES PRA SALA")).className = "fb2-label";
+        invitesIn.forEach(function (inv) {
+          var row = el("div", "");
+          row.className = "fb2-player";
+          row.style.borderColor = "rgba(74,222,128,.65)";
+          var mid = el("div", "flex:1;min-width:0");
+          mid.appendChild(el("div", "",
+            esc(inv.fromName || "Um amigo") + " te convidou!"))
+            .className = "fb2-pname";
+          mid.appendChild(el("div", "", "Sala " + esc(inv.roomCode)))
+            .className = "fb2-psub";
+          row.appendChild(mid);
+          row.appendChild(miniBtn("🚀 ENTRAR",
+            "linear-gradient(180deg,#059669,#065f46)",
+            function () { acceptInvite(inv); }));
+          row.appendChild(miniBtn("✕", "rgba(255,255,255,.16)",
+            function () { deleteDocSafe("invites", inv.id); }));
+          body.appendChild(row);
+        });
+      }
+      if (requestsIn.length) {
+        body.appendChild(el("div", "", "👥 PEDIDOS DE AMIZADE")).className = "fb2-label";
+        requestsIn.forEach(function (req) {
+          var row = el("div", "");
+          row.className = "fb2-player";
+          row.style.borderColor = "rgba(103,232,249,.65)";
+          row.appendChild(el("div", "",
+            esc(String(req.fromName || "?").charAt(0).toUpperCase())))
+            .className = "fb2-ava";
+          var mid = el("div", "flex:1;min-width:0");
+          mid.appendChild(el("div", "", esc(req.fromName || "Jogador")))
+            .className = "fb2-pname";
+          mid.appendChild(el("div", "", "quer ser seu amigo"))
+            .className = "fb2-psub";
+          row.appendChild(mid);
+          row.appendChild(miniBtn("✓ Aceitar",
+            "linear-gradient(180deg,#059669,#065f46)",
+            function () { acceptFriendRequest(req); }));
+          row.appendChild(miniBtn("✕", "rgba(255,255,255,.16)",
+            function () { deleteDocSafe("friendRequests", req.id); }));
+          body.appendChild(row);
+        });
+      }
+      body.appendChild(el("div", "", "🔎 ACHAR JOGADOR (nome ou código de amigo)"))
+        .className = "fb2-label";
+      var sRow = el("div", "");
+      sRow.className = "fb2-row";
+      var sIn = el("input", "");
+      sIn.className = "fb2-input"; sIn.id = "fb2-search";
+      sIn.placeholder = "Ex.: Ryan ou ABC123";
+      sIn.setAttribute("aria-label", "Buscar jogador por nome ou código");
+      sIn.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") doSearch();
+      });
+      sRow.appendChild(sIn);
+      var sBtn = btn("Buscar", "linear-gradient(180deg,#0891b2,#2563eb)",
+        doSearch, "fb2-mini");
+      sBtn.style.minHeight = "50px";
+      sRow.appendChild(sBtn);
+      body.appendChild(sRow);
+      body.appendChild(el("div", "",
+        "Seu código: <b style='color:#fde047'>" +
+        esc((myDoc && myDoc.friendCode) || "······") +
+        "</b> — manda pra galera te adicionar!")).className = "fb2-sub";
+      if (searchMsg)
+        body.appendChild(el("div", "", esc(searchMsg))).className = "fb2-sub";
+      (searchResults || []).forEach(function (d) {
+        var actions = [];
+        if (d.uid === user.uid) {
+          actions.push(miniBtn("Você 😎", "rgba(255,255,255,.16)",
+            function () {}));
+        } else if (isFriend(d.uid)) {
+          actions.push(miniBtn("✓ Amigo", "rgba(74,222,128,.35)",
+            function () {}));
+        } else if (requestsOut.some(function (r) { return r.toUid === d.uid; })) {
+          actions.push(miniBtn("⏳ Pedido enviado", "rgba(255,255,255,.16)",
+            function () {}));
+        } else {
+          actions.push(miniBtn("➕ Adicionar",
+            "linear-gradient(180deg,#db2777,#9d174d)",
+            function () { sendFriendRequest(d); }));
+        }
+        body.appendChild(playerRow(d, actions));
+      });
+      body.appendChild(el("div", "",
+        "👥 SEUS AMIGOS (" + friendships.length + ")")).className = "fb2-label";
+      if (!friendships.length) {
+        body.appendChild(el("div", "",
+          "Ainda nenhum amigo por aqui 😕 Busca pelo nome ou código " +
+          "aqui em cima e manda o pedido!")).className = "fb2-sub";
+      }
+      friendships.forEach(function (f) {
+        var uid = friendUidOf(f);
+        var d = friendDocs[uid] ||
+          { name: (f.names && f.names[uid]) || "Jogador", uid: uid };
+        d = Object.assign({ uid: uid }, d);
+        var actions = [];
+        if (d.roomCode) {
+          actions.push(miniBtn("🚀 Entrar na sala",
+            "linear-gradient(180deg,#059669,#065f46)", function () {
+              closePanel();
+              if (window.__ilhaFase2) window.__ilhaFase2.joinRoom(d.roomCode);
+            }));
+        }
+        actions.push(miniBtn("🎮 Convidar pra sala",
+          "linear-gradient(180deg,#0891b2,#2563eb)",
+          function () { inviteFriend(uid, d.name || "amigo"); }));
+        var removeArmed = false;
+        var removeBtn = miniBtn("🗑️", "rgba(255,255,255,.14)", function () {
+          if (!removeArmed) {
+            removeArmed = true;
+            removeBtn.textContent = "Confirmar?";
+            setTimeout(function () {
+              removeArmed = false; removeBtn.textContent = "🗑️";
+            }, 3500);
+            return;
+          }
+          deleteDocSafe("friendships", f.id);
+        });
+        removeBtn.setAttribute("aria-label", "Remover amigo");
+        actions.push(removeBtn);
+        body.appendChild(playerRow(d, actions));
+      });
+      if (requestsOut.length) {
+        body.appendChild(el("div", "", "⏳ PEDIDOS ENVIADOS (aguardando)"))
+          .className = "fb2-label";
+        requestsOut.forEach(function (req) {
+          var row = el("div", "");
+          row.className = "fb2-player";
+          var mid = el("div", "flex:1;min-width:0");
+          mid.appendChild(el("div", "", esc(req.toName || "Jogador")))
+            .className = "fb2-pname";
+          mid.appendChild(el("div", "", "aguardando aceitar…"))
+            .className = "fb2-psub";
+          row.appendChild(mid);
+          row.appendChild(miniBtn("Cancelar", "rgba(255,255,255,.16)",
+            function () { deleteDocSafe("friendRequests", req.id); }));
+          body.appendChild(row);
+        });
+      }
+    }
+    function doSearch() {
+      var q = formValue("fb2-search");
+      if (!q) { searchMsg = "Digita um nome ou código primeiro 🔎"; renderPanel(); return; }
+      searchMsg = "Procurando… 🔎"; renderPanel();
+      searchPlayers(q).then(function (rows) {
+        searchResults = rows;
+        searchMsg = rows.length ? "" :
+          "Não achei ninguém com “" + q + "” 😕 Confere o nome ou pede o código de amigo dele.";
+        renderPanel();
+      }).catch(function (err) {
+        searchMsg = firestoreErrorText(err); renderPanel();
+      });
+    }
+    function renderRanking(body) {
+      if (!user) { loginPrompt(body, "o ranking online"); return; }
+      var row = el("div", "");
+      row.className = "fb2-row";
+      [["level", "⭐ Por nível"], ["wins", "🏆 Por vitórias"]].forEach(function (t) {
+        var b = btn(t[1],
+          ranking.mode === t[0]
+            ? "linear-gradient(180deg,#db2777,#9d174d)" : "rgba(255,255,255,.12)",
+          function () {
+            ranking.mode = t[0]; ranking.rows = null; loadRanking();
+          }, "fb2-ghost");
+        row.appendChild(b);
+      });
+      var refresh = btn("🔄", "rgba(255,255,255,.12)", function () {
+        ranking.rows = null; loadRanking();
+      }, "fb2-ghost");
+      refresh.style.flex = "0 0 54px";
+      refresh.setAttribute("aria-label", "Atualizar ranking");
+      row.appendChild(refresh);
+      body.appendChild(row);
+      if (ranking.loading)
+        body.appendChild(el("div", "text-align:center;padding:16px",
+          "⏳ Carregando o ranking…")).className = "fb2-sub";
+      if (ranking.msg)
+        body.appendChild(el("div",
+          "background:rgba(239,68,68,.16);border:2px solid rgba(248,113,113,.6);" +
+          "color:#fecaca", esc(ranking.msg))).className = "fb2-note";
+      var medals = ["🥇", "🥈", "🥉"];
+      (ranking.rows || []).forEach(function (d, i) {
+        var r = el("div", "");
+        r.className = "fb2-player";
+        if (user && d.uid === user.uid) r.style.borderColor = "#facc15";
+        r.appendChild(el("div",
+          "width:42px;flex:0 0 42px;text-align:center;" +
+          "font:900 19px system-ui,sans-serif",
+          medals[i] || (i + 1) + "º"));
+        var mid = el("div", "flex:1;min-width:0");
+        mid.appendChild(el("div", "",
+          (d.megaOwner ? "👑 " : "") +
+        ((d.banPermanent || num(d.banUntilMs) > Date.now()) ? "🚫 " : "") +
+        esc(d.name || "Jogador") +
+          (user && d.uid === user.uid ? " (você)" : ""))).className = "fb2-pname";
+        mid.appendChild(el("div", "",
+          "⭐ Nv " + (d.level || levelInfo(d.xp).level) +
+          " · 🏆 " + num(d.wins) + " vitórias · 🎯 " + num(d.kills) +
+          " eliminações · " + num(d.matches) + " partidas"))
+          .className = "fb2-psub";
+        r.appendChild(mid);
+        if (d.uid !== user.uid && !isFriend(d.uid))
+          r.appendChild(miniBtn("➕ Amigo",
+            "linear-gradient(180deg,#db2777,#9d174d)",
+            function () { sendFriendRequest(d); }));
+        body.appendChild(r);
+      });
+      if (ranking.rows && !ranking.rows.length && !ranking.loading)
+        body.appendChild(el("div", "",
+          "Ranking vazio por enquanto — seja o primeiro a jogar! 🏝️"))
+          .className = "fb2-sub";
+    }
+    function renderOwner(body) {
+      body.appendChild(el("div", "",
+        "👑 <b>Painel Mega Owner online</b> — controla as contas de verdade: " +
+        "dá moedas, nível e skins exclusivas pra qualquer jogador. " +
+        "Chega na hora no aparelho dele ☁️")).className = "fb2-sub";
+      if (!user) { loginPrompt(body, "o painel do dono"); return; }
+      if (!isMegaCloud()) {
+        body.appendChild(el("div",
+          "background:rgba(250,204,21,.14);border:2px solid rgba(250,204,21,.55);" +
+          "color:#fef3c7",
+          "⚠️ <b>Falta 1 passo pra liberar o controle online:</b> no console " +
+          "do Firebase, vai em <b>Firestore Database &gt; users &gt; seu " +
+          "documento</b> e adiciona o campo <b>megaOwner</b> (boolean) = " +
+          "<b>true</b>. É a trava que garante que só você manda nas contas. " +
+          "Depois fecha e abre o jogo de novo. " +
+          "Sem isso, nem você nem ninguém consegue mexer na conta dos " +
+          "outros — as regras do Firestore barram.")).className = "fb2-note";
+        return;
+      }
+      var sRow = el("div", "");
+      sRow.className = "fb2-row";
+      var sIn = el("input", "");
+      sIn.className = "fb2-input"; sIn.id = "fb2-owner-search";
+      sIn.placeholder = "Buscar jogador (nome/código)";
+      sIn.setAttribute("aria-label", "Buscar jogador no painel do dono");
+      sRow.appendChild(sIn);
+      var sBtn = btn("Buscar", "linear-gradient(180deg,#d97706,#92400e)",
+        function () {
+          var q = formValue("fb2-owner-search");
+          if (!q) { loadOwnerList(); return; }
+          ownerLoading = true; renderPanel();
+          searchPlayers(q).then(function (rows) {
+            ownerList = rows; ownerLoading = false; renderPanel();
+          }).catch(function (err) {
+            ownerLoading = false; ownerMsg = firestoreErrorText(err);
+            renderPanel();
+          });
+        }, "fb2-mini");
+      sBtn.style.minHeight = "50px";
+      sRow.appendChild(sBtn);
+      var refresh = btn("🔄 Recentes", "rgba(255,255,255,.12)",
+        function () { ownerList = null; loadOwnerList(); }, "fb2-mini");
+      refresh.style.minHeight = "50px";
+      sRow.appendChild(refresh);
+      body.appendChild(sRow);
+      if (ownerLoading)
+        body.appendChild(el("div", "text-align:center;padding:14px",
+          "⏳ Carregando jogadores…")).className = "fb2-sub";
+      if (ownerMsg)
+        body.appendChild(el("div",
+          "background:rgba(239,68,68,.16);border:2px solid rgba(248,113,113,.6);" +
+          "color:#fecaca", esc(ownerMsg))).className = "fb2-note";
+      (ownerList || []).forEach(function (d) {
+        var selected = ownerSelected && ownerSelected.uid === d.uid;
+        var actions = [miniBtn(selected ? "✓ Aberto" : "Controlar",
+          selected ? "rgba(250,204,21,.4)"
+            : "linear-gradient(180deg,#d97706,#92400e)",
+          function () {
+            ownerSelected = selected ? null : d;
+            renderPanel();
+          })];
+        var r = playerRow(d, actions);
+        if (selected) r.style.borderColor = "#facc15";
+        body.appendChild(r);
+        if (selected) body.appendChild(ownerControls(d));
+      });
+      if (ownerList && !ownerList.length && !ownerLoading)
+        body.appendChild(el("div", "", "Nenhum jogador encontrado 😕"))
+          .className = "fb2-sub";
+    }
+    function ownerControls(d) {
+      var box = el("div",
+        "border-radius:16px;padding:12px;margin-top:8px;color:#fff;" +
+        "background:linear-gradient(180deg,rgba(76,29,149,.85),rgba(30,10,60,.85));" +
+        "border:2px solid rgba(250,204,21,.6)");
+      box.appendChild(el("div", "font:900 14px system-ui,sans-serif",
+        "👑 Controlando: " + esc(d.name || "Jogador")));
+      box.appendChild(el("div", "",
+        "🪙 " + fmtCoins(d.coins) + " moedas · ⭐ Nv " +
+        (d.level || levelInfo(d.xp).level) + " (" + num(d.xp) + " XP) · 👕 " +
+        uniq(d.skins).length + " skins · código " + esc(d.friendCode || "—")))
+        .className = "fb2-psub";
+      var row = el("div", "margin-top:10px");
+      row.className = "fb2-row";
+      var amount = el("input", "");
+      amount.className = "fb2-input"; amount.id = "fb2-owner-coins";
+      amount.type = "number"; amount.min = "1"; amount.value = "1000";
+      amount.setAttribute("aria-label", "Quantidade de moedas pra dar");
+      row.appendChild(amount);
+      var giveCoins = btn("🪙 Dar moedas",
+        "linear-gradient(180deg,#f59e0b,#b45309)", function () {
+          var v = Math.max(1, Math.min(1000000,
+            parseInt(formValue("fb2-owner-coins"), 10) || 0));
+          ownerUpdate(d, { coins: FB.fs.increment(v) },
+            "🪙 +" + v.toLocaleString("pt-BR") + " moedas pra " +
+            (d.name || "jogador") + "!");
+        }, "fb2-mini");
+      giveCoins.style.minHeight = "50px";
+      row.appendChild(giveCoins);
+      box.appendChild(row);
+      var row2 = el("div", "margin-top:8px");
+      row2.className = "fb2-row";
+      var levelIn = el("input", "");
+      levelIn.className = "fb2-input"; levelIn.id = "fb2-owner-level";
+      levelIn.type = "number"; levelIn.min = "1"; levelIn.max = "999";
+      levelIn.placeholder = "Nível (ex.: 50)";
+      levelIn.setAttribute("aria-label", "Nível pra definir");
+      row2.appendChild(levelIn);
+      var setLevel = btn("⭐ Definir nível",
+        "linear-gradient(180deg,#7c3aed,#4c1d95)", function () {
+          var v = parseInt(formValue("fb2-owner-level"), 10);
+          if (!v) { ownerMsg = "Digita um nível primeiro ⭐"; renderPanel(); return; }
+          v = Math.max(1, Math.min(999, v));
+          ownerUpdate(d, { xp: xpStartOfLevel(v), level: v },
+            "⭐ " + (d.name || "Jogador") + " agora é nível " + v + "!");
+        }, "fb2-mini");
+      setLevel.style.minHeight = "50px";
+      row2.appendChild(setLevel);
+      box.appendChild(row2);
+      box.appendChild(el("div", "", "🎁 DAR SKIN EXCLUSIVA DO MEGA OWNER"))
+        .className = "fb2-label";
+      var grid = el("div",
+        "display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px");
+      MEGA_SKINS.forEach(function (s) {
+        var owned = uniq(d.skins).indexOf(s[0]) >= 0;
+        var b = btn((owned ? "✓ " : "🎁 ") + s[1],
+          owned ? "rgba(255,255,255,.18)"
+            : "linear-gradient(180deg,#e879f9,#a21caf)",
+          function () {
+            if (owned) return;
+            ownerUpdate(d, { skins: FB.fs.arrayUnion(s[0]) },
+              "🎁 Skin " + s[1] + " liberada pra " + (d.name || "jogador") +
+              "! Chega na hora no aparelho dele 👑");
+          }, "fb2-mini");
+        b.style.minHeight = "46px";
+        grid.appendChild(b);
+      });
+      box.appendChild(grid);
+      box.appendChild(el("div", "", "🛡️ ANTI-HACKER / BANIMENTO"))
+        .className = "fb2-label";
+      var bannedNow = d.banPermanent || num(d.banUntilMs) > Date.now();
+      box.appendChild(el("div", "",
+        bannedNow
+          ? "🚫 <b>Banido</b> " + (d.banPermanent ? "permanentemente"
+              : "até " + new Date(num(d.banUntilMs)).toLocaleString("pt-BR")) +
+            " · " + num(d.banStrikes) + " infração(ões) · motivo: " +
+            esc(d.banReason || "—")
+          : "✅ Sem ban ativo · " + num(d.banStrikes) + " infração(ões) registrada(s)"))
+        .className = "fb2-psub";
+      var banRow = el("div", "margin-top:8px");
+      banRow.className = "fb2-row";
+      if (bannedNow || num(d.banStrikes) > 0) {
+        var unban = btn("✅ Desbanir (limpa tudo)",
+          "linear-gradient(180deg,#059669,#065f46)", function () {
+            ownerUpdate(d, { banStrikes: 0, banUntilMs: 0,
+              banPermanent: false, banReason: "", banAtMs: Date.now() },
+              "✅ " + (d.name || "Jogador") + " desbanido pelo Mega Owner!");
+          }, "fb2-mini");
+        unban.style.minHeight = "48px";
+        banRow.appendChild(unban);
+      }
+      if (!d.megaOwner) {
+        var banDay = btn("🚫 Banir 1 dia",
+          "linear-gradient(180deg,#dc2626,#7f1d1d)", function () {
+            ownerUpdate(d, {
+              banStrikes: Math.max(1, num(d.banStrikes)),
+              banUntilMs: Date.now() + 24 * 60 * 60 * 1000,
+              banPermanent: false, banReason: "banido pelo Mega Owner",
+              banAtMs: Date.now()
+            }, "🚫 " + (d.name || "Jogador") + " banido por 1 dia!");
+          }, "fb2-mini");
+        banDay.style.minHeight = "48px";
+        banRow.appendChild(banDay);
+        var banPerm = btn("🚫 Banir permanente",
+          "linear-gradient(180deg,#991b1b,#450a0a)", function () {
+            ownerUpdate(d, {
+              banStrikes: Math.max(2, num(d.banStrikes)),
+              banUntilMs: 0, banPermanent: true,
+              banReason: "banido permanentemente pelo Mega Owner",
+              banAtMs: Date.now()
+            }, "🚫 " + (d.name || "Jogador") + " banido permanentemente!");
+          }, "fb2-mini");
+        banPerm.style.minHeight = "48px";
+        banRow.appendChild(banPerm);
+      }
+      box.appendChild(banRow);
+      return box;
+    }
+
+    /* ---------------- ajuda de configuração (dono) ---------------- */
+    var FIRESTORE_RULES = [
+      "rules_version = '2';",
+      "service cloud.firestore {",
+      "  match /databases/{database}/documents {",
+      "    function signedIn() { return request.auth != null; }",
+      "    function isMega() {",
+      "      return signedIn() &&",
+      "        get(/databases/$(database)/documents/users/$(request.auth.uid))",
+      "          .data.get('megaOwner', false) == true;",
+      "    }",
+      "    function megaSkinOk(id) {",
+      "      return isMega()",
+      "        || !(id in request.resource.data.get('skins', []))",
+      "        || (resource != null && id in resource.data.get('skins', []));",
+      "    }",
+      "    function megaSkinsOk() {",
+      "      return megaSkinOk('ratunimico') && megaSkinOk('rei-do-pop')",
+      "        && megaSkinOk('pop-brasileira') && megaSkinOk('verde-neon')",
+      "        && megaSkinOk('flor-delta');",
+      "    }",
+      "    function banOk() {",
+      "      return request.resource.data.get('banStrikes', 0)",
+      "          >= resource.data.get('banStrikes', 0)",
+      "        && request.resource.data.get('banUntilMs', 0)",
+      "          >= resource.data.get('banUntilMs', 0)",
+      "        && (!resource.data.get('banPermanent', false)",
+      "          || request.resource.data.get('banPermanent', false));",
+      "    }",
+      "    function capsOk() {",
+      "      return request.resource.data.get('coins', 0) <= 2000000",
+      "        && request.resource.data.get('xp', 0) <= 30000000",
+      "        && request.resource.data.get('level', 1) <= 999",
+      "        && request.resource.data.get('wins', 0)",
+      "          <= request.resource.data.get('matches', 0)",
+      "        && request.resource.data.get('kills', 0)",
+      "          <= request.resource.data.get('matches', 0) * 49 + 49;",
+      "    }",
+      "    match /users/{uid} {",
+      "      allow read: if signedIn();",
+      "      allow create: if signedIn() && request.auth.uid == uid",
+      "        && request.resource.data.get('megaOwner', false) == false",
+      "        && request.resource.data.get('banStrikes', 0) == 0",
+      "        && request.resource.data.get('banPermanent', false) == false",
+      "        && capsOk();",
+      "      allow update: if isMega()",
+      "        || (signedIn() && request.auth.uid == uid",
+      "          && request.resource.data.get('megaOwner', false)",
+      "             == resource.data.get('megaOwner', false)",
+      "          && megaSkinsOk() && banOk() && capsOk());",
+      "      allow delete: if isMega();",
+      "    }",
+      "    match /friendCodes/{code} {",
+      "      allow read: if signedIn();",
+      "      allow create, update: if signedIn()",
+      "        && request.resource.data.uid == request.auth.uid;",
+      "      allow delete: if signedIn() && resource.data.uid == request.auth.uid;",
+      "    }",
+      "    match /friendRequests/{id} {",
+      "      allow read, update, delete: if signedIn()",
+      "        && (resource.data.fromUid == request.auth.uid",
+      "          || resource.data.toUid == request.auth.uid);",
+      "      allow create: if signedIn()",
+      "        && request.resource.data.fromUid == request.auth.uid",
+      "        && request.resource.data.toUid != request.auth.uid;",
+      "    }",
+      "    match /friendships/{id} {",
+      "      allow read, delete: if signedIn()",
+      "        && request.auth.uid in resource.data.users;",
+      "      allow create: if signedIn()",
+      "        && request.auth.uid in request.resource.data.users",
+      "        && request.resource.data.users.size() == 2",
+      "        && (exists(/databases/$(database)/documents/friendRequests/$(request.resource.data.users[0] + '_' + request.resource.data.users[1]))",
+      "          || exists(/databases/$(database)/documents/friendRequests/$(request.resource.data.users[1] + '_' + request.resource.data.users[0])));",
+      "      allow update: if false;",
+      "    }",
+      "    match /invites/{id} {",
+      "      allow read, update, delete: if signedIn()",
+      "        && (resource.data.fromUid == request.auth.uid",
+      "          || resource.data.toUid == request.auth.uid);",
+      "      allow create: if signedIn()",
+      "        && request.resource.data.fromUid == request.auth.uid;",
+      "    }",
+      "  }",
+      "}"
+    ].join("\n");
+    function renderHelp(card) {
+      var toggle = btn(
+        (helpOpen ? "▾" : "▸") + " ⚙️ Configuração do Firebase (só o dono, 1 vez)",
+        "", function () { helpOpen = !helpOpen; renderPanel(); }, "fb2-ghost");
+      toggle.style.width = "100%"; toggle.style.marginTop = "14px";
+      card.appendChild(toggle);
+      if (!helpOpen) return;
+      var box = el("div",
+        "background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.16);" +
+        "color:#e2e8f0", 
+        "<b>Passo a passo no console.firebase.google.com</b> " +
+        "(projeto <b>ilha-do-caos-3d</b>):<br>" +
+        "1️⃣ <b>Authentication</b> (menu Criação/Build) &gt; <b>Começar</b> &gt; " +
+        "aba <b>Sign-in method</b>: ativa <b>E-mail/senha</b> e <b>Google</b> " +
+        "(salva os dois).<br>" +
+        "2️⃣ Ainda em Authentication &gt; <b>Settings &gt; Authorized domains</b>: " +
+        "adiciona <b>yujiitadoro.github.io</b> (pro login com Google no site).<br>" +
+        "3️⃣ <b>Firestore Database</b> &gt; <b>Criar banco de dados</b> &gt; " +
+        "modo de produção &gt; local <b>southamerica-east1</b> (São Paulo).<br>" +
+        "4️⃣ No Firestore, aba <b>Regras</b>: apaga tudo, cola as regras " +
+        "daqui debaixo e toca em <b>Publicar</b>.<br>" +
+        "5️⃣ Volta no jogo, cria sua conta e joga. Pra liberar o " +
+        "<b>painel de controle online</b>: Firestore &gt; <b>users</b> &gt; " +
+        "seu documento &gt; adiciona o campo <b>megaOwner</b> (boolean) = " +
+        "<b>true</b>.<br>" +
+        "Pronto: contas, amigos, ranking e painel do dono no ar ☁️👑<br>" +
+        "🛡️ <b>Anti-hacker/anti-mod:</b> valores impossíveis, save adulterado, " +
+        "velocidade/teleporte e poderes sem título geram ban de 1 dia e, " +
+        "na segunda vez, permanente — registrado na conta, e as regras " +
+        "impedem o jogador de apagar o próprio ban (só você desbane, na aba Owner). " +
+        "É proteção no cliente + regras: forte contra mod comum, " +
+        "mas nenhum jogo no navegador é 100% à prova de tudo.");
+      box.className = "fb2-note";
+      card.appendChild(box);
+      var copyRules = btn("📋 Copiar regras do Firestore",
+        "linear-gradient(180deg,#d97706,#92400e)", function () {
+          copyText(FIRESTORE_RULES,
+            "Regras copiadas! Cola em Firestore > Regras > Publicar 📋");
+        });
+      card.appendChild(copyRules);
+    }
+
+    /* ---------------- tela da Versão 2.0 (uma vez) ---------------- */
+    var splashShown = false;
+    function maybeSplash() {
+      if (splashShown || panelOpen) return;
+      try {
+        if (localStorage.getItem(SPLASH_KEY) === "1") { splashShown = true; return; }
+        if (/[?#&]sala=[A-Za-z0-9]+/i.test(
+            String(window.location.search || "") +
+            String(window.location.hash || ""))) return;
+      } catch (e) {}
+      var g = window.__ilhaGame;
+      if (!g || g.phase !== "lobby" || !document.querySelector(".lobby-scroll"))
+        return;
+      splashShown = true;
+      var splash = el("div",
+        "position:fixed;inset:0;z-index:1200;display:flex;align-items:center;" +
+        "justify-content:center;padding:16px;box-sizing:border-box;color:#fff;" +
+        "font-family:system-ui,sans-serif;text-align:center;" +
+        "background:radial-gradient(130% 95% at 50% 0%,#0e7490 0%,#581c87 48%,#0b1026 100%)");
+      splash.setAttribute("role", "dialog");
+      splash.setAttribute("aria-label", "Versão 2.0 oficial com contas online");
+      var card = el("div", "width:min(460px,100%)");
+      card.className = "fb2-pop";
+      card.appendChild(el("div", "font-size:54px;line-height:1", "☁️"));
+      card.appendChild(el("div",
+        "font:italic 900 clamp(32px,9vw,46px)/1.02 system-ui,sans-serif;margin-top:8px;" +
+        "text-shadow:0 4px 0 rgba(0,0,0,.45)", "VERSÃO 2.0 OFICIAL"));
+      card.appendChild(el("div",
+        "font:900 15px system-ui,sans-serif;color:#a5f3fc;margin-top:6px;" +
+        "letter-spacing:.05em", "CONTAS ONLINE · AMIGOS · RANKING"));
+      var list = el("div",
+        "margin:18px auto 4px;max-width:400px;text-align:left;background:rgba(0,0,0,.4);" +
+        "border:2px solid rgba(255,255,255,.25);border-radius:20px;padding:14px 18px;" +
+        "font:700 14.5px/1.65 system-ui,sans-serif");
+      list.innerHTML =
+        "☁️ <b>Conta grátis</b> — progresso salvo na nuvem<br>" +
+        "👥 <b>Amizades</b> por nome ou código, com online/offline<br>" +
+        "🎮 Convida amigo direto pra sua sala<br>" +
+        "🏆 <b>Ranking online</b> de nível e vitórias<br>" +
+        "👑 Painel do Mega Owner controlando as contas<br>" +
+        "🛡️ Anti-hacker/anti-mod: trapaça = ban de 1 dia, depois permanente";
+      card.appendChild(list);
+      function closeSplash(openAccount) {
+        try { localStorage.setItem(SPLASH_KEY, "1"); } catch (e) {}
+        splash.remove();
+        if (openAccount) openPanel("conta");
+      }
+      var enter = btn("☁️ CRIAR MINHA CONTA",
+        "linear-gradient(180deg,#0891b2,#2563eb)",
+        function () { closeSplash(true); });
+      enter.style.minHeight = "60px";
+      enter.style.fontSize = "18px";
+      enter.style.fontStyle = "italic";
+      card.appendChild(enter);
+      var guest = btn("Jogar como convidado ▶", "",
+        function () { closeSplash(false); }, "fb2-ghost");
+      guest.style.width = "100%"; guest.style.marginTop = "10px";
+      card.appendChild(guest);
+      splash.appendChild(card);
+      ["pointerdown", "pointermove", "touchstart", "touchmove"].forEach(function (type) {
+        splash.addEventListener(type, function (e) { e.stopPropagation(); });
+      });
+      document.body.appendChild(splash);
+    }
+
+    /* ---------------- loops ---------------- */
+    setInterval(function () {
+      ensureButton();
+      maybeSplash();
+    }, 800);
+    /* anti-hacker/anti-mod: save, valores e partida */
+    setInterval(function () {
+      if (banActive()) { showBanScreen(); return; }
+      checkProgress();
+    }, 4000);
+    setInterval(checkMatch, 500);
+    /* sincroniza o progresso local pra nuvem quando ele muda */
+    setInterval(function () {
+      if (user && myDoc && status !== "conectando")
+        pushLocalToCloud().catch(function () {});
+    }, 4000);
+    /* presença + código da sala pros amigos verem */
+    setInterval(function () {
+      if (!user || !myDoc) return;
+      var code = currentRoomCode();
+      if (code !== roomCodeSent) presence(true);
+    }, 3000);
+    setInterval(function () {
+      if (user && myDoc) presence(true);
+    }, 45000);
+    document.addEventListener("visibilitychange", function () {
+      if (!user) return;
+      if (document.visibilityState === "hidden") {
+        pushLocalToCloud().catch(function () {});
+        presence(false);
+      } else {
+        presence(true);
+      }
+    });
+    window.addEventListener("pagehide", function () {
+      if (user) presence(false);
+    });
+    window.addEventListener("online", function () {
+      if (!FB && panelOpen) loadSdk().catch(function () {});
+      if (user && status === "erro") { setupUid = ""; setupCloud().catch(function () {}); }
+    });
+
+    ensureButton();
+    /* quem já logou antes: reconecta sozinho em segundo plano.
+       Sem internet, nada quebra — o convidado joga normal. */
+    try {
+      if (localStorage.getItem(SESSION_KEY))
+        setTimeout(function () { loadSdk().catch(function () {}); }, 2500);
+    } catch (e) {}
+
+    window.__ilhaCloud = {
+      version: VERSION,
+      open: openPanel,
+      close: closePanel,
+      state: function () {
+        return {
+          status: status, loggedIn: !!user,
+          name: myDoc ? myDoc.name : null,
+          friendCode: myDoc ? myDoc.friendCode : null,
+          megaOwner: isMegaCloud(),
+          banStrikes: ban.strikes, banned: banActive(),
+          friends: friendships.length,
+          requests: requestsIn.length, invites: invitesIn.length
+        };
+      },
+      _merge: mergeProgress,
+      _levelInfo: levelInfo,
+      _rules: FIRESTORE_RULES
+    };
+  })();
 </script>
 </body>
 </html>
