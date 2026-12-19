@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  ILHA DO CAOS 3D — CÉU DE FOGO · VERSÃO 3.0 OFICIAL 🏝️🔥☁️
+  ILHA DO CAOS 3D — CÉU DE FOGO · VERSÃO 3.1 (movimento natural) 🏝️🔥☁️
   Versão 3.0 (update grande, 19/12/2026): TODOS os personagens
   refeitos (rosto, cabelo, traje de super-herói em camadas, mãos,
   mochila tecnológica, capa/manto e animações suaves com LOD por
@@ -6758,6 +6758,7 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
     breathe(parts, t + bot.walkPhase, 0.014);
   };
 
+  window.__ilhaDanceOn = function () { return !!(dance.style && dance.until > performance.now()); };
   function dancePose(g, p) {
     var t = g.time;
     var elapsed = (performance.now() - dance.started) / 1000;
@@ -26978,6 +26979,99 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
         capeTick(parts, g.time, bot.ally ? 0.5 : 0.75);
       } catch (e) {}
     };
+
+  /* ===== CAMADA DE MOVIMENTO NATURAL (v3.1) =====
+     Soma deltas suaves por cima da animação base: torção de tronco com
+     braços/cabeça acompanhando, balanço de braços, inclinação nas curvas
+     e na corrida, bob de quadril correto, pés pra fora, e vida parado. */
+  function clamp(v,a,b){return v<a?a:v>b?b:v}
+  function partsOf(m){return m&&m.userData?m.userData.human25:null}
+  function plPre(S) {
+    for (var k in S.w) {
+      var r = S.w[k];
+      if (r.o[r.k] === r.v) r.o[r.k] = r.v - r.d; // só desfaz se ninguém sobrescreveu
+    }
+    S.w = {};
+  }
+  function plAdd(S, key, o, k, d) {
+    var before = o[k];
+    o[k] = before + d;
+    S.w[key] = { o: o, k: k, d: d, v: o[k] };
+  }
+  function plApply(g, parts, dt, bot, sprint) {
+    var S = parts.__pl || (parts.__pl = { w: {}, amp: 0, yaw: null, t: Math.random() * 50, yr: 0 });
+    var d = Math.min(dt || 0.016, 0.05), t = g.time;
+    var lL = parts.legL.rotation.x, lR = parts.legR.rotation.x;
+    var ampT = clamp((Math.abs(lL) + Math.abs(lR)) / 1.1, 0, 1);
+    S.amp += (ampT - S.amp) * Math.min(1, d * 10);
+    var amp = S.amp, idle = 1 - clamp(amp * 3, 0, 1);
+    var sw = clamp((lL - lR) / 1.3, -1, 1); // >0: perna L atrás
+    var yaw = parts.group.rotation.y;
+    if (S.yaw != null) {
+      var dy = Math.atan2(Math.sin(yaw - S.yaw), Math.cos(yaw - S.yaw));
+      S.yr += (clamp(dy / Math.max(d, 0.001), -6, 6) - S.yr) * Math.min(1, d * 8);
+    }
+    S.yaw = yaw;
+    var run = sprint ? 1.25 : 1;
+    var th = sw * 0.15 * amp * (bot ? 0.65 : 1) * run;       // torção do tronco
+    var s = Math.sin(th);
+    var lean = amp * (0.05 + (sprint ? 0.09 : 0.02));
+    var bank = clamp(-S.yr * 0.022, -0.1, 0.1) * amp;
+    var wsh = Math.sin(t * 0.55 + S.t) * idle;             // transferência de peso
+    var br = Math.sin(t * 1.9 + S.t) * 0.012 * idle;
+    parts.torso.rotation.y = th; S.w["ty"] = { o: parts.torso.rotation, k: "y", d: 0, v: th }; // dono do giro do tronco
+    plAdd(S, "tx", parts.torso.rotation, "x", lean);
+    plAdd(S, "tz", parts.torso.rotation, "z", bank + wsh * 0.03);
+    plAdd(S, "tpx", parts.torso.position, "x", wsh * 0.014);
+    plAdd(S, "tpy", parts.torso.position, "y", Math.cos(Math.asin(sw) * 2) * -0.014 * amp);
+    // ombros acompanham a torção do tronco
+    plAdd(S, "alz", parts.armL.position, "z", 0.315 * s);
+    plAdd(S, "arz", parts.armR.position, "z", -0.315 * s);
+    plAdd(S, "aly", parts.armL.rotation, "y", th * 0.8);
+    plAdd(S, "ary", parts.armR.rotation, "y", th * 0.8);
+    // cabeça estabiliza (contra-gira) e acompanha a inclinação
+    plAdd(S, "hy", parts.head.rotation, "y", -th * 0.75);
+    plAdd(S, "hx", parts.head.rotation, "x", -lean * 0.6);
+    plAdd(S, "hz", parts.head.rotation, "z", -(bank + wsh * 0.03) * 0.7);
+    // balanço de braços (livres: forte; segurando arma: leve)
+    var aL = parts.armL.rotation.x, aR = parts.armR.rotation.x;
+    var kL = aL > -0.7 ? 0.62 : 0.07, kR = aR > -0.7 ? 0.62 : 0.05;
+    plAdd(S, "alx", parts.armL.rotation, "x", -sw * kL * amp * run);
+    plAdd(S, "arx", parts.armR.rotation, "x", sw * kR * amp * run);
+    if (aL > -0.7) plAdd(S, "fl", parts.foreL.rotation, "x", -0.22 * amp - Math.max(0, -sw) * 0.5 * amp);
+    if (aR > -0.7) plAdd(S, "fr", parts.foreR.rotation, "x", -0.22 * amp - Math.max(0, sw) * 0.5 * amp);
+    // respiração/ombros parado e leve abertura dos braços
+    plAdd(S, "alz2", parts.armL.rotation, "z", br * 2 + amp * 0.03);
+    plAdd(S, "arz2", parts.armR.rotation, "z", -br * 2 - amp * 0.03);
+    // pés levemente pra fora + joelho relaxado parado
+    plAdd(S, "lly", parts.legL.rotation, "y", -0.07 - 0.03 * amp);
+    plAdd(S, "lry", parts.legR.rotation, "y", 0.07 + 0.03 * amp);
+    plAdd(S, "llz", parts.legL.rotation, "z", -0.03 * amp - wsh * 0.02);
+    plAdd(S, "lrz", parts.legR.rotation, "z", 0.03 * amp - wsh * 0.02);
+    plAdd(S, "skl", parts.shinL.rotation, "x", idle * (0.05 + Math.max(0, wsh) * 0.07));
+    plAdd(S, "skr", parts.shinR.rotation, "x", idle * (0.05 + Math.max(0, -wsh) * 0.07));
+    // quadril: corpo mais alto no apoio, mais baixo com as pernas abertas
+    plAdd(S, "gy", parts.group.position, "y", (bot ? -0.06 * Math.abs(sw) + 0.02 : -0.035 * Math.abs(sw) + 0.012) * amp);
+  }
+  function plBusy() { return window.__ilhaDanceOn ? window.__ilhaDanceOn() : false; }
+  var __animPlayerBase = window.__ilhaAnimPlayer;
+  window.__ilhaAnimPlayer = function (g, dt, speed, sprint) {
+    var p = g.playerMesh;
+    if (!p || !p.legL || !p.torso || !p.head) return __animPlayerBase(g, dt, speed, sprint);
+    var S = p.__pl; if (S) plPre(S);
+    __animPlayerBase(g, dt, speed, sprint);
+    if (plBusy() || g.pos.y > g.supportHeight(g.pos.x, g.pos.z, g.pos.y) + 0.35) { if (p.__pl) p.__pl.w = {}; return; }
+    try { plApply(g, p, dt, false, !!sprint && speed > 0.4); } catch (e) {}
+  };
+  var __animBotBase = window.__ilhaAnimBot;
+  window.__ilhaAnimBot = function (g, bot, dt) {
+    var p = partsOf(bot.mesh);
+    var S = p && p.__pl; if (S) plPre(S);
+    __animBotBase(g, bot, dt);
+    if (!p || !p.legL || !bot.mesh.visible || bot.__detailShown === false || bot.hopT > 0) { if (S) S.w = {}; return; }
+    try { plApply(g, p, dt, true, false); } catch (e) {}
+  };
+
 
     /* ================= MAPA REFEITO ================= */
     var H = null;
