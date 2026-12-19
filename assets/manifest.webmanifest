@@ -1,0 +1,25 @@
+{
+  "name": "Ilha do Caos 3D — Céu de Fogo",
+  "short_name": "Ilha do Caos",
+  "description": "Battle royale grátis: conta online, amigos, ranking, Evento de Natal e multiplayer com código.",
+  "lang": "pt-BR",
+  "start_url": "../",
+  "scope": "../",
+  "id": "../",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#160a2e",
+  "theme_color": "#7c3aed",
+  "categories": [
+    "games",
+    "entertainment"
+  ],
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
