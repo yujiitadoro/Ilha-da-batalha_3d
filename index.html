@@ -5415,6 +5415,83 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
     return wrap;
   }
 
+  /* ---------- conta online nas configurações (sair / entrar) ---------- */
+  function accountSection() {
+    var wrap = el("div", "");
+    wrap.appendChild(sectionTitle("☁️ Conta"));
+    var cloud = window.__ilhaCloud;
+    var st = null;
+    try { st = cloud && cloud.state ? cloud.state() : null; } catch (e) {}
+    var box = el(
+      "div",
+      "border-radius:16px;padding:12px;border:2px solid rgba(103,232,249,.4);" +
+        "background:rgba(8,145,178,.14)"
+    );
+    if (st && (st.loggedIn || st.hasSession)) {
+      var who = st.name || st.displayName || "";
+      box.appendChild(el(
+        "div",
+        "font:900 15px system-ui,sans-serif;color:#f1f5f9;overflow-wrap:anywhere",
+        st.loggedIn
+          ? "🟢 Logado" + (who ? " como " + who : " na sua conta")
+          : "⏳ Sua conta está conectando sozinha…"
+      ));
+      if (st.email)
+        box.appendChild(el(
+          "div",
+          "font:700 13px system-ui,sans-serif;color:#a5f3fc;margin-top:2px;overflow-wrap:anywhere",
+          st.email
+        ));
+      box.appendChild(el(
+        "div",
+        "font:600 12px system-ui,sans-serif;color:#cbd5e1;margin-top:6px;line-height:1.4",
+        "O jogo entra direto na conta pra salvar seu progresso na nuvem. " +
+          "Pra trocar de conta ou jogar como convidado, sai aqui embaixo."
+      ));
+      var out = el(
+        "button",
+        "width:100%;min-height:58px;margin-top:11px;border-radius:16px;border:none;" +
+          "background:linear-gradient(180deg,#ef4444,#991b1b);color:#fff;" +
+          "font:900 17px system-ui,sans-serif;cursor:pointer;" +
+          "box-shadow:0 10px 24px rgba(239,68,68,.4)",
+        "🚪 SAIR DA CONTA"
+      );
+      out.type = "button";
+      out.setAttribute("aria-label", "Sair da conta e continuar como convidado");
+      out.addEventListener("click", function () {
+        if (cloud && cloud.confirmSignOut)
+          cloud.confirmSignOut(function () { if (overlay) buildPanel(); });
+      });
+      box.appendChild(out);
+    } else {
+      box.appendChild(el(
+        "div",
+        "font:900 15px system-ui,sans-serif;color:#f1f5f9",
+        "🎮 Você está jogando como convidado"
+      ));
+      box.appendChild(el(
+        "div",
+        "font:600 12px system-ui,sans-serif;color:#cbd5e1;margin-top:4px;line-height:1.4",
+        "Sem conta, o progresso fica só neste aparelho. Com a conta, ele te segue em qualquer celular."
+      ));
+      var enter = el(
+        "button",
+        "width:100%;min-height:54px;margin-top:11px;border-radius:16px;border:none;" +
+          "background:linear-gradient(180deg,#0891b2,#2563eb);color:#fff;" +
+          "font:900 15px system-ui,sans-serif;cursor:pointer",
+        "☁️ ENTRAR / CRIAR CONTA"
+      );
+      enter.type = "button";
+      enter.addEventListener("click", function () {
+        closeSettings();
+        if (cloud && cloud.open) cloud.open("conta");
+      });
+      box.appendChild(enter);
+    }
+    wrap.appendChild(box);
+    return wrap;
+  }
+
   function buildPanel() {
     if (!overlay) return;
     overlay.innerHTML = "";
@@ -5449,6 +5526,8 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
     head.appendChild(title);
     head.appendChild(closeBtn);
     card.appendChild(head);
+
+    card.appendChild(accountSection());
 
     card.appendChild(sectionTitle("🎯 Controles"));
     card.appendChild(
@@ -19994,6 +20073,7 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
     var lastSyncAt = 0;
     var pendingName = "";
     var setupUid = "";
+    var setupRetryTimer = null, setupRetryCount = 0;
     var unsubs = [];
     var friendDocUnsubs = {};
     var friendDocs = {};        /* uid -> doc do amigo */
@@ -20047,7 +20127,13 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
       catch (e) { return false; }
     }
     function isMegaCloud() { return !!(myDoc && myDoc.megaOwner); }
-    function num(v) { v = Math.floor(Number(v) || 0); return v > 0 ? v : 0; }
+    function num(v) {
+      v = Number(v);
+      if (v === Infinity) return 999999999;
+      v = Math.floor(v || 0);
+      return v > 0 ? v : 0;
+    }
+    function clampNum(v, cap) { return Math.min(num(v), cap); }
     function uniq(arr) {
       var out = [];
       (Array.isArray(arr) ? arr : []).forEach(function (x) {
@@ -20220,14 +20306,59 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
       lastSyncAt = Date.now();
       try { localStorage.setItem(SYNC_KEY, JSON.stringify(lastSync)); } catch (e) {}
     }
-    function cloudFields(prog) {
+    /* Limita o progresso aos tetos das regras do Firestore antes de
+       enviar: coins <= 2.000.000, xp <= 30.000.000, level <= 999,
+       wins <= matches, kills <= matches*49+49. Sem isso, o Mega Owner
+       local (moedas infinitas) tinha a criação do perfil recusada e a
+       coleção users nunca aparecia. O progresso LOCAL não muda — só o
+       que sobe pra nuvem é limitado. Nunca envia Infinity/NaN/undefined.
+       Skins exclusivas só sobem se a conta já for Mega Owner na nuvem
+       (megaOwner=true no documento); antes disso as regras recusam o
+       documento inteiro. Elas continuam no aparelho e sobem sozinhas
+       depois que o dono libera o megaOwner no console. */
+    function clampProgress(prog, allowMegaSkins) {
+      prog = prog || {};
+      var wins = clampNum(prog.wins, 100000);
+      var kills = clampNum(prog.kills, 4900000);
+      var matches = clampNum(prog.matches, 100000);
+      matches = Math.max(matches, wins,
+        kills > 49 ? Math.ceil((kills - 49) / 49) : 0);
+      wins = Math.min(wins, matches);
+      kills = Math.min(kills, matches * 49 + 49);
+      var xp = clampNum(prog.xp, 30000000);
+      var megaIds = MEGA_SKINS.map(function (m) { return m[0]; });
+      var skins = uniq(prog.skins).filter(function (id) {
+        return allowMegaSkins || megaIds.indexOf(id) < 0;
+      }).slice(0, 500);
+      if (skins.indexOf("soldado") < 0) skins.unshift("soldado");
+      var name = cleanName(prog.name) || "Jogador";
       return {
-        name: prog.name, nameLower: prog.name.toLowerCase(),
-        level: levelInfo(prog.xp).level, xp: prog.xp, coins: prog.coins,
-        skins: prog.skins, equipped: prog.equipped, emotes: prog.emotes,
-        xp2: prog.xp2, codes: prog.codes, found: prog.found,
-        exoticNext: prog.exoticNext, wins: prog.wins, kills: prog.kills,
-        matches: prog.matches, best: prog.best, rankPoints: prog.rankPoints,
+        name: name,
+        coins: clampNum(prog.coins, 2000000),
+        xp: xp,
+        level: Math.min(levelInfo(xp).level, 999),
+        skins: skins,
+        equipped: (typeof prog.equipped === "string" && prog.equipped)
+          ? prog.equipped.slice(0, 64) : "soldado",
+        emotes: uniq(prog.emotes).slice(0, 500),
+        xp2: !!prog.xp2,
+        codes: uniq(prog.codes).slice(0, 500),
+        found: uniq(prog.found).slice(0, 500),
+        exoticNext: !!prog.exoticNext,
+        wins: wins, kills: kills, matches: matches,
+        best: clampNum(prog.best, 999),
+        rankPoints: clampNum(prog.rankPoints, 10000000)
+      };
+    }
+    function cloudFields(prog) {
+      var c = clampProgress(prog, isMegaCloud());
+      return {
+        name: c.name, nameLower: c.name.toLowerCase(),
+        level: c.level, xp: c.xp, coins: c.coins,
+        skins: c.skins, equipped: c.equipped, emotes: c.emotes,
+        xp2: c.xp2, codes: c.codes, found: c.found,
+        exoticNext: c.exoticNext, wins: c.wins, kills: c.kills,
+        matches: c.matches, best: c.best, rankPoints: c.rankPoints,
         updatedAt: FB.fs.serverTimestamp()
       };
     }
@@ -20291,7 +20422,8 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
     function firestoreErrorText(err) {
       var code = (err && err.code) || "";
       if (code === "permission-denied")
-        return "O Firestore recusou 😕 O dono precisa criar o banco Firestore e colar as regras de segurança no console (passo a passo e regras prontas no botão de configuração aqui embaixo).";
+        return "O Firebase recusou salvar seu perfil 😕 Seu progresso continua salvo neste aparelho. " +
+          "Se você é o dono do jogo, confere no console do Firebase se as regras do Firestore foram publicadas (passo a passo no botão de configuração aqui embaixo) e toca em Tentar de novo.";
       if (code === "unavailable" || code === "failed-precondition")
         return "A nuvem não respondeu agora 😕 Pode ser internet ou o banco Firestore ainda não criado no console. Seu progresso local tá salvo no aparelho.";
       return "A nuvem deu um problema 😕 (" + (code || "erro") + ") Seu progresso local tá salvo no aparelho.";
@@ -20314,6 +20446,8 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
       teardownListeners();
       if (!user) {
         myDoc = null; setupUid = ""; megaClaimError = false;
+        setupRetryCount = 0;
+        if (setupRetryTimer) { clearTimeout(setupRetryTimer); setupRetryTimer = null; }
         status = "convidado"; syncError = "";
         try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
         paintButton(); renderPanel();
@@ -20351,6 +20485,28 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
       }
       return attempt(0);
     }
+    function scheduleSetupRetry() {
+      if (setupRetryTimer || !user) return;
+      var delays = [2000, 5000, 10000, 20000, 40000];
+      if (setupRetryCount >= delays.length) return;
+      var uid = user.uid;
+      setupRetryTimer = setTimeout(function () {
+        setupRetryTimer = null;
+        if (!user || user.uid !== uid || status === "online") return;
+        setupRetryCount++;
+        setupUid = ""; /* libera o guard pra tentativa rodar de verdade */
+        setupCloud().catch(function () {});
+      }, delays[setupRetryCount]);
+    }
+    function retrySync() {
+      setupRetryCount = 0;
+      if (setupRetryTimer) { clearTimeout(setupRetryTimer); setupRetryTimer = null; }
+      setupUid = "";
+      status = "conectando"; syncError = "";
+      paintButton(); renderPanel();
+      loadSdk().then(function () { return setupCloud(); })
+        .catch(function () {});
+    }
     function setupCloud() {
       if (!user || setupUid === user.uid) return Promise.resolve();
       setupUid = user.uid;
@@ -20379,9 +20535,10 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
           fields.createdAt = fs.serverTimestamp();
           return fs.setDoc(ref, fields).then(function () {
             myDoc = Object.assign({}, fields, { friendCode: "" });
-            return ensureFriendCode(local);
+            return ensureFriendCode(local).catch(function () { return ""; });
           }).then(function () {
             saveLastSync(local);
+            setupRetryCount = 0;
             status = "online"; syncError = "";
             toast("☁️ Conta criada e progresso migrado pra nuvem! " +
               "Agora suas moedas, skins e nível te seguem em qualquer aparelho 🎮", "#4ade80");
@@ -20399,9 +20556,10 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
         fields2.roomCode = currentRoomCode();
         fields2.lastSeen = fs.serverTimestamp();
         return fs.updateDoc(ref, fields2).then(function () {
-          return ensureFriendCode(merged);
+          return ensureFriendCode(merged).catch(function () { return ""; });
         }).then(function () {
           saveLastSync(merged);
+          setupRetryCount = 0;
           status = "online"; syncError = "";
           toast("☁️ Bem-vindo de volta, " + merged.name + "! " +
             "Progresso sincronizado: ⭐ Nv " + levelInfo(merged.xp).level +
@@ -20414,6 +20572,7 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
         syncError = firestoreErrorText(err);
         helpOpen = true;
         paintButton(); renderPanel();
+        scheduleSetupRetry();
         throw err;
       });
     }
@@ -20436,9 +20595,9 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
       var prog = localProgress();
       if (progressHash(prog) === lastWrittenHash) return Promise.resolve();
       var fields = cloudFields(prog);
-      saveLastSync(prog);
       return FB.fs.updateDoc(FB.fs.doc(db, "users", user.uid), fields)
         .then(function () {
+          saveLastSync(prog);
           if (status !== "online") { status = "online"; syncError = ""; }
           paintButton();
         })
@@ -20644,15 +20803,105 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
       });
     }
     function doSignOut() {
-      if (!FB || !auth) return;
-      presence(false);
-      pushLocalToCloud().catch(function () {}).then(function () {
-        return FB.auth.signOut(auth);
+      /* funciona mesmo se o SDK ainda não carregou (login automático
+         pendente): carrega, desloga de verdade e volta pra convidado,
+         sem apagar o progresso local deste aparelho. */
+      var ready = (FB && auth) ? Promise.resolve() : loadSdk();
+      return ready.then(function () {
+        if (!auth || !auth.currentUser) {
+          try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
+          user = null; myDoc = null; status = "convidado";
+          paintButton(); renderPanel();
+          return null;
+        }
+        presence(false);
+        return pushLocalToCloud().catch(function () {}).then(function () {
+          return FB.auth.signOut(auth);
+        });
       }).then(function () {
+        try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
         toast("👋 Você saiu da conta. O progresso continua salvo " +
           "neste aparelho como convidado — e na nuvem, te esperando ☁️", "#facc15");
+        paintButton(); renderPanel();
+      }).catch(function (err) {
+        statusMsg = "Não consegui sair da conta agora 😕 Confere a internet e tenta de novo.";
+        toast("⚠️ Não consegui sair da conta agora. Confere a internet e tenta de novo.", "#f87171");
         renderPanel();
-      }).catch(function () { renderPanel(); });
+        throw err;
+      });
+    }
+    var confirmEl = null;
+    function confirmSignOut(onDone) {
+      if (confirmEl) return;
+      var who = (myDoc && myDoc.name) || (user && user.displayName) || "";
+      var email = (user && user.email) || "";
+      var overlay2 = el("div",
+        "position:fixed;inset:0;z-index:200;display:flex;align-items:center;" +
+        "justify-content:center;padding:16px;padding-bottom:max(16px," +
+        "env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));" +
+        "box-sizing:border-box;background:rgba(6,4,24,.78);" +
+        "font-family:system-ui,sans-serif");
+      overlay2.setAttribute("role", "alertdialog");
+      overlay2.setAttribute("aria-label", "Confirmar sair da conta");
+      var card = el("div",
+        "width:min(400px,94vw);border-radius:22px;padding:18px;box-sizing:border-box;" +
+        "background:linear-gradient(180deg,#1e1b4b,#12082e);color:#fff;" +
+        "border:2px solid rgba(248,113,113,.6);box-shadow:0 18px 50px rgba(0,0,0,.65)");
+      card.appendChild(el("div",
+        "font:italic 900 21px system-ui,sans-serif;line-height:1.15",
+        "🚪 Sair da conta?"));
+      card.appendChild(el("div",
+        "font:700 13.5px/1.5 system-ui,sans-serif;color:#e0e7ff;margin-top:8px;overflow-wrap:anywhere",
+        (who || email
+          ? "Você está logado" + (who ? " como <b>" + esc(who) + "</b>" : "") +
+            (email ? " (" + esc(email) + ")" : "") + ".<br>"
+          : "") +
+        "Saindo, você continua jogando como <b>convidado</b> neste aparelho — " +
+        "seu progresso <b>não é apagado</b>: fica salvo aqui e na nuvem. " +
+        "Pra voltar, é só entrar de novo com seu e-mail e senha."));
+      var yes = el("button",
+        "width:100%;min-height:56px;margin-top:14px;border:none;border-radius:15px;" +
+        "background:linear-gradient(180deg,#ef4444,#991b1b);color:#fff;" +
+        "font:900 16px system-ui,sans-serif;cursor:pointer",
+        "Sim, sair da conta");
+      yes.type = "button";
+      var no = el("button",
+        "width:100%;min-height:52px;margin-top:9px;border-radius:15px;cursor:pointer;" +
+        "background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.3);" +
+        "color:#e2e8f0;font:900 15px system-ui,sans-serif",
+        "Cancelar — continuar logado");
+      no.type = "button";
+      function close() {
+        document.removeEventListener("keydown", onKey);
+        if (confirmEl) { confirmEl.remove(); confirmEl = null; }
+      }
+      function onKey(e) { if (e.key === "Escape") close(); }
+      no.addEventListener("click", close);
+      yes.addEventListener("click", function () {
+        yes.disabled = true; no.disabled = true;
+        yes.textContent = "⏳ Saindo…";
+        doSignOut().then(function () {
+          close();
+          if (onDone) { try { onDone(); } catch (e) {} }
+        }).catch(function () {
+          yes.disabled = false; no.disabled = false;
+          yes.textContent = "Tentar sair de novo";
+        });
+      });
+      card.appendChild(yes);
+      card.appendChild(no);
+      overlay2.appendChild(card);
+      ["pointerdown", "pointermove", "pointerup", "touchstart", "touchmove"]
+        .forEach(function (type) {
+          overlay2.addEventListener(type, function (e) { e.stopPropagation(); });
+        });
+      overlay2.addEventListener("click", function (e) {
+        if (e.target === overlay2) close();
+      });
+      document.addEventListener("keydown", onKey);
+      document.body.appendChild(overlay2);
+      confirmEl = overlay2;
+      no.focus();
     }
     function doSaveName() {
       var name = cleanName(formValue("fb2-myname"));
@@ -20827,7 +21076,7 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
         });
     }
     function loadOwnerList() {
-      if (!user || ownerLoading) return;
+      if (!user || !isMegaCloud() || ownerLoading) return;
       ownerLoading = true; ownerMsg = ""; renderPanel();
       var fs = FB.fs;
       fs.getDocs(fs.query(fs.collection(db, "users"),
@@ -20843,6 +21092,7 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
         });
     }
     function ownerUpdate(target, fields, okMsg) {
+      if (!isMegaCloud()) return;
       FB.fs.updateDoc(FB.fs.doc(db, "users", target.uid), fields)
         .then(function () {
           toast(okMsg, "#fde047");
@@ -20984,7 +21234,7 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
       card.appendChild(info);
       var out = btn(user ? "🚪 Sair da conta" : "Entendi",
         "linear-gradient(180deg,#475569,#1e293b)", function () {
-          if (user) doSignOut();
+          if (user) doSignOut().catch(function () {});
           else toast("🚫 Ban ativo: volta quando o tempo acabar.", "#f87171");
         });
       out.style.minHeight = "56px";
@@ -21485,6 +21735,23 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
           .className = "fb2-note";
         return;
       }
+      if (syncError || status === "erro") {
+        body.appendChild(el("div",
+          "background:rgba(239,68,68,.16);border:2px solid rgba(248,113,113,.65);" +
+          "color:#fecaca",
+          "⚠️ <b>Seu perfil ainda não salvou na nuvem.</b><br>" +
+          esc(syncError || "A sincronização falhou agora.") +
+          "<br>O jogo tenta de novo sozinho em alguns segundos."))
+          .className = "fb2-note";
+        body.appendChild(btn("🔄 TENTAR SINCRONIZAR DE NOVO",
+          "linear-gradient(180deg,#0891b2,#155e75)", retrySync));
+      } else if (status === "conectando") {
+        body.appendChild(el("div",
+          "background:rgba(250,204,21,.12);border:2px solid rgba(250,204,21,.5);" +
+          "color:#fef3c7",
+          "⏳ Salvando seu perfil na nuvem… espera uns segundinhos."))
+          .className = "fb2-note";
+      }
       var d = myDoc || {};
       var li = levelInfo(prog.xp);
       var pct = Math.min(100, Math.round(li.into / li.need * 100));
@@ -21507,6 +21774,14 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
         "%;background:linear-gradient(90deg,#facc15,#fb923c)'></div>"));
       top.appendChild(mid);
       body.appendChild(top);
+      var signOutBtn = btn("🚪 SAIR DA CONTA",
+        "linear-gradient(180deg,#ef4444,#991b1b)",
+        function () { confirmSignOut(); });
+      signOutBtn.style.minHeight = "58px";
+      signOutBtn.style.fontSize = "17px";
+      signOutBtn.setAttribute("aria-label",
+        "Sair da conta e continuar como convidado");
+      body.appendChild(signOutBtn);
       body.appendChild(el("div",
         "display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:10px",
         [["🪙", fmtCoins(prog.coins), "moedas"], ["👕", prog.skins.length, "skins"],
@@ -21550,8 +21825,6 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
           " infração(ões) registrada(s) (" + esc(ban.reason) + "). " +
           "Na próxima detecção o ban é <b>permanente</b>. Joga limpo!"))
           .className = "fb2-note";
-      body.appendChild(btn("🚪 SAIR DA CONTA",
-        "linear-gradient(180deg,#475569,#1e293b)", doSignOut));
       body.appendChild(el("div",
         "background:rgba(74,222,128,.1);border:2px solid rgba(74,222,128,.4);" +
         "color:#bbf7d0",
@@ -22229,9 +22502,17 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
       version: VERSION,
       open: openPanel,
       close: closePanel,
+      signOut: doSignOut,
+      confirmSignOut: confirmSignOut,
       state: function () {
         return {
           status: status, loggedIn: !!user,
+          email: user ? (user.email || null) : null,
+          displayName: user ? (user.displayName || null) : null,
+          hasSession: (function () {
+            try { return !!localStorage.getItem(SESSION_KEY); }
+            catch (e) { return false; }
+          })(),
           name: myDoc ? myDoc.name : null,
           friendCode: myDoc ? myDoc.friendCode : null,
           megaOwner: isMegaCloud(),
@@ -22241,6 +22522,7 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
         };
       },
       _merge: mergeProgress,
+      _clamp: clampProgress,
       _levelInfo: levelInfo,
       _rules: FIRESTORE_RULES
     };
