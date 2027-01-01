@@ -28084,11 +28084,10 @@ function fpsLoop(now){
     fpsNow=Math.round(frames*1000/(now-lastCheck));frames=0;lastCheck=now;
     var r=renderer();
     if(r&&r.setPixelRatio){
-      if(scale===null){var cur=1;try{cur=r.getPixelRatio?r.getPixelRatio():1}catch(e){}scale=clamp(cur||1,0.75,1.5)}
+      if(scale===null){scale=Math.min(window.devicePixelRatio||1,1.5);try{r.setPixelRatio(scale)}catch(e){}}
       var next=scale;
-      if(fpsNow<27)next=scale-0.10;else if(fpsNow<35)next=scale-0.05;
-      else if(fpsNow>57)next=scale+0.05;
-      next=Math.round(clamp(next,0.75,1.5)*100)/100;
+      if(fpsNow<24)next=1;else if(fpsNow<38)next=1.25;else if(fpsNow>55)next=1.5;
+      next=Math.round(clamp(next,1,1.5)*100)/100;
       if(next!==scale){scale=next;try{r.setPixelRatio(scale)}catch(e){}}
     }
     if(panel.classList.contains("open")){
@@ -28678,6 +28677,13 @@ renderSeals();
    <p>🕹️ Joystick ou WASD/setas pra andar · botão ATIRAR ou Espaço · PULAR · CONSTRUIR mostra fantasma verde/vermelho · Q troca parede/rampa/piso · F coloca · E emote. Coleta madeira 🌲 pedra 🪨 metal 🚗 andando por cima.</p>
   </div>
   <div class="zz-card">
+   <h3>👥 Código de esquadrão</h3>
+   <p id="zz-squad-info">Gera um código de 6 dígitos pra chamar a galera. Se a conexão não fechar, a partida completa com bots — sem travar no lobby.</p>
+   <button class="zz-claim" id="zz-squad-gen" type="button">Gerar código</button>
+   <div style="display:flex;gap:8px;margin-top:8px"><input id="zz-squad-code" inputmode="numeric" maxlength="6" placeholder="Código 123456" aria-label="Código de esquadrão" style="flex:1;min-width:0;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.35);color:#fff;padding:12px;font:800 16px system-ui,sans-serif"><button class="zz-claim" id="zz-squad-join" type="button">Entrar</button></div>
+   <button class="zz-mode zz-m1" id="zz-fusao3d" type="button" style="margin-top:10px">🌐 FUSÃO 3D · etapa 1<small>Um modo por vez: entra na partida 3D principal reaproveitando mapa, conta e skins. O 2D continua como reserva.</small></button>
+  </div>
+  <div class="zz-card">
    <h3>🎒 Seu progresso da fusão (local)</h3>
    <div class="zz-pills" id="zz-stats"></div>
    <div class="zz-list" id="zz-missions" style="margin-top:9px"></div>
@@ -28873,7 +28879,7 @@ function newMatch(mode){
  var st={mode:mode,t:0,over:false,paused:false,kills:0,built:0,galinhas:0,
   jumped:false,gelatina:0,gelatinaDone:false,lootRain:0,feed:[],bullets:[],parts:[],
   builds:[],loot:[],resources:[],bannerT:0,rewarded:false,emoteT:0,boostT:0,
-  buildMode:false,piece:0,fireCd:0,shake:0};
+  buildMode:false,piece:0,fireCd:0,shake:0,dmgTexts:[],hitT:0,hitKill:false,squadCode:(window.__zzSquadCode||null)};
  st.player={x:WORLD/2+rnd(-300,300),y:WORLD/2+rnd(-300,300),vx:0,vy:0,r:18,
   hp:100,sh:50,angle:-Math.PI/2,weapon:mode==="caos"?"lanca":"pistola",
   ammo:mode==="caos"?WEAPONS.lanca.mun:Infinity,jumpT:0,name:"Você",color:"#ffd76e",alive:true,
@@ -28890,7 +28896,7 @@ function newMatch(mode){
   st.bots.push({x:bx,y:by,vx:0,vy:0,r:18,hp:75,sh:50,
    angle:Math.random()*6.28,name:BOT_NAMES[i],color:BOT_COLORS[i%BOT_COLORS.length],
    weapon:mode==="caos"?"lanca":pick(["pistola","espingarda","fuzil","sub"]),
-   alive:true,think:Math.random()*.3,tx:0,ty:0,fireCd:rnd(.5,1.6),strafe:Math.random()<.5?-1:1});
+   alive:true,think:Math.random()*.3,tx:0,ty:0,fireCd:rnd(.5,1.6),strafe:Math.random()<.5?-1:1,reactT:0,aimErr:rnd(-.16,.16),seen:false});
  }
  st.zone={x:WORLD/2,y:WORLD/2,r:ZONE_R[0],phase:0,
   tx:WORLD/2+rnd(-220,220),ty:WORLD/2+rnd(-220,220)};
@@ -28925,6 +28931,13 @@ function damage(st,target,amount,attackerName,isPlayerTarget){
  if(target.sh>0){var absorbed=Math.min(target.sh,rest);target.sh-=absorbed;rest-=absorbed}
  target.hp-=rest;
  burst(st,target.x,target.y,isPlayerTarget?"#f87171":"#fde68a",6);
+ if(amount>0&&!isPlayerTarget&&attackerName==="Você"){
+  var shown=Math.round(amount),found=null;
+  for(var di=0;di<st.dmgTexts.length;di++){var dtxt=st.dmgTexts[di];if(dtxt.target===target&&dtxt.life>.18)found=dtxt}
+  if(found){found.amount+=shown;found.life=.72;found.x=target.x;found.y=target.y-34}
+  else{if(st.dmgTexts.length>=12)st.dmgTexts.shift();st.dmgTexts.push({target:target,x:target.x,y:target.y-34,amount:shown,life:.72})}
+  st.hitT=.16;st.hitKill=target.hp<=0;
+ }
  if(target.hp<=0){
   target.hp=0;target.alive=false;
   burst(st,target.x,target.y,"#ffffff",22);
@@ -29040,6 +29053,8 @@ function updatePlayer(st,dt){
 }
 function updateBots(st,dt){
  var p=st.player;
+ var attackers=st.bots.filter(function(b){return b.alive&&p.alive&&dist(b,p)<460}).sort(function(a,b){return dist(a,p)-dist(b,p)}).slice(0,3);
+ st.bots.forEach(function(b){b.canAttack=attackers.indexOf(b)>=0});
  st.bots.forEach(function(b,idx){
   if(!b.alive)return;
   b.think-=dt;b.fireCd-=dt;
@@ -29065,11 +29080,14 @@ function updateBots(st,dt){
   if(dPlayer<460){
    var px=-(p.y-b.y)/(dPlayer||1),py=(p.x-b.x)/(dPlayer||1);
    b.vx+=px*70*b.strafe;b.vy+=py*70*b.strafe;
-   b.angle=Math.atan2(p.y-b.y,p.x-b.x)+rnd(-.13,.13);
-   if(b.fireCd<=0&&dPlayer<430&&st.t>4){
-    shoot(st,b,false);b.fireCd=WEAPONS[b.weapon].taxa*rnd(2.1,3.1);
+   if(!b.seen){b.seen=true;b.reactT=.45;b.aimErr=rnd(-.16,.16)}
+   b.reactT=Math.max(0,b.reactT-dt);b.aimErr*=Math.pow(.5,dt/1.0);
+   b.angle=Math.atan2(p.y-b.y,p.x-b.x)+b.aimErr;
+   if(b.canAttack&&b.reactT<=0&&b.fireCd<=0&&dPlayer<430&&st.t>4){
+    if(Math.random()>.15)shoot(st,b,false);
+    b.aimErr=rnd(-.13,.13);b.fireCd=WEAPONS[b.weapon].taxa*rnd(2.1,3.1);
    }
-  }else if(b.targetBot&&b.targetBot.alive&&d<430){
+  }else if(b.targetBot&&b.targetBot.alive&&d<430){b.seen=false;
    b.angle=Math.atan2(b.targetBot.y-b.y,b.targetBot.x-b.x)+rnd(-.07,.07);
    if(b.fireCd<=0&&st.t>2.5){shoot(st,b,false);
     b.fireCd=WEAPONS[b.weapon].taxa*rnd(1.6,2.6)}
@@ -29162,6 +29180,8 @@ function update(st,dt){
  updateBots(st,dt);
  updateBullets(st,dt);
  updateZone(st,dt);
+ st.hitT=Math.max(0,st.hitT-dt);
+ for(var dti=st.dmgTexts.length-1;dti>=0;dti--){var dtx=st.dmgTexts[dti];dtx.life-=dt;dtx.y-=34*dt;if(dtx.life<=0)st.dmgTexts.splice(dti,1)}
  for(var i=st.parts.length-1;i>=0;i--){
   var p=st.parts[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt;
   if(p.life<=0)st.parts.splice(i,1);
@@ -29321,6 +29341,12 @@ function draw(st){
   ctx.fillRect(pt.x-3,pt.y-3,6,6);ctx.globalAlpha=1;
  });
  /* zona */
+ st.dmgTexts.forEach(function(dtx){
+  ctx.globalAlpha=clamp(dtx.life*1.8,0,1);
+  ctx.font="900 "+(dtx.amount>=80?24:19)+"px system-ui,sans-serif";ctx.textAlign="center";
+  ctx.fillStyle=dtx.amount>=80?"#f87171":"#fde68a";ctx.shadowColor="#000";ctx.shadowBlur=5;
+  ctx.fillText("-"+dtx.amount,dtx.x,dtx.y);ctx.shadowBlur=0;ctx.globalAlpha=1;
+ });
  ctx.beginPath();
  ctx.rect(camX-40,camY-40,W+80,H+80);
  ctx.arc(st.zone.x,st.zone.y,st.zone.r,0,6.29,true);
@@ -29328,7 +29354,14 @@ function draw(st){
  ctx.strokeStyle="#e879f9";ctx.lineWidth=5;
  ctx.beginPath();ctx.arc(st.zone.x,st.zone.y,st.zone.r,0,6.29);ctx.stroke();
  ctx.restore();
- /* chuva de gelatina */
+ if(st.hitT>0){
+  var hx=W/2,hy=H/2,hs=st.hitKill?18:13;
+  ctx.strokeStyle=st.hitKill?"#f87171":"#fff";ctx.lineWidth=3;ctx.lineCap="round";
+  ctx.beginPath();
+  ctx.moveTo(hx-hs,hy-hs);ctx.lineTo(hx-5,hy-5);ctx.moveTo(hx+hs,hy-hs);ctx.lineTo(hx+5,hy-5);
+  ctx.moveTo(hx-hs,hy+hs);ctx.lineTo(hx-5,hy+5);ctx.moveTo(hx+hs,hy+hs);ctx.lineTo(hx+5,hy+5);
+  ctx.stroke();
+ }
  if(st.gelatina>0){
   ctx.fillStyle="rgba(244,114,182,.75)";
   for(var gi=0;gi<70;gi++){
@@ -29353,6 +29386,8 @@ function draw(st){
   ctx.fillRect(mx+b.x/WORLD*mm-1.5,my+b.y/WORLD*mm-1.5,3,3);
  });
 }
+var rematchTimer=null;
+function clearRematch(){if(rematchTimer){clearInterval(rematchTimer);rematchTimer=null}$("zz-again").textContent="Jogar de novo"}
 function endMatch(st,won,killer){
  if(st.over||st.rewarded)return;
  st.over=true;st.rewarded=true;firing=false;
@@ -29387,6 +29422,13 @@ function endMatch(st,won,killer){
   "\n(recompensa local, ~60% da partida principal)";
  $("zz-result").classList.add("open");
  if(won){beep(784,.18);setTimeout(function(){beep(1046,.25)},170)}
+ clearRematch();var left=5,modeAgain=st.mode;
+ $("zz-again").textContent="🔁 Revanche em "+left+"s";
+ rematchTimer=setInterval(function(){
+  left--;
+  if(left<=0){clearRematch();if(state&&state.over)startMatch(modeAgain)}
+  else $("zz-again").textContent="🔁 Revanche em "+left+"s";
+ },1000);
 }
 function loop(now){
  if(!state)return;
@@ -29396,6 +29438,7 @@ function loop(now){
  draw(state);
 }
 function startMatch(mode){
+ clearRematch();
  state=newMatch(mode);keys={};joyVec={x:0,y:0};firing=false;
  $("zz-panel").classList.remove("open");
  $("zz-result").classList.remove("open");
@@ -29413,6 +29456,7 @@ function startMatch(mode){
  raf=requestAnimationFrame(loop);
 }
 function stopMatch(){
+ clearRematch();
  cancelAnimationFrame(raf);state=null;firing=false;keys={};joyVec={x:0,y:0};
  $("zz-overlay").classList.remove("open");
  $("zz-result").classList.remove("open");
@@ -29519,6 +29563,29 @@ document.addEventListener("visibilitychange",function(){
  if(document.hidden&&state&&!state.over&&!state.paused){
   state.paused=true;$("zz-pause").classList.add("open");firing=false;joyEnd();
  }
+});
+function squadMsg(t){$("zz-squad-info").textContent=t}
+$("zz-squad-gen").addEventListener("click",function(){
+ var code=String(Math.floor(100000+Math.random()*900000));
+ window.__zzSquadCode=code;$("zz-squad-code").value=code;
+ var link=location.origin+location.pathname+"?zz="+code;
+ squadMsg("Código "+code+" criado. Link: "+link+" — se ninguém entrar, completa com bots.");
+ try{if(navigator.clipboard)navigator.clipboard.writeText(link)}catch(e){}
+});
+$("zz-squad-join").addEventListener("click",function(){
+ var code=($("zz-squad-code").value||"").replace(/\D/g,"");
+ if(code.length!==6){squadMsg("Código precisa ter 6 dígitos, chefe.");return}
+ window.__zzSquadCode=code;
+ squadMsg("Entrando no esquadrão "+code+"… conexão leve, vagas completadas com bots.");
+ setTimeout(function(){startMatch("solo");banner(state,"👥 Esquadrão "+code+" · bots completando as vagas",2.6)},450);
+});
+try{var zzParam=new URLSearchParams(location.search).get("zz");if(zzParam&&/^\d{6}$/.test(zzParam)){$("zz-squad-code").value=zzParam;window.__zzSquadCode=zzParam;squadMsg("Código "+zzParam+" recebido pelo link. Aperta Entrar pra jogar.")}}catch(e){}
+window.__ilhaFusao3D={stage:1,renderer:function(){return window.__ilhaGame&&window.__ilhaGame.renderer||null}};
+$("zz-fusao3d").addEventListener("click",function(){
+ $("zz-panel").classList.remove("open");
+ var btns=[].slice.call(document.querySelectorAll("button"));
+ var play=btns.filter(function(b){return b.offsetParent!==null&&!/zz-|cav-/.test(b.id||"")&&/jogar|entrar na ilha|batalha/i.test(b.textContent||"")})[0];
+ if(play){play.click()}else{renderPanel();$("zz-panel").classList.add("open");squadMsg("Fusão 3D etapa 1 pronta: fecha este painel e entra na partida principal pelo botão Jogar do lobby.")}
 });
 renderPanel();
 })();
