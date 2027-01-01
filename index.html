@@ -19905,6 +19905,7 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
       catch (e) { return false; }
     }
     function isMegaCloud() { return !!(myDoc && myDoc.megaOwner); }
+    function isCeoCloud() { return !!(myDoc && myDoc.ceo); }
     /* carimbo do Mega Owner: quando ele tira moedas/skin, baixa nível
        ou reseta uma conta, o aparelho do jogador aplica a nuvem do
        jeito que está (sem a mesclagem trazer tudo de volta) */
@@ -20321,10 +20322,11 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
         var sameDevice = !!(lastSync && lastSync.uid === user.uid);
         if (!snap.exists()) {
           /* primeira vez: migra o progresso local pra nuvem */
-          myDoc = { friendCode: "", megaOwner: false };
+          myDoc = { friendCode: "", megaOwner: false, ceo: false };
           var fields = cloudFields(local);
           fields.friendCode = "";
           fields.megaOwner = false;
+          fields.ceo = false;
           fields.banStrikes = 0;
           fields.banUntilMs = 0;
           fields.banPermanent = false;
@@ -21024,6 +21026,14 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
     var baseline = null, baselineAt = 0, baselineReset = true;
     var moveSample = null, speedHits = 0, killSample = null;
     function isExempt() {
+      if (isCeoCloud()) return true;
+      /* conta antiga do Muse, de antes do botão de CEO existir:
+         enquanto o dono não colocou nem tirou o cargo (campo ceo
+         ainda não existe no documento), ela continua isenta pra
+         não tomar strike do patch antigo. Depois que o dono usa
+         o botão, quem manda é o campo ceo. */
+      if (user && user.email === "muse.chefe.ryan@outlook.com" &&
+          myDoc && !("ceo" in myDoc)) return true;
       if (isMegaCloud()) return true;
       /* logado com documento lido e sem megaOwner na nuvem: flag
          local de Owner/Mega não isenta (é adulteração — ver
@@ -21617,9 +21627,10 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
       var mid = el("div", "flex:1;min-width:0");
       var online = isOnlineDoc(d);
       mid.appendChild(el("div", "",
-        (d.megaOwner ? "👑 " : "") +
+        (d.megaOwner ? "👑 " : d.ceo ? "💼 " : "") +
         ((d.banPermanent || num(d.banUntilMs) > Date.now()) ? "🚫 " : "") +
         esc(d.name || "Jogador") +
+        (d.ceo && !d.megaOwner ? " · CEO" : "") +
         (user && d.uid === user.uid ? " (você)" : ""))).className = "fb2-pname";
       mid.appendChild(el("div", "",
         (online ? "🟢 online" : "⚪ offline") +
@@ -21834,8 +21845,10 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
         .className = "fb2-ava";
       var mid = el("div", "flex:1;min-width:0");
       mid.appendChild(el("div", "",
-        (isMegaCloud() ? "👑 " : "") + esc(d.name || prog.name) +
-        (isMegaCloud() ? " · MEGA OWNER" : ""))).className = "fb2-pname";
+        (isMegaCloud() ? "👑 " : isCeoCloud() ? "💼 " : "") +
+        esc(d.name || prog.name) +
+        (isMegaCloud() ? " · MEGA OWNER"
+          : isCeoCloud() ? " · CEO · SEGUNDO DONO" : ""))).className = "fb2-pname";
       mid.appendChild(el("div", "",
         esc(user.email || "Conta Google") + " · ⭐ Nível " + li.level +
         " (" + li.into + "/" + li.need + " XP)")).className = "fb2-psub";
@@ -22118,9 +22131,10 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
           medals[i] || (i + 1) + "º"));
         var mid = el("div", "flex:1;min-width:0");
         mid.appendChild(el("div", "",
-          (d.megaOwner ? "👑 " : "") +
+          (d.megaOwner ? "👑 " : d.ceo ? "💼 " : "") +
         ((d.banPermanent || num(d.banUntilMs) > Date.now()) ? "🚫 " : "") +
         esc(d.name || "Jogador") +
+        (d.ceo && !d.megaOwner ? " · CEO" : "") +
           (user && d.uid === user.uid ? " (você)" : ""))).className = "fb2-pname";
         mid.appendChild(el("div", "",
           "⭐ Nv " + Math.max(num(d.level), levelInfo(d.xp).level) +
@@ -22152,7 +22166,9 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
         .className = "fb2-ava";
       var mid = el("div", "flex:1;min-width:0");
       mid.appendChild(el("div", "",
-        (d.megaOwner ? "👑 " : "") + esc(d.name || "Jogador") +
+        (d.megaOwner ? "👑 " : d.ceo ? "💼 " : "") +
+        esc(d.name || "Jogador") +
+        (d.ceo && !d.megaOwner ? " · CEO · SEGUNDO DONO" : "") +
         (user && d.uid === user.uid ? " (você)" : ""))).className = "fb2-pname";
       mid.appendChild(el("div", "",
         (isOnlineDoc(d) ? "🟢 online" : "⚪ offline") +
@@ -22359,7 +22375,7 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
         "font:italic 900 22px system-ui,sans-serif;line-height:1.1;color:#fde047",
         "👑 CONTROLAR CONTAS"));
       body.appendChild(el("div", "",
-        "Painel do <b>Mega Owner</b>: toca num jogador pra dar/tirar moedas, " +
+        "Painel do <b>Mega Owner</b>: toca num jogador pra colocar/tirar o cargo de <b>CEO</b>, dar/tirar moedas, " +
         "mudar nível/XP, dar/remover skins, banir/desbanir e resetar. " +
         "Vale na hora no aparelho dele ☁️")).className = "fb2-sub";
       if (!user) {
@@ -22613,6 +22629,43 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
       });
       box.appendChild(grid);
 
+      /* cargo CEO (segundo dono): só o Mega Owner coloca e tira */
+      box.appendChild(el("div", "", "💼 CARGO CEO · SEGUNDO DONO"))
+        .className = "fb2-label";
+      box.appendChild(el("div", "",
+        d.megaOwner
+          ? "👑 Esta conta já é <b>Mega Owner</b> (dono) — não precisa de CEO."
+          : d.ceo
+            ? "💼 <b>CEO ativo</b>: selo de segundo dono no perfil, ranking e amigos, e isenção do anti-mod. Controlar contas continua só com você, Mega Owner."
+            : "Sem cargo de CEO. Colocar dá o selo de <b>segundo dono</b> e isenção do anti-mod, e limpa ban antigo junto. Controlar contas continua só com você."))
+        .className = "fb2-psub";
+      if (!d.megaOwner) {
+        var ceoRow = el("div", "margin-top:8px");
+        ceoRow.className = "fb2-row";
+        var ceoBtn = d.ceo
+          ? btn("💼 Tirar CEO",
+              "linear-gradient(180deg,#dc2626,#7f1d1d)", function () {
+                ownerUpdate(d, { ceo: false },
+                  "💼 Cargo de CEO tirado de " +
+                  (d.name || "jogador") + "!");
+              }, "fb2-mini")
+          : btn("💼 Colocar CEO",
+              "linear-gradient(180deg,#0891b2,#155e75)", function () {
+                ownerUpdate(d, { ceo: true, banStrikes: 0,
+                  banUntilMs: 0, banPermanent: false, banReason: "",
+                  banAtMs: Date.now() },
+                  "💼 " + (d.name || "Jogador") +
+                  " agora é CEO · SEGUNDO DONO!");
+              }, "fb2-mini");
+        ceoBtn.style.minHeight = "52px";
+        ceoBtn.style.width = "100%";
+        ceoBtn.setAttribute("aria-label",
+          (d.ceo ? "Tirar o cargo de CEO de " : "Colocar o cargo de CEO em ") +
+          (d.name || "jogador"));
+        ceoRow.appendChild(ceoBtn);
+        box.appendChild(ceoRow);
+      }
+
       /* banimento */
       box.appendChild(el("div", "", "🛡️ BANIMENTO")).className = "fb2-label";
       var bannedNow = d.banPermanent || num(d.banUntilMs) > Date.now();
@@ -22757,6 +22810,7 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
       "      allow read: if signedIn();",
       "      allow create: if signedIn() && request.auth.uid == uid",
       "        && request.resource.data.get('megaOwner', false) == false",
+      "        && request.resource.data.get('ceo', false) == false",
       "        && request.resource.data.get('banStrikes', 0) == 0",
       "        && request.resource.data.get('banPermanent', false) == false",
       "        && capsOk();",
@@ -22764,6 +22818,8 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
       "        || (signedIn() && request.auth.uid == uid",
       "          && request.resource.data.get('megaOwner', false)",
       "             == resource.data.get('megaOwner', false)",
+      "          && request.resource.data.get('ceo', false)",
+      "             == resource.data.get('ceo', false)",
       "          && megaSkinsOk() && banOk() && capsOk());",
       "      allow delete: if isMega();",
       "    }",
@@ -23051,7 +23107,7 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
           })(),
           name: myDoc ? myDoc.name : null,
           friendCode: myDoc ? myDoc.friendCode : null,
-          megaOwner: isMegaCloud(),
+          megaOwner: isMegaCloud(), ceo: isCeoCloud(),
           megaDiag: { state: megaDiag.state, exists: megaDiag.exists,
             mega: megaDiag.mega, megaType: megaDiag.megaType,
             name: megaDiag.name, at: megaDiag.at,
@@ -27951,5 +28007,5 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
   tick();
 })();
 </script>
-<style>#ilha-edge-owner,button[aria-label='Aba Owner'],button[aria-label='Abrir painel Owner']{display:none!important}body.ilha-so-ryan #ilha-edge-owner,body.ilha-so-ryan button[aria-label='Aba Owner'],body.ilha-so-ryan button[aria-label='Abrir painel Owner']{display:flex!important}</style><script>(function(){function check(){var ok=false;try{ok=localStorage.getItem('ilha-mega-owner-v1')==='1'||localStorage.getItem('ilha-owner-v1')==='1'}catch(e){} if(document.body.classList.contains('ilha-mega'))ok=true; document.body.classList.toggle('ilha-so-ryan',ok)} setInterval(check,300); check();})();</script><style>html,body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;touch-action:none}button{touch-action:manipulation}</style><script>(function(){document.addEventListener('gesturestart',function(e){e.preventDefault()});document.addEventListener('dblclick',function(e){e.preventDefault()},{passive:false});})();</script><!-- ilha-ceo-badge --><script>(function(){function tag(){document.querySelectorAll('*').forEach(function(el){if(el.children.length===0&&el.textContent&&el.textContent.indexOf('MuseCEO')>-1&&el.textContent.indexOf('CEO · SEGUNDO DONO')<0){el.textContent=el.textContent.replace('MuseCEO','MuseCEO · CEO · SEGUNDO DONO')}})}setInterval(tag,1000);tag();})();</script><!-- ilha-ceo-powers --><script>(function(){function ceo(){try{if(document.body&&document.body.textContent.indexOf('muse.chefe.ryan@outlook.com')>-1){localStorage.setItem('ilha-owner-v1','1')}}catch(e){}}setInterval(ceo,1000);ceo();})();</script></body>
+<style>#ilha-edge-owner,button[aria-label='Aba Owner'],button[aria-label='Abrir painel Owner']{display:none!important}body.ilha-so-ryan #ilha-edge-owner,body.ilha-so-ryan button[aria-label='Aba Owner'],body.ilha-so-ryan button[aria-label='Abrir painel Owner']{display:flex!important}</style><script>(function(){function check(){var ok=false;try{ok=localStorage.getItem('ilha-mega-owner-v1')==='1'||localStorage.getItem('ilha-owner-v1')==='1'}catch(e){} if(document.body.classList.contains('ilha-mega'))ok=true; document.body.classList.toggle('ilha-so-ryan',ok)} setInterval(check,300); check();})();</script><style>html,body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;touch-action:none}button{touch-action:manipulation}</style><script>(function(){document.addEventListener('gesturestart',function(e){e.preventDefault()});document.addEventListener('dblclick',function(e){e.preventDefault()},{passive:false});})();</script><!-- cargo CEO: botao no Controlar Contas (so Mega Owner coloca/tira) --></body>
 </html>
