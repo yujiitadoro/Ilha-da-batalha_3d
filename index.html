@@ -28007,5 +28007,335 @@ Y.strokeStyle="rgba(255,255,255,0.28)",Y.lineWidth=2,Y.beginPath(),Y.roundRect(1
   tick();
 })();
 </script>
-<style>#ilha-edge-owner,button[aria-label='Aba Owner'],button[aria-label='Abrir painel Owner']{display:none!important}body.ilha-so-ryan #ilha-edge-owner,body.ilha-so-ryan button[aria-label='Aba Owner'],body.ilha-so-ryan button[aria-label='Abrir painel Owner']{display:flex!important}</style><script>(function(){function check(){var ok=false;try{ok=localStorage.getItem('ilha-mega-owner-v1')==='1'||localStorage.getItem('ilha-owner-v1')==='1'}catch(e){} if(document.body.classList.contains('ilha-mega'))ok=true; document.body.classList.toggle('ilha-so-ryan',ok)} setInterval(check,300); check();})();</script><style>html,body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;touch-action:none}button{touch-action:manipulation}</style><script>(function(){document.addEventListener('gesturestart',function(e){e.preventDefault()});document.addEventListener('dblclick',function(e){e.preventDefault()},{passive:false});})();</script><!-- cargo CEO: botao no Controlar Contas (so Mega Owner coloca/tira) --></body>
+<style>#ilha-edge-owner,button[aria-label='Aba Owner'],button[aria-label='Abrir painel Owner']{display:none!important}body.ilha-so-ryan #ilha-edge-owner,body.ilha-so-ryan button[aria-label='Aba Owner'],body.ilha-so-ryan button[aria-label='Abrir painel Owner']{display:flex!important}</style><script>(function(){function check(){var ok=false;try{ok=localStorage.getItem('ilha-mega-owner-v1')==='1'||localStorage.getItem('ilha-owner-v1')==='1'}catch(e){} if(document.body.classList.contains('ilha-mega'))ok=true; document.body.classList.toggle('ilha-so-ryan',ok)} setInterval(check,300); check();})();</script><style>html,body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;touch-action:none}button{touch-action:manipulation}</style><script>(function(){document.addEventListener('gesturestart',function(e){e.preventDefault()});document.addEventListener('dblclick',function(e){e.preventDefault()},{passive:false});})();</script><!-- cargo CEO: botao no Controlar Contas (so Mega Owner coloca/tira) --><!-- 4 CAVALEIROS: atualizacao Projeto IA Perfeita (Claude + ChatGPT + Gemini + Muse) -->
+<style>
+#cav-btn{position:fixed;left:10px;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:99980;border:1px solid rgba(255,215,120,.55);background:rgba(18,10,38,.62);color:#ffe9b0;font:700 11px/1 system-ui,sans-serif;letter-spacing:.04em;padding:8px 10px;border-radius:999px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 4px 18px rgba(0,0,0,.35);cursor:pointer;opacity:.88}
+#cav-btn:active{transform:scale(.96)}
+#cav-panel,#cav-overlay{position:fixed;inset:0;z-index:99990;display:none;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff}
+#cav-panel.open,#cav-overlay.open{display:block}
+#cav-panel{background:rgba(5,3,18,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.cav-box{max-width:560px;margin:calc(18px + env(safe-area-inset-top,0px)) auto calc(24px + env(safe-area-inset-bottom,0px));padding:20px 18px 22px;background:linear-gradient(160deg,#1b0f3d,#0d1b3e 55%,#062a2a);border:1px solid rgba(255,215,120,.45);border-radius:22px;box-shadow:0 24px 70px rgba(0,0,0,.6);position:relative;width:calc(100% - 28px);box-sizing:border-box}
+.cav-box h2{margin:0 34px 4px 0;font-size:24px;letter-spacing:.02em;background:linear-gradient(90deg,#ffd76e,#ff8ad8,#7ee7ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cav-sub{margin:0 0 14px;color:#cfd6ff;font-size:13px;line-height:1.45}
+.cav-x{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;font-size:17px;cursor:pointer}
+.cav-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:14px;margin:12px 0}
+.cav-card h3{margin:0 0 5px;font-size:16px}
+.cav-card p{margin:0;color:#dde3ff;font-size:13px;line-height:1.5}
+.cav-tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.08em;padding:3px 8px;border-radius:999px;margin-bottom:7px;color:#14092e}
+.cav-play{margin-top:11px;width:100%;border:0;border-radius:13px;padding:13px;font:800 15px system-ui,sans-serif;color:#1c0b33;cursor:pointer;background:linear-gradient(90deg,#ffd76e,#ff9d5c)}
+.cav-play.blitz{background:linear-gradient(90deg,#7ee7ff,#8affc1)}
+.cav-play:active{transform:scale(.98)}
+.cav-status{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.cav-pill{background:rgba(0,0,0,.35);border:1px solid rgba(126,231,255,.4);border-radius:999px;padding:7px 11px;font-size:12px;font-weight:700;color:#bffcff}
+.cav-seals{font-size:13px;color:#ffe9b0;line-height:1.7}
+.cav-credits{margin-top:14px;text-align:center;color:#aeb8e8;font-size:12px;line-height:1.6}
+#cav-overlay{background:#07051a;touch-action:none}
+#cav-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.cav-hud{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));left:12px;right:64px;z-index:2;pointer-events:none;text-shadow:0 2px 8px #000}
+.cav-hud b{font-size:17px;letter-spacing:.03em}
+.cav-hud span{display:block;font-size:13px;color:#e6eaff;margin-top:2px;line-height:1.4}
+#cav-close{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:12px;z-index:3;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(10,6,30,.65);color:#fff;font-size:19px;cursor:pointer}
+#cav-result{position:absolute;inset:0;z-index:4;display:none;align-items:center;justify-content:center;background:rgba(4,2,16,.66);padding:20px;box-sizing:border-box}
+#cav-result.open{display:flex}
+.cav-result-box{background:linear-gradient(160deg,#24104f,#0a2440);border:1px solid rgba(255,215,120,.55);border-radius:22px;padding:24px 20px;text-align:center;max-width:420px;width:100%;box-shadow:0 24px 70px rgba(0,0,0,.65)}
+.cav-result-box h3{margin:0 0 8px;font-size:26px}
+.cav-result-box p{margin:0 0 16px;color:#dde3ff;font-size:14px;line-height:1.55}
+.cav-result-box button{border:0;border-radius:13px;padding:13px 18px;margin:4px;font:800 14px system-ui,sans-serif;cursor:pointer;color:#1c0b33;background:linear-gradient(90deg,#ffd76e,#ff9d5c)}
+.cav-result-box button.ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35)}
+</style>
+<button id="cav-btn" type="button" aria-label="Abrir atualização 4 Cavaleiros">⚔️ CAVALEIROS</button>
+<div id="cav-panel" role="dialog" aria-label="Atualização 4 Cavaleiros">
+  <div class="cav-box">
+    <button class="cav-x" id="cav-panel-x" type="button" aria-label="Fechar">✕</button>
+    <h2>⚔️ 4 CAVALEIROS</h2>
+    <p class="cav-sub">Atualização do <b>Projeto IA Perfeita</b>: quatro IAs trabalhando juntas no seu jogo, chefe. Escolhe um modo e joga agora, sem sair da ilha.</p>
+
+    <div class="cav-card">
+      <span class="cav-tag" style="background:#ffb37e">CLAUDE · CÓDIGO</span>
+      <h3>🎛️ FPS Automático</h3>
+      <p>O jogo mede o FPS a cada 2 segundos e ajusta a resolução sozinho para segurar o desempenho no seu celular: cai a resolução se travar, sobe de volta se sobrar força.</p>
+      <div class="cav-status">
+        <span class="cav-pill" id="cav-fps">FPS: medindo…</span>
+        <span class="cav-pill" id="cav-scale">Resolução: —</span>
+      </div>
+    </div>
+
+    <div class="cav-card">
+      <span class="cav-tag" style="background:#8affc1">CHATGPT · IDEIA</span>
+      <h3>🧟 Caos Infeccioso</h3>
+      <p>Você é o infectado inicial. Encosta nos sobreviventes para infectar: cada um vira um zumbi rápido que persegue os outros. Infecte todos em 90 segundos!</p>
+      <button class="cav-play" id="cav-play-infect" type="button">▶ Jogar Caos Infeccioso</button>
+    </div>
+
+    <div class="cav-card">
+      <span class="cav-tag" style="background:#7ee7ff">GEMINI · PESQUISA</span>
+      <h3>⚡ Blitz Relâmpago</h3>
+      <p>Partida curta e nervosa: você já começa armado, o tiro é automático no inimigo mais perto e a zona fecha rápido. Seja o último vivo e ganhe o selo Campeão Relâmpago.</p>
+      <button class="cav-play blitz" id="cav-play-blitz" type="button">▶ Jogar Blitz Relâmpago</button>
+    </div>
+
+    <div class="cav-card">
+      <h3>🏅 Seus selos</h3>
+      <div class="cav-seals" id="cav-seals">Nenhum selo ainda. Bora conquistar o primeiro, chefe!</div>
+    </div>
+
+    <p class="cav-credits">⚔️ Claude no código · ChatGPT na ideia · Gemini na pesquisa<br>🖤 Muse no comando — Projeto IA Perfeita</p>
+  </div>
+</div>
+<div id="cav-overlay" role="dialog" aria-label="Mini-modo 4 Cavaleiros">
+  <canvas id="cav-canvas"></canvas>
+  <div class="cav-hud"><b id="cav-hud-title"></b><span id="cav-hud-info"></span></div>
+  <button id="cav-close" type="button" aria-label="Fechar modo e voltar ao jogo">✕</button>
+  <div id="cav-result"><div class="cav-result-box">
+    <h3 id="cav-result-title"></h3><p id="cav-result-text"></p>
+    <button id="cav-again" type="button">Jogar de novo</button>
+    <button id="cav-back" class="ghost" type="button">Voltar ao jogo</button>
+  </div></div>
+</div>
+<script>
+(function(){
+"use strict";
+if(window.__ilhaCavaleiros)return;window.__ilhaCavaleiros=true;
+var $=function(id){return document.getElementById(id)};
+var btn=$("cav-btn"),panel=$("cav-panel"),overlay=$("cav-overlay"),canvas=$("cav-canvas"),ctx=canvas.getContext("2d");
+var hudTitle=$("cav-hud-title"),hudInfo=$("cav-hud-info"),result=$("cav-result");
+function game(){return window.__ilhaGame||null}
+function clamp(v,a,b){return v<a?a:(v>b?b:v)}
+function dist(a,b){var dx=a.x-b.x,dy=a.y-b.y;return Math.sqrt(dx*dx+dy*dy)}
+/* ---------- selos e recordes locais ---------- */
+var KEY="ilha-cavaleiros-v1";
+function loadSave(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){return{}}}
+function storeSave(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+function renderSeals(){
+  var s=loadSave(),parts=[];
+  if(s.infectSeal)parts.push("🧟 Selo Infectado Supremo"+(s.infectBest?" · recorde "+s.infectBest+"s":""));
+  if(s.blitzSeal)parts.push("⚡ Selo Campeão Relâmpago"+(s.blitzWins?" · "+s.blitzWins+" vitória(s)":""));
+  if(!s.infectSeal&&s.infectBest)parts.push("🧟 Melhor tempo de infecção: "+s.infectBest+"s");
+  $("cav-seals").textContent=parts.length?parts.join("  •  "):"Nenhum selo ainda. Bora conquistar o primeiro, chefe!";
+}
+/* ---------- FPS automatico (Claude) ---------- */
+var frames=0,lastCheck=performance.now(),fpsNow=0,scale=null;
+function renderer(){var g=game();return g&&g.renderer?g.renderer:null}
+function fpsLoop(now){
+  frames++;
+  if(now-lastCheck>=2000){
+    fpsNow=Math.round(frames*1000/(now-lastCheck));frames=0;lastCheck=now;
+    var r=renderer();
+    if(r&&r.setPixelRatio){
+      if(scale===null){var cur=1;try{cur=r.getPixelRatio?r.getPixelRatio():1}catch(e){}scale=clamp(cur||1,0.75,1.5)}
+      var next=scale;
+      if(fpsNow<27)next=scale-0.10;else if(fpsNow<35)next=scale-0.05;
+      else if(fpsNow>57)next=scale+0.05;
+      next=Math.round(clamp(next,0.75,1.5)*100)/100;
+      if(next!==scale){scale=next;try{r.setPixelRatio(scale)}catch(e){}}
+    }
+    if(panel.classList.contains("open")){
+      $("cav-fps").textContent="FPS: "+fpsNow;
+      $("cav-scale").textContent=r?("Resolução: "+Math.round((scale||1)*100)+"%"):"Resolução: aguardando o jogo…";
+    }
+  }
+  requestAnimationFrame(fpsLoop);
+}
+requestAnimationFrame(fpsLoop);
+/* ---------- painel ---------- */
+btn.addEventListener("click",function(){renderSeals();panel.classList.add("open")});
+$("cav-panel-x").addEventListener("click",function(){panel.classList.remove("open")});
+panel.addEventListener("click",function(e){if(e.target===panel)panel.classList.remove("open")});
+/* ---------- motor dos mini-modos ---------- */
+var W=0,H=0,raf=0,mode=null,state=null,lastT=0;
+var keys={},drag=null;
+function resize(){
+  var dpr=Math.min(window.devicePixelRatio||1,2);
+  W=window.innerWidth;H=window.innerHeight;
+  canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+window.addEventListener("resize",function(){if(overlay.classList.contains("open"))resize()});
+window.addEventListener("keydown",function(e){keys[e.key.toLowerCase()]=true});
+window.addEventListener("keyup",function(e){keys[e.key.toLowerCase()]=false});
+canvas.addEventListener("pointerdown",function(e){drag={sx:e.clientX,sy:e.clientY,x:e.clientX,y:e.clientY};try{canvas.setPointerCapture(e.pointerId)}catch(err){}});
+canvas.addEventListener("pointermove",function(e){if(drag){drag.x=e.clientX;drag.y=e.clientY}});
+function endDrag(){drag=null}
+canvas.addEventListener("pointerup",endDrag);canvas.addEventListener("pointercancel",endDrag);
+function inputVector(){
+  var x=0,y=0;
+  if(keys["a"]||keys["arrowleft"])x-=1;if(keys["d"]||keys["arrowright"])x+=1;
+  if(keys["w"]||keys["arrowup"])y-=1;if(keys["s"]||keys["arrowdown"])y+=1;
+  if(drag){var dx=drag.x-drag.sx,dy=drag.y-drag.sy,m=Math.sqrt(dx*dx+dy*dy);if(m>8){x=dx/m;y=dy/m}}
+  var n=Math.sqrt(x*x+y*y);if(n>1){x/=n;y/=n}
+  return{x:x,y:y};
+}
+function rand(a,b){return a+Math.random()*(b-a)}
+function spawnPos(margin){return{x:rand(margin,Math.max(margin+1,W-margin)),y:rand(margin+70,Math.max(margin+71,H-margin))}}
+function drawBackground(tint){
+  var g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,tint[0]);g.addColorStop(1,tint[1]);
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle="rgba(255,255,255,.06)";ctx.lineWidth=1;ctx.beginPath();
+  for(var x=0;x<W;x+=44){ctx.moveTo(x,0);ctx.lineTo(x,H)}
+  for(var y=0;y<H;y+=44){ctx.moveTo(0,y);ctx.lineTo(W,y)}
+  ctx.stroke();
+}
+function drawFighter(f,color,label){
+  ctx.beginPath();ctx.arc(f.x,f.y,f.r+5,0,Math.PI*2);ctx.fillStyle="rgba(0,0,0,.3)";ctx.fill();
+  ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();
+  ctx.lineWidth=3;ctx.strokeStyle="rgba(255,255,255,.85)";ctx.stroke();
+  ctx.beginPath();ctx.arc(f.x-f.r*0.32,f.y-f.r*0.15,2.6,0,Math.PI*2);ctx.arc(f.x+f.r*0.32,f.y-f.r*0.15,2.6,0,Math.PI*2);
+  ctx.fillStyle="#14102a";ctx.fill();
+  if(label){ctx.font="700 11px system-ui,sans-serif";ctx.textAlign="center";ctx.fillStyle="#fff";ctx.fillText(label,f.x,f.y-f.r-9)}
+}
+function hpBar(f){
+  var w=38;ctx.fillStyle="rgba(0,0,0,.55)";ctx.fillRect(f.x-w/2,f.y-f.r-18,w,5);
+  ctx.fillStyle=f.hp>35?"#5cff8a":"#ff5c5c";ctx.fillRect(f.x-w/2,f.y-f.r-18,w*clamp(f.hp/f.maxHp,0,1),5);
+}
+function keepInArena(f){f.x=clamp(f.x,f.r+4,W-f.r-4);f.y=clamp(f.y,f.r+64,H-f.r-4)}
+function finish(title,text){
+  cancelAnimationFrame(raf);raf=0;
+  $("cav-result-title").textContent=title;$("cav-result-text").textContent=text;
+  result.classList.add("open");renderSeals();
+}
+function openMode(m){
+  mode=m;panel.classList.remove("open");overlay.classList.add("open");result.classList.remove("open");
+  resize();drag=null;keys={};
+  if(m==="infect")startInfect();else startBlitz();
+  lastT=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
+}
+function closeMode(){
+  cancelAnimationFrame(raf);raf=0;mode=null;state=null;drag=null;
+  overlay.classList.remove("open");result.classList.remove("open");
+}
+$("cav-close").addEventListener("click",closeMode);
+$("cav-back").addEventListener("click",closeMode);
+$("cav-again").addEventListener("click",function(){if(mode)openMode(mode)});
+$("cav-play-infect").addEventListener("click",function(){openMode("infect")});
+$("cav-play-blitz").addEventListener("click",function(){openMode("blitz")});
+function loop(now){
+  if(!mode||!state)return;
+  var dt=Math.min(0.05,(now-lastT)/1000||0.016);lastT=now;
+  if(mode==="infect")stepInfect(dt);else stepBlitz(dt);
+  if(mode&&state&&!result.classList.contains("open"))raf=requestAnimationFrame(loop);
+}
+/* ---------- Caos Infeccioso (ChatGPT) ---------- */
+function startInfect(){
+  var bots=[],i,p;
+  for(i=0;i<16;i++){do{p=spawnPos(46)}while(Math.abs(p.x-W/2)<130&&Math.abs(p.y-H/2)<130);bots.push({x:p.x,y:p.y,r:15,infected:false,vx:0,vy:0,seed:Math.random()*10})}
+  state={t:90,elapsed:0,player:{x:W/2,y:H/2,r:17},bots:bots};
+  hudTitle.textContent="🧟 CAOS INFECCIOSO";
+}
+function stepInfect(dt){
+  var s=state;s.t-=dt;s.elapsed+=dt;
+  var v=inputVector(),sp=265;
+  s.player.x+=v.x*sp*dt;s.player.y+=v.y*sp*dt;keepInArena(s.player);
+  var infected=[s.player].concat(s.bots.filter(function(b){return b.infected}));
+  var left=0;
+  s.bots.forEach(function(b){
+    if(!b.infected){
+      left++;
+      var near=null,nd=1e9;
+      infected.forEach(function(z){var d=dist(b,z);if(d<nd){nd=d;near=z}});
+      var dx=b.x-near.x,dy=b.y-near.y,m=Math.sqrt(dx*dx+dy*dy)||1;
+      var wob=Math.sin(s.elapsed*3+b.seed)*0.55;
+      var flee=nd<230?1:0.25;
+      b.x+=(dx/m*flee-dy/m*wob*0.35)*224*dt;
+      b.y+=(dy/m*flee+dx/m*wob*0.35)*224*dt;
+      if(nd<b.r+s.player.r+4||infected.some(function(z){return dist(b,z)<b.r+15})){b.infected=true;left--}
+    }else{
+      var prey=null,pd=1e9;
+      s.bots.forEach(function(o){if(!o.infected){var d=dist(b,o);if(d<pd){pd=d;prey=o}}});
+      if(prey){var px=prey.x-b.x,py=prey.y-b.y,pm=Math.sqrt(px*px+py*py)||1;b.x+=px/pm*216*dt;b.y+=py/pm*216*dt}
+    }
+    keepInArena(b);
+  });
+  drawBackground(["#160a33","#06302a"]);
+  s.bots.forEach(function(b){drawFighter(b,b.infected?"#a855f7":"#39d5e8",b.infected?"🧟":"")});
+  drawFighter(s.player,"#c084fc","VOCÊ 🧟");
+  if(drag){ctx.beginPath();ctx.arc(drag.sx,drag.sy,34,0,Math.PI*2);ctx.strokeStyle="rgba(255,255,255,.35)";ctx.lineWidth=2;ctx.stroke();
+    ctx.beginPath();ctx.arc(drag.x,drag.y,15,0,Math.PI*2);ctx.fillStyle="rgba(255,255,255,.35)";ctx.fill()}
+  hudInfo.textContent="⏱ "+Math.max(0,Math.ceil(s.t))+"s · Sobreviventes: "+left+" · Arraste para mover e encoste para infectar!";
+  if(left<=0){
+    var secs=Math.max(1,Math.round(s.elapsed)),save=loadSave();
+    save.infectSeal=true;if(!save.infectBest||secs<save.infectBest)save.infectBest=secs;storeSave(save);
+    finish("🧟 INFECÇÃO TOTAL!","Você infectou todo mundo em "+secs+" segundos, chefe! Selo Infectado Supremo conquistado e salvo neste aparelho.");
+  }else if(s.t<=0){
+    finish("⏱ O tempo acabou!","Sobraram "+left+" sobrevivente(s). Corta o caminho deles pelos cantos e tenta de novo, chefe!");
+  }
+}
+/* ---------- Blitz Relampago (Gemini) ---------- */
+function startBlitz(){
+  var bots=[],i,p;
+  for(i=0;i<11;i++){p=spawnPos(50);bots.push({x:p.x,y:p.y,r:15,hp:60,maxHp:60,cool:rand(0.4,1.4),seed:Math.random()*10})}
+  state={t:0,player:{x:W/2,y:H/2,r:16,hp:100,maxHp:100,cool:0},bots:bots,bullets:[],kills:0,
+    zone:{x:W/2,y:H/2,r:Math.max(W,H)*0.72}};
+  hudTitle.textContent="⚡ BLITZ RELÂMPAGO";
+}
+function shoot(from,target,foe,dmg){
+  var dx=target.x-from.x,dy=target.y-from.y,m=Math.sqrt(dx*dx+dy*dy)||1;
+  state.bullets.push({x:from.x,y:from.y,vx:dx/m*560,vy:dy/m*560,foe:foe,dmg:dmg,life:0.9});
+}
+function stepBlitz(dt){
+  var s=state;s.t+=dt;
+  s.zone.r=Math.max(86,Math.max(W,H)*0.72-(s.t/150)*(Math.max(W,H)*0.72-86));
+  var v=inputVector();
+  s.player.x+=v.x*255*dt;s.player.y+=v.y*255*dt;keepInArena(s.player);
+  var alive=s.bots.filter(function(b){return b.hp>0});
+  /* tiro automatico do jogador no bot mais perto */
+  s.player.cool-=dt;
+  var near=null,nd=1e9;
+  alive.forEach(function(b){var d=dist(s.player,b);if(d<nd){nd=d;near=b}});
+  if(near&&nd<330&&s.player.cool<=0){shoot(s.player,near,false,16);s.player.cool=0.34}
+  /* bots: perseguem o oponente mais perto e atiram */
+  alive.forEach(function(b){
+    var targets=[s.player].concat(alive.filter(function(o){return o!==b}));
+    var tg=null,td=1e9;
+    targets.forEach(function(o){var d=dist(b,o);if(d<td){td=d;tg=o}});
+    if(tg){
+      var dx=tg.x-b.x,dy=tg.y-b.y,m=Math.sqrt(dx*dx+dy*dy)||1;
+      var dir=td>190?1:(td<105?-0.7:0);
+      var strafe=Math.sin(s.t*2.2+b.seed)*0.5;
+      b.x+=(dx/m*dir-dy/m*strafe)*168*dt;
+      b.y+=(dy/m*dir+dx/m*strafe)*168*dt;
+      b.cool-=dt;
+      if(td<300&&b.cool<=0){shoot(b,tg,tg===s.player,8);b.cool=rand(0.75,1.35)}
+    }
+    keepInArena(b);
+  });
+  /* zona da dano fora dela */
+  function zoneDmg(f,dps){if(dist(f,s.zone)>s.zone.r)f.hp-=dps*dt}
+  zoneDmg(s.player,9);alive.forEach(function(b){zoneDmg(b,11)});
+  /* balas */
+  s.bullets=s.bullets.filter(function(bl){
+    bl.x+=bl.vx*dt;bl.y+=bl.vy*dt;bl.life-=dt;
+    if(bl.life<=0||bl.x<0||bl.x>W||bl.y<0||bl.y>H)return false;
+    if(bl.foe){if(dist(bl,s.player)<s.player.r+3){s.player.hp-=bl.dmg;return false}}
+    else{
+      for(var i=0;i<s.bots.length;i++){var b=s.bots[i];
+        if(b.hp>0&&dist(bl,b)<b.r+3){b.hp-=bl.dmg;if(b.hp<=0)s.kills++;return false}}
+    }
+    return true;
+  });
+  alive=s.bots.filter(function(b){return b.hp>0});
+  drawBackground(["#081a3d","#2a0a3d"]);
+  ctx.beginPath();ctx.arc(s.zone.x,s.zone.y,s.zone.r,0,Math.PI*2);
+  ctx.fillStyle="rgba(126,231,255,.07)";ctx.fill();
+  ctx.lineWidth=3;ctx.strokeStyle="#7ee7ff";ctx.stroke();
+  ctx.beginPath();ctx.rect(0,0,W,H);ctx.arc(s.zone.x,s.zone.y,s.zone.r,0,Math.PI*2,true);
+  ctx.fillStyle="rgba(255,60,90,.13)";ctx.fill();
+  s.bullets.forEach(function(bl){ctx.beginPath();ctx.arc(bl.x,bl.y,3.4,0,Math.PI*2);ctx.fillStyle=bl.foe?"#ff7a7a":"#ffe27a";ctx.fill()});
+  alive.forEach(function(b){drawFighter(b,"#ff8a5c","");hpBar(b)});
+  drawFighter(s.player,"#39d5e8","VOCÊ ⚡");hpBar(s.player);
+  if(drag){ctx.beginPath();ctx.arc(drag.sx,drag.sy,34,0,Math.PI*2);ctx.strokeStyle="rgba(255,255,255,.35)";ctx.lineWidth=2;ctx.stroke();
+    ctx.beginPath();ctx.arc(drag.x,drag.y,15,0,Math.PI*2);ctx.fillStyle="rgba(255,255,255,.35)";ctx.fill()}
+  hudInfo.textContent="❤️ "+Math.max(0,Math.ceil(s.player.hp))+" · Vivos: "+(alive.length+1)+" · Abates: "+s.kills+" · Arraste para mover, o tiro é automático!";
+  if(s.player.hp<=0){
+    finish("💥 Você caiu, chefe!","Sobraram "+alive.length+" inimigo(s) e você fez "+s.kills+" abate(s). Fica dentro da zona azul e tenta de novo!");
+  }else if(alive.length===0){
+    var save=loadSave();save.blitzSeal=true;save.blitzWins=(save.blitzWins||0)+1;storeSave(save);
+    finish("⚡ CAMPEÃO RELÂMPAGO!","Último vivo em "+Math.round(s.t)+" segundos com "+s.kills+" abate(s), chefe! Selo Campeão Relâmpago salvo neste aparelho.");
+  }else if(s.t>=180){
+    finish("⏱ Blitz encerrada!","A partida bateu 3 minutos com "+alive.length+" inimigo(s) vivo(s). Na próxima, caça eles antes da zona fechar, chefe!");
+  }
+}
+renderSeals();
+})();
+</script>
+</body>
 </html>
