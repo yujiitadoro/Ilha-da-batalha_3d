@@ -28337,5 +28337,303 @@ function stepBlitz(dt){
 renderSeals();
 })();
 </script>
+<!-- skins 4 cavaleiros: plano do Claude adaptado a estrutura real (playerMesh/bots/human25) -->
+<script>
+(function () {
+  "use strict";
+  if (window.__ilhaSkinsCav) return;
+  window.__ilhaSkinsCav = { version: "1.0", applied: 0 };
+  function game() { return window.__ilhaGame || null; }
+  function skinOf(id) {
+    try {
+      if (typeof En !== "undefined")
+        for (var i = 0; i < En.length; i++) if (En[i].id === id) return En[i];
+    } catch (e) {}
+    return { id: id || "soldado", name: "Soldado", body: "#5b21b6",
+      legs: "#155e75", accent: "#22d3ee", rarity: "Comum" };
+  }
+  var RARITY_COLOR = { "Comum": "#94a3b8", "Raro": "#38bdf8",
+    "Épico": "#c084fc", "Lendário": "#facc15", "Mítico": "#f472b6",
+    "Exótico": "#fb7185", "EXCLUSIVA": "#f472b6", "MEGA OWNER": "#fde047",
+    "LOJA 2.5": "#4ade80", "EVENTO 2.0": "#fda4af",
+    "MISSÕES 2.5": "#67e8f9" };
+  function rarityColor(skin) {
+    return RARITY_COLOR[skin.rarity] || skin.accent || "#22d3ee";
+  }
+  function isRare(skin) {
+    return skin && (skin.mega || skin.exclusive ||
+      ["Épico", "Lendário", "Mítico", "Exótico", "EXCLUSIVA",
+       "MEGA OWNER"].indexOf(skin.rarity) >= 0);
+  }
+  function noRay(m) { try { m.raycast = function () {}; } catch (e) {} return m; }
+  function basicMat(opts) {
+    if (typeof Fn !== "undefined") return new Fn(opts);
+    return null;
+  }
+  /* ---------- 3) textura de uniforme em canvas, 1x por skin ---------- */
+  var texCache = {}, matCache = {};
+  function uniformTexture(skin, refMat) {
+    if (texCache[skin.id]) return texCache[skin.id];
+    try {
+      var c = document.createElement("canvas");
+      c.width = c.height = 256;
+      var x = c.getContext("2d");
+      if (!x) return null;
+      x.fillStyle = skin.body || "#334155"; x.fillRect(0, 0, 256, 256);
+      /* sombreado vertical suave (tecido) */
+      var grad = x.createLinearGradient(0, 0, 0, 256);
+      grad.addColorStop(0, "rgba(255,255,255,0.16)");
+      grad.addColorStop(0.55, "rgba(255,255,255,0)");
+      grad.addColorStop(1, "rgba(0,0,0,0.28)");
+      x.fillStyle = grad; x.fillRect(0, 0, 256, 256);
+      /* faixas na cor de destaque */
+      x.fillStyle = skin.accent || "#22d3ee";
+      x.fillRect(0, 34, 256, 14); x.fillRect(0, 208, 256, 10);
+      x.globalAlpha = 0.55; x.fillRect(0, 56, 256, 5);
+      x.fillRect(0, 226, 256, 5); x.globalAlpha = 1;
+      /* costuras */
+      x.strokeStyle = "rgba(0,0,0,0.35)"; x.lineWidth = 2;
+      x.setLineDash([7, 6]);
+      x.beginPath(); x.moveTo(42, 0); x.lineTo(42, 256);
+      x.moveTo(214, 0); x.lineTo(214, 256); x.stroke();
+      x.setLineDash([]);
+      /* emblema: inicial da skin em circulo */
+      x.beginPath(); x.arc(128, 128, 44, 0, Math.PI * 2);
+      x.fillStyle = "rgba(0,0,0,0.38)"; x.fill();
+      x.lineWidth = 6; x.strokeStyle = skin.accent || "#22d3ee"; x.stroke();
+      x.fillStyle = "#ffffff";
+      x.font = "900 58px system-ui, sans-serif";
+      x.textAlign = "center"; x.textBaseline = "middle";
+      x.fillText(String(skin.name || "I").charAt(0).toUpperCase(), 128, 132);
+      var TexCtor = null;
+      if (typeof H !== "undefined" && H.CanvasTexture) TexCtor = H.CanvasTexture;
+      else if (refMat && refMat.map && refMat.map.constructor)
+        TexCtor = refMat.map.constructor;
+      if (!TexCtor) return null;
+      var tex = new TexCtor(c);
+      tex.wrapS = tex.wrapT = 1000; /* RepeatWrapping */
+      tex.needsUpdate = true;
+      texCache[skin.id] = tex;
+      return tex;
+    } catch (e) { return null; }
+  }
+  function uniformMaterial(skin, refMat) {
+    if (matCache[skin.id]) return matCache[skin.id];
+    try {
+      var tex = uniformTexture(skin, refMat);
+      if (!tex || !refMat || !refMat.clone) return null;
+      var m = refMat.clone();
+      m.map = tex; m.bumpMap = null;
+      if (m.color && m.color.set) m.color.set(0xffffff);
+      m.needsUpdate = true;
+      matCache[skin.id] = m;
+      return m;
+    } catch (e) { return null; }
+  }
+  /* ---------- 1) sombra redonda sob os pes ---------- */
+  var blobGeo = null, blobMat = null;
+  function addBlob(parts) {
+    try {
+      if (!parts.group || parts.group.userData.cavBlob) return;
+      if (typeof _e === "undefined" || typeof ilhaG25 !== "function") return;
+      if (!blobGeo) blobGeo = ilhaG25("cyl", 0.46, 0.46, 0.015, 24);
+      if (!blobMat) blobMat = basicMat({ color: 0x000000, transparent: true,
+        opacity: 0.32, depthWrite: false });
+      if (!blobMat) return;
+      var blob = noRay(new _e(blobGeo, blobMat));
+      blob.position.y = 0.025;
+      blob.renderOrder = 1;
+      blob.castShadow = false; blob.receiveShadow = false;
+      parts.group.add(blob);
+      parts.group.userData.cavBlob = blob;
+    } catch (e) {}
+  }
+  /* ---------- 2) contorno de raridade (so jogador local) ---------- */
+  function addOutline(parts, skin) {
+    try {
+      if (typeof _e === "undefined") return;
+      var color = rarityColor(skin);
+      var mat = basicMat({ color: color, transparent: true, opacity: 0.85,
+        side: 1, depthWrite: false }); /* BackSide */
+      if (!mat) return;
+      var old = parts.group.userData.cavOutline;
+      if (old) old.forEach(function (m) {
+        try { m.parent && m.parent.remove(m); } catch (e) {}
+      });
+      var shells = [];
+      [[parts.torso, 1.07], [parts.head, 1.09]].forEach(function (pair) {
+        var parent = pair[0];
+        if (!parent || !parent.children) return;
+        /* maior peca do pai = peito / cranio */
+        var main = null, best = 0;
+        parent.children.forEach(function (ch) {
+          if (ch.isMesh && ch.geometry && !ch.userData.cavFx) {
+            var s = (ch.scale.x || 1) * (ch.scale.y || 1);
+            if (s >= best) { best = s; main = ch; }
+          }
+        });
+        if (!main) return;
+        var shell = noRay(new _e(main.geometry, mat));
+        shell.position.copy(main.position);
+        shell.rotation.copy(main.rotation);
+        shell.scale.copy(main.scale).multiplyScalar(pair[1]);
+        shell.castShadow = false; shell.receiveShadow = false;
+        shell.renderOrder = 2;
+        shell.userData.cavFx = true;
+        parent.add(shell);
+        shells.push(shell);
+      });
+      /* anel de raridade nos pes */
+      if (typeof ilhaG25 === "function") {
+        var ringMat = basicMat({ color: color, transparent: true,
+          opacity: 0.9, depthWrite: false });
+        if (ringMat) {
+          var ring = noRay(new _e(ilhaG25("tor", 0.5, 0.035), ringMat));
+          ring.rotation.x = Math.PI / 2;
+          ring.position.y = 0.04;
+          ring.renderOrder = 2;
+          ring.userData.cavFx = true;
+          parts.group.add(ring);
+          shells.push(ring);
+          parts.group.userData.cavRing = ring;
+        }
+      }
+      parts.group.userData.cavOutline = shells;
+      parts.group.userData.cavOutlineSkin = skin.id;
+    } catch (e) {}
+  }
+  /* ---------- 4) corpo de heroi via escala segura ---------- */
+  function heroBody(parts) {
+    try {
+      if (parts.group.userData.cavHero) return;
+      parts.group.userData.cavHero = true;
+      /* peito mais largo (peca, nao o tronco animado) */
+      if (parts.torso && parts.torso.children && parts.torso.children[0]) {
+        var chest = parts.torso.children[0];
+        chest.scale.x *= 1.09; chest.scale.z *= 1.04;
+      }
+      /* ombros um pouco mais abertos */
+      if (parts.armL) parts.armL.position.x *= 1.09;
+      if (parts.armR) parts.armR.position.x *= 1.09;
+      /* botas e luvas maiores */
+      [parts.shinL, parts.shinR].forEach(function (shin) {
+        if (!shin || !shin.children) return;
+        shin.children.forEach(function (ch) {
+          if (ch.isMesh && ch.position.y < -0.4)
+            ch.scale.multiplyScalar(1.13);
+        });
+      });
+      [parts.foreL, parts.foreR].forEach(function (fore) {
+        if (!fore || !fore.children) return;
+        fore.children.forEach(function (ch) {
+          if (ch.isMesh && ch.position.y < -0.33)
+            ch.scale.multiplyScalar(1.16);
+        });
+      });
+    } catch (e) {}
+  }
+  /* ---------- aplicar num personagem ---------- */
+  function enhance(parts, isPlayer) {
+    try {
+      if (!parts || !parts.group) return;
+      var skin = skinOf(parts.skinId);
+      addBlob(parts);
+      heroBody(parts);
+      /* uniforme: material com textura no peito */
+      if (parts.torso && parts.torso.children && parts.torso.children[0]) {
+        var chest = parts.torso.children[0];
+        if (chest.userData.cavUniformSkin !== skin.id) {
+          var m = uniformMaterial(skin, chest.material);
+          if (m) { chest.material = m;
+            chest.userData.cavUniformSkin = skin.id; }
+        }
+      }
+      if (isPlayer &&
+          parts.group.userData.cavOutlineSkin !== skin.id)
+        addOutline(parts, skin);
+      window.__ilhaSkinsCav.applied++;
+    } catch (e) {}
+  }
+  /* ---------- 5) rastro ao correr (pool de 12) ---------- */
+  var trail = [], trailIdx = 0, lastPos = null, lastSpawn = 0;
+  function ensureTrail(g, skin) {
+    try {
+      if (trail.length || typeof _e === "undefined" ||
+          typeof ilhaG25 !== "function" || !g.scene) return;
+      var mat = basicMat({ color: rarityColor(skin), transparent: true,
+        opacity: 0, depthWrite: false });
+      if (!mat) return;
+      for (var i = 0; i < 12; i++) {
+        var p = noRay(new _e(ilhaG25("sph", 0.11, 10, 8),
+          mat.clone ? mat.clone() : mat));
+        p.visible = false; p.castShadow = false; p.receiveShadow = false;
+        p.userData.life = 0;
+        g.scene.add(p);
+        trail.push(p);
+      }
+    } catch (e) {}
+  }
+  function trailTick(g, now) {
+    try {
+      if (!g || !g.pos || !g.playerMesh) return;
+      var skin = skinOf(g.playerMesh.skinId);
+      var speed = 0;
+      if (lastPos) {
+        var dt = Math.max(16, now - lastPos.t) / 1000;
+        speed = Math.hypot(g.pos.x - lastPos.x,
+          g.pos.z - lastPos.z) / dt;
+      }
+      lastPos = { x: g.pos.x, z: g.pos.z, t: now };
+      if (isRare(skin) && speed > 5.5 && g.phase === "combat" &&
+          now - lastSpawn > 70) {
+        lastSpawn = now;
+        ensureTrail(g, skin);
+        if (trail.length) {
+          var p = trail[trailIdx++ % trail.length];
+          p.position.set(g.pos.x, g.pos.y + 0.35, g.pos.z);
+          p.scale.setScalar(1);
+          p.visible = true;
+          p.userData.life = 1;
+          if (p.material && p.material.color &&
+              p.material.color.set) p.material.color.set(rarityColor(skin));
+        }
+      }
+      trail.forEach(function (p) {
+        if (p.userData.life > 0) {
+          p.userData.life -= 0.045;
+          if (p.material) p.material.opacity =
+            Math.max(0, p.userData.life * 0.55);
+          p.scale.multiplyScalar(0.94);
+          p.position.y += 0.012;
+          if (p.userData.life <= 0) p.visible = false;
+        }
+      });
+      /* anel do jogador gira de leve */
+      var ring = g.playerMesh.group &&
+        g.playerMesh.group.userData.cavRing;
+      if (ring) ring.rotation.z += 0.02;
+    } catch (e) {}
+  }
+  /* ---------- varredura periodica + loop leve ---------- */
+  function scan() {
+    try {
+      var g = game();
+      if (!g) return;
+      if (g.playerMesh) enhance(g.playerMesh, true);
+      if (g.bots) g.bots.forEach(function (b) {
+        var parts = b.mesh && b.mesh.userData
+          ? b.mesh.userData.human25 : null;
+        if (parts && b.mesh.visible !== false) enhance(parts, false);
+      });
+    } catch (e) {}
+  }
+  setInterval(scan, 700);
+  scan();
+  (function loop(now) {
+    requestAnimationFrame(loop);
+    try { trailTick(game(), now || performance.now()); } catch (e) {}
+  })(performance.now());
+})();
+</script>
 </body>
 </html>
